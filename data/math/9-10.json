@@ -1,0 +1,29 @@
+{
+  "topic": "math",
+  "age": "9-10",
+  "questions": [
+    { "level": 1, "type": "choose", "equation": "7 × 8 = ?", "options": [{ "num": 54 }, { "num": 56 }, { "num": 48 }, { "num": 63 }, { "num": 64 }], "answer": 1, "prompt": "7 × 8 = ?", "say": "七乘以八，等於多少？" },
+    { "level": 1, "type": "choose", "equation": "6 × 9 = ?", "options": [{ "num": 54 }, { "num": 56 }, { "num": 45 }, { "num": 63 }, { "num": 48 }], "answer": 0, "prompt": "6 × 9 = ?", "say": "六乘以九，等於多少？" },
+    { "level": 1, "type": "choose", "equation": "42 ÷ 7 = ?", "options": [{ "num": 5 }, { "num": 6 }, { "num": 7 }, { "num": 8 }], "answer": 1, "prompt": "42 ÷ 7 = ?", "say": "四十二除以七，等於多少？" },
+    { "level": 1, "type": "choose", "equation": "125 + 238 = ?", "options": [{ "num": 353 }, { "num": 363 }, { "num": 373 }, { "num": 463 }], "answer": 1, "prompt": "125 + 238 = ?", "say": "一百二十五加兩百三十八，等於多少？" },
+    { "level": 1, "type": "choose", "equation": "400 − 175 = ?", "options": [{ "num": 225 }, { "num": 235 }, { "num": 325 }, { "num": 275 }], "answer": 0, "prompt": "400 − 175 = ?", "say": "四百減一百七十五，等於多少？" },
+    { "level": 1, "type": "choose", "options": [{ "img": "square" }, { "img": "rectangle" }, { "img": "diamond" }, { "img": "triangle" }], "answer": 0, "prompt": "哪一個形狀有 4 條一樣長的邊，而且 4 個角都是直角？", "say": "哪一個形狀，有四條一樣長的邊，而且四個角都是直角？" },
+    { "level": 1, "type": "choose", "options": [{ "num": 24 }, { "num": 28 }, { "num": 32 }, { "num": 20 }], "answer": 0, "prompt": "一盒雞蛋有 6 顆，4 盒一共有幾顆？", "say": "一盒雞蛋有六顆，四盒一共有幾顆？" },
+
+    { "level": 2, "type": "choose", "equation": "24 × 3 = ?", "options": [{ "num": 62 }, { "num": 72 }, { "num": 68 }, { "num": 74 }], "answer": 1, "prompt": "24 × 3 = ?", "say": "二十四乘以三，等於多少？" },
+    { "level": 2, "type": "choose", "equation": "96 ÷ 4 = ?", "options": [{ "num": 22 }, { "num": 24 }, { "num": 26 }, { "num": 23 }], "answer": 1, "prompt": "96 ÷ 4 = ?", "say": "九十六除以四，等於多少？" },
+    { "level": 2, "type": "choose", "equation": "1000 − 456 = ?", "options": [{ "num": 544 }, { "num": 554 }, { "num": 644 }, { "num": 456 }], "answer": 0, "prompt": "1000 − 456 = ?", "say": "一千減四百五十六，等於多少？" },
+    { "level": 2, "type": "choose", "options": [{ "num": 8 }, { "num": 9 }, { "num": 7 }, { "num": 6 }], "answer": 0, "prompt": "32 顆糖果平分給 4 個小朋友，每人分到幾顆？", "say": "三十二顆糖果，平分給四個小朋友，每個人分到幾顆？" },
+    { "level": 2, "type": "choose", "options": [{ "num": 85 }, { "num": 75 }, { "num": 95 }, { "num": 65 }], "answer": 0, "prompt": "一枝筆 15 元，買 3 枝筆和一本 40 元的筆記本，一共要付幾元？", "say": "一枝筆十五元，買三枝筆，再買一本四十元的筆記本，一共要付幾元？" },
+    { "level": 2, "type": "choose", "options": [{ "num": 20 }, { "num": 24 }, { "num": 16 }, { "num": 12 }], "answer": 0, "prompt": "一個正方形每邊 5 公分，它的周長是幾公分？", "say": "一個正方形，每一邊是五公分，它的周長是幾公分？" },
+    { "level": 2, "type": "choose", "options": [{ "text": "1/4" }, { "text": "1/2" }, { "text": "1/3" }, { "text": "3/4" }], "answer": 0, "prompt": "一個披薩平分成 4 片，吃掉 1 片，吃掉的是幾分之幾？", "say": "一個披薩平分成四片，吃掉一片，吃掉的是幾分之幾？" },
+
+    { "level": 3, "type": "choose", "equation": "125 × 8 = ?", "options": [{ "num": 1000 }, { "num": 900 }, { "num": 1080 }, { "num": 850 }], "answer": 0, "prompt": "125 × 8 = ?", "say": "一百二十五乘以八，等於多少？" },
+    { "level": 3, "type": "choose", "equation": "(18 + 12) ÷ 5 = ?", "options": [{ "num": 6 }, { "num": 5 }, { "num": 20 }, { "num": 4 }], "answer": 0, "prompt": "(18 + 12) ÷ 5 = ?", "say": "括號十八加十二，再除以五，等於多少？" },
+    { "level": 3, "type": "choose", "equation": "4 + 6 × 3 = ?", "options": [{ "num": 30 }, { "num": 22 }, { "num": 24 }, { "num": 18 }], "answer": 1, "prompt": "4 + 6 × 3 = ?（先乘除、後加減）", "say": "四加六乘以三，等於多少？記得先乘除，後加減喔" },
+    { "level": 3, "type": "choose", "options": [{ "num": 48 }, { "num": 28 }, { "num": 24 }, { "num": 14 }], "answer": 0, "prompt": "長方形長 8 公分、寬 6 公分，面積是幾平方公分？", "say": "一個長方形，長八公分，寬六公分，面積是幾平方公分？" },
+    { "level": 3, "type": "choose", "options": [{ "num": 45 }, { "num": 50 }, { "num": 40 }, { "num": 55 }], "answer": 0, "prompt": "從 3:20 開始讀書，讀到 4:05，一共讀了幾分鐘？", "say": "從三點二十分開始讀書，讀到四點零五分，一共讀了幾分鐘？" },
+    { "level": 3, "type": "choose", "options": [{ "text": "3/8" }, { "text": "5/8" }, { "text": "3/5" }, { "text": "1/8" }], "answer": 1, "prompt": "一條緞帶分成 8 等份，用掉 3 份，還剩幾分之幾？", "say": "一條緞帶平分成八等份，用掉三份，還剩下幾分之幾？" },
+    { "level": 3, "type": "choose", "options": [{ "num": 6 }, { "num": 7 }, { "num": 5 }, { "num": 8 }], "answer": 1, "prompt": "50 位同學去校外教學，每台車坐 8 人，至少要幾台車？", "say": "五十位同學去校外教學，每台車最多坐八個人，至少需要幾台車？" }
+  ]
+}

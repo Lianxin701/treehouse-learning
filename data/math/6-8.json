@@ -1,0 +1,31 @@
+{
+  "topic": "math",
+  "age": "6-8",
+  "questions": [
+    { "level": 1, "type": "count", "item": "apple", "count": 7, "prompt": "把 7 顆蘋果放進籃子", "say": "請把七顆蘋果，放進籃子裡" },
+    { "level": 1, "type": "count", "item": "orange", "count": 6, "start": 2, "prompt": "籃子裡有 2 顆，放到一共 6 顆", "say": "籃子裡已經有兩顆橘子，再放進去，讓籃子裡一共有六顆" },
+    { "level": 1, "type": "choose", "visual": { "img": "apple", "groups": [3, 2], "op": "+" }, "equation": "3 + 2 = ?", "options": [{ "num": 4 }, { "num": 5 }, { "num": 6 }], "answer": 1, "prompt": "3 + 2 = ?", "say": "三加二，等於多少？" },
+    { "level": 1, "type": "choose", "visual": { "img": "strawberry", "groups": [4, 3], "op": "+" }, "equation": "4 + 3 = ?", "options": [{ "num": 6 }, { "num": 7 }, { "num": 8 }], "answer": 1, "prompt": "4 + 3 = ?", "say": "四加三，等於多少？" },
+    { "level": 1, "type": "choose", "visual": { "img": "fish", "groups": [5], "remove": 2 }, "equation": "5 − 2 = ?", "options": [{ "num": 2 }, { "num": 3 }, { "num": 4 }], "answer": 1, "prompt": "5 − 2 = ?", "say": "五減二，等於多少？" },
+    { "level": 1, "type": "choose", "visual": { "img": "chick", "groups": [6], "remove": 3 }, "equation": "6 − 3 = ?", "options": [{ "num": 3 }, { "num": 4 }, { "num": 2 }], "answer": 0, "prompt": "6 − 3 = ?", "say": "六減三，等於多少？" },
+    { "level": 1, "type": "choose", "options": [{ "img": "rectangle" }, { "img": "square" }, { "img": "circle" }], "answer": 0, "prompt": "哪一個是長方形？", "say": "哪一個是長方形？" },
+    { "level": 1, "type": "choose", "options": [{ "img": "triangle" }, { "img": "square" }, { "img": "heart" }], "answer": 0, "prompt": "哪一個形狀有 3 個角？", "say": "哪一個形狀有三個角？" },
+
+    { "level": 2, "type": "choose", "equation": "8 + 5 = ?", "options": [{ "num": 12 }, { "num": 13 }, { "num": 14 }, { "num": 15 }], "answer": 1, "prompt": "8 + 5 = ?", "say": "八加五，等於多少？" },
+    { "level": 2, "type": "choose", "equation": "9 + 6 = ?", "options": [{ "num": 14 }, { "num": 15 }, { "num": 16 }, { "num": 13 }], "answer": 1, "prompt": "9 + 6 = ?", "say": "九加六，等於多少？" },
+    { "level": 2, "type": "choose", "equation": "7 + 7 = ?", "options": [{ "num": 14 }, { "num": 15 }, { "num": 13 }, { "num": 12 }], "answer": 0, "prompt": "7 + 7 = ?", "say": "七加七，等於多少？" },
+    { "level": 2, "type": "choose", "equation": "12 − 4 = ?", "options": [{ "num": 6 }, { "num": 7 }, { "num": 8 }, { "num": 9 }], "answer": 2, "prompt": "12 − 4 = ?", "say": "十二減四，等於多少？" },
+    { "level": 2, "type": "choose", "equation": "15 − 7 = ?", "options": [{ "num": 8 }, { "num": 9 }, { "num": 7 }, { "num": 6 }], "answer": 0, "prompt": "15 − 7 = ?", "say": "十五減七，等於多少？" },
+    { "level": 2, "type": "choose", "equation": "6 + ? = 10", "options": [{ "num": 3 }, { "num": 4 }, { "num": 5 }, { "num": 6 }], "answer": 1, "prompt": "6 加多少等於 10？", "say": "六加多少，會等於十？" },
+    { "level": 2, "type": "count", "item": "carrot", "count": 10, "start": 6, "prompt": "籃子裡有 6 根，放到一共 10 根", "say": "籃子裡已經有六根紅蘿蔔，再放進去，讓籃子裡一共有十根" },
+    { "level": 2, "type": "choose", "options": [{ "img": "oval" }, { "img": "circle" }, { "img": "diamond" }, { "img": "rectangle" }], "answer": 0, "prompt": "哪一個是橢圓形？", "say": "哪一個是橢圓形？" },
+
+    { "level": 3, "type": "choose", "equation": "23 + 15 = ?", "options": [{ "num": 38 }, { "num": 37 }, { "num": 48 }, { "num": 28 }], "answer": 0, "prompt": "23 + 15 = ?", "say": "二十三加十五，等於多少？" },
+    { "level": 3, "type": "choose", "equation": "36 + 27 = ?", "options": [{ "num": 53 }, { "num": 63 }, { "num": 62 }, { "num": 64 }], "answer": 1, "prompt": "36 + 27 = ?", "say": "三十六加二十七，等於多少？" },
+    { "level": 3, "type": "choose", "equation": "50 − 18 = ?", "options": [{ "num": 32 }, { "num": 42 }, { "num": 38 }, { "num": 22 }], "answer": 0, "prompt": "50 − 18 = ?", "say": "五十減十八，等於多少？" },
+    { "level": 3, "type": "choose", "equation": "3 × 4 = ?", "options": [{ "num": 7 }, { "num": 12 }, { "num": 14 }, { "num": 10 }], "answer": 1, "prompt": "3 × 4 = ?", "say": "三乘以四，等於多少？" },
+    { "level": 3, "type": "choose", "visual": { "img": "apple", "groups": [2, 2, 2], "op": "+" }, "equation": "2 × 3 = ?", "options": [{ "num": 5 }, { "num": 6 }, { "num": 8 }, { "num": 4 }], "answer": 1, "prompt": "3 盤，每盤 2 顆，一共幾顆？", "say": "有三盤蘋果，每盤兩顆，一共幾顆？" },
+    { "level": 3, "type": "choose", "options": [{ "num": 10 }, { "num": 12 }, { "num": 8 }, { "num": 11 }], "answer": 0, "prompt": "小明有 14 張貼紙，送給妹妹 4 張，還剩幾張？", "say": "小明有十四張貼紙，送給妹妹四張，還剩幾張？" },
+    { "level": 3, "type": "choose", "options": [{ "num": 16 }, { "num": 17 }, { "num": 15 }, { "num": 18 }], "answer": 1, "prompt": "樹上有 9 隻鳥，又飛來 8 隻，一共幾隻？", "say": "樹上有九隻鳥，又飛來八隻，一共有幾隻？" }
+  ]
+}

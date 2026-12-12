@@ -1,0 +1,38 @@
+{
+  "topic": "english",
+  "age": "3-5",
+  "questions": [
+    { "level": 1, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來。點一點，聽聽看英文怎麼說",
+      "pairs": [[{ "img": "cat", "say": "cat" }, { "img": "cat", "say": "cat" }], [{ "img": "dog", "say": "dog" }, { "img": "dog", "say": "dog" }]] },
+    { "level": 1, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來。點一點，聽聽看英文怎麼說",
+      "pairs": [[{ "img": "fish", "say": "fish" }, { "img": "fish", "say": "fish" }], [{ "img": "duck", "say": "duck" }, { "img": "duck", "say": "duck" }]] },
+    { "level": 1, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來。點一點，聽聽看英文怎麼說",
+      "pairs": [[{ "img": "apple", "say": "apple" }, { "img": "apple", "say": "apple" }], [{ "img": "banana", "say": "banana" }, { "img": "banana", "say": "banana" }]] },
+    { "level": 1, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來。點一點，聽聽看英文怎麼說",
+      "pairs": [[{ "img": "chick", "say": "chick" }, { "img": "chick", "say": "chick" }], [{ "img": "frog", "say": "frog" }, { "img": "frog", "say": "frog" }]] },
+    { "level": 1, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來。點一點，聽聽看英文怎麼說",
+      "pairs": [[{ "img": "orange", "say": "orange" }, { "img": "orange", "say": "orange" }], [{ "img": "grape", "say": "grape" }, { "img": "grape", "say": "grape" }]] },
+
+    { "level": 2, "type": "match", "prompt": "把東西和一樣的顏色連起來", "say": "把東西，和一樣的顏色連起來",
+      "pairs": [[{ "img": "apple", "say": "apple" }, { "color": "#e8705f", "say": "red" }], [{ "img": "banana", "say": "banana" }, { "color": "#f7d55c", "say": "yellow" }]] },
+    { "level": 2, "type": "match", "prompt": "把東西和一樣的顏色連起來", "say": "把東西，和一樣的顏色連起來",
+      "pairs": [[{ "img": "frog", "say": "frog" }, { "color": "#8cc084", "say": "green" }], [{ "img": "fish", "say": "fish" }, { "color": "#8ec1ea", "say": "blue" }]] },
+    { "level": 2, "type": "match", "prompt": "把東西和一樣的顏色連起來", "say": "把東西，和一樣的顏色連起來",
+      "pairs": [[{ "img": "grape", "say": "grape" }, { "color": "#a184cc", "say": "purple" }], [{ "img": "orange", "say": "orange" }, { "color": "#f5a142", "say": "orange" }], [{ "img": "frog", "say": "frog" }, { "color": "#8cc084", "say": "green" }]] },
+    { "level": 2, "type": "match", "prompt": "把東西和一樣的顏色連起來", "say": "把東西，和一樣的顏色連起來",
+      "pairs": [[{ "img": "strawberry", "say": "strawberry" }, { "color": "#e8705f", "say": "red" }], [{ "img": "chick", "say": "chick" }, { "color": "#f7d55c", "say": "yellow" }], [{ "img": "fish", "say": "fish" }, { "color": "#8ec1ea", "say": "blue" }]] },
+    { "level": 2, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來。點一點，聽聽看英文怎麼說",
+      "pairs": [[{ "img": "cat", "say": "cat" }, { "img": "cat", "say": "cat" }], [{ "img": "elephant", "say": "elephant" }, { "img": "elephant", "say": "elephant" }], [{ "img": "dog", "say": "dog" }, { "img": "dog", "say": "dog" }]] },
+
+    { "level": 3, "type": "match", "prompt": "大寫字母和小寫字母連起來", "say": "把大寫字母，和小寫字母連起來",
+      "pairs": [[{ "letter": "A", "say": "A" }, { "letter": "a", "say": "a" }], [{ "letter": "B", "say": "B" }, { "letter": "b", "say": "b" }]] },
+    { "level": 3, "type": "match", "prompt": "大寫字母和小寫字母連起來", "say": "把大寫字母，和小寫字母連起來",
+      "pairs": [[{ "letter": "C", "say": "C" }, { "letter": "c", "say": "c" }], [{ "letter": "O", "say": "O" }, { "letter": "o", "say": "o" }], [{ "letter": "S", "say": "S" }, { "letter": "s", "say": "s" }]] },
+    { "level": 3, "type": "match", "prompt": "大寫字母和小寫字母連起來", "say": "把大寫字母，和小寫字母連起來",
+      "pairs": [[{ "letter": "D", "say": "D" }, { "letter": "d", "say": "d" }], [{ "letter": "E", "say": "E" }, { "letter": "e", "say": "e" }], [{ "letter": "F", "say": "F" }, { "letter": "f", "say": "f" }]] },
+    { "level": 3, "type": "match", "prompt": "東西和它的第一個字母連起來", "say": "點一點，聽聽看，再把東西和它開頭的字母連起來",
+      "pairs": [[{ "img": "apple", "say": "apple" }, { "letter": "A", "say": "A" }], [{ "img": "banana", "say": "banana" }, { "letter": "B", "say": "B" }]] },
+    { "level": 3, "type": "match", "prompt": "東西和它的第一個字母連起來", "say": "點一點，聽聽看，再把東西和它開頭的字母連起來",
+      "pairs": [[{ "img": "cat", "say": "cat" }, { "letter": "C", "say": "C" }], [{ "img": "dog", "say": "dog" }, { "letter": "D", "say": "D" }], [{ "img": "fish", "say": "fish" }, { "letter": "F", "say": "F" }]] }
+  ]
+}

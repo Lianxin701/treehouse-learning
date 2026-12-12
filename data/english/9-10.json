@@ -1,0 +1,32 @@
+{
+  "topic": "english",
+  "age": "9-10",
+  "questions": [
+    { "level": 1, "type": "match", "prompt": "把圖片和正確的英文單字連起來", "say": "把圖片，和正確的英文單字連起來",
+      "pairs": [[{ "img": "elephant", "say": "elephant" }, { "text": "elephant", "lang": "en", "say": "elephant" }], [{ "img": "strawberry", "say": "strawberry" }, { "text": "strawberry", "lang": "en", "say": "strawberry" }], [{ "img": "carrot", "say": "carrot" }, { "text": "carrot", "lang": "en", "say": "carrot" }], [{ "img": "grape", "say": "grape" }, { "text": "grape", "lang": "en", "say": "grape" }]] },
+    { "level": 1, "type": "match", "prompt": "把圖片和正確的英文單字連起來", "say": "把圖片，和正確的英文單字連起來",
+      "pairs": [[{ "img": "frog", "say": "frog" }, { "text": "frog", "lang": "en", "say": "frog" }], [{ "img": "fish", "say": "fish" }, { "text": "fish", "lang": "en", "say": "fish" }], [{ "img": "duck", "say": "duck" }, { "text": "duck", "lang": "en", "say": "duck" }], [{ "img": "dog", "say": "dog" }, { "text": "dog", "lang": "en", "say": "dog" }]] },
+    { "level": 1, "type": "match", "prompt": "把形狀和正確的英文單字連起來", "say": "把形狀，和正確的英文單字連起來",
+      "pairs": [[{ "img": "rectangle", "say": "rectangle" }, { "text": "rectangle", "lang": "en", "say": "rectangle" }], [{ "img": "oval", "say": "oval" }, { "text": "oval", "lang": "en", "say": "oval" }], [{ "img": "heart", "say": "heart" }, { "text": "heart", "lang": "en", "say": "heart" }], [{ "img": "diamond", "say": "diamond" }, { "text": "diamond", "lang": "en", "say": "diamond" }]] },
+    { "level": 1, "type": "match", "prompt": "把顏色和正確的英文單字連起來", "say": "把顏色，和正確的英文單字連起來",
+      "pairs": [[{ "color": "#e8705f", "say": "red" }, { "text": "red", "lang": "en", "say": "red" }], [{ "color": "#a87e5a", "say": "brown" }, { "text": "brown", "lang": "en", "say": "brown" }], [{ "color": "#f4b6c2", "say": "pink" }, { "text": "pink", "lang": "en", "say": "pink" }], [{ "color": "#a184cc", "say": "purple" }, { "text": "purple", "lang": "en", "say": "purple" }]] },
+
+    { "level": 2, "type": "match", "prompt": "中文和英文配對", "say": "把中文，和意思一樣的英文連起來",
+      "pairs": [[{ "text": "蘋果", "say": "蘋果", "sayLang": "zh" }, { "text": "apple", "lang": "en", "say": "apple" }], [{ "text": "香蕉", "say": "香蕉", "sayLang": "zh" }, { "text": "banana", "lang": "en", "say": "banana" }], [{ "text": "葡萄", "say": "葡萄", "sayLang": "zh" }, { "text": "grape", "lang": "en", "say": "grape" }], [{ "text": "草莓", "say": "草莓", "sayLang": "zh" }, { "text": "strawberry", "lang": "en", "say": "strawberry" }]] },
+    { "level": 2, "type": "match", "prompt": "中文和英文配對", "say": "把中文，和意思一樣的英文連起來",
+      "pairs": [[{ "text": "大象", "say": "大象", "sayLang": "zh" }, { "text": "elephant", "lang": "en", "say": "elephant" }], [{ "text": "青蛙", "say": "青蛙", "sayLang": "zh" }, { "text": "frog", "lang": "en", "say": "frog" }], [{ "text": "鴨子", "say": "鴨子", "sayLang": "zh" }, { "text": "duck", "lang": "en", "say": "duck" }], [{ "text": "兔子", "say": "兔子", "sayLang": "zh" }, { "text": "rabbit", "lang": "en", "say": "rabbit" }]] },
+    { "level": 2, "type": "match", "prompt": "中文和英文配對", "say": "把中文，和意思一樣的英文連起來",
+      "pairs": [[{ "text": "紅色", "say": "紅色", "sayLang": "zh" }, { "text": "red", "lang": "en", "say": "red" }], [{ "text": "藍色", "say": "藍色", "sayLang": "zh" }, { "text": "blue", "lang": "en", "say": "blue" }], [{ "text": "綠色", "say": "綠色", "sayLang": "zh" }, { "text": "green", "lang": "en", "say": "green" }], [{ "text": "黃色", "say": "黃色", "sayLang": "zh" }, { "text": "yellow", "lang": "en", "say": "yellow" }]] },
+    { "level": 2, "type": "match", "prompt": "中文和英文配對", "say": "把中文，和意思一樣的英文連起來",
+      "pairs": [[{ "text": "一", "say": "一", "sayLang": "zh" }, { "text": "one", "lang": "en", "say": "one" }], [{ "text": "三", "say": "三", "sayLang": "zh" }, { "text": "three", "lang": "en", "say": "three" }], [{ "text": "五", "say": "五", "sayLang": "zh" }, { "text": "five", "lang": "en", "say": "five" }], [{ "text": "八", "say": "八", "sayLang": "zh" }, { "text": "eight", "lang": "en", "say": "eight" }]] },
+
+    { "level": 3, "type": "match", "prompt": "意思相反的英文連起來", "say": "把意思相反的英文單字連起來",
+      "pairs": [[{ "text": "big", "lang": "en", "say": "big" }, { "text": "small", "lang": "en", "say": "small" }], [{ "text": "hot", "lang": "en", "say": "hot" }, { "text": "cold", "lang": "en", "say": "cold" }], [{ "text": "up", "lang": "en", "say": "up" }, { "text": "down", "lang": "en", "say": "down" }], [{ "text": "happy", "lang": "en", "say": "happy" }, { "text": "sad", "lang": "en", "say": "sad" }], [{ "text": "fast", "lang": "en", "say": "fast" }, { "text": "slow", "lang": "en", "say": "slow" }]] },
+    { "level": 3, "type": "match", "prompt": "中文和英文配對", "say": "把中文，和意思一樣的英文連起來",
+      "pairs": [[{ "text": "紅蘿蔔", "say": "紅蘿蔔", "sayLang": "zh" }, { "text": "carrot", "lang": "en", "say": "carrot" }], [{ "text": "橘子", "say": "橘子", "sayLang": "zh" }, { "text": "orange", "lang": "en", "say": "orange" }], [{ "text": "西瓜", "say": "西瓜", "sayLang": "zh" }, { "text": "watermelon", "lang": "en", "say": "watermelon" }], [{ "text": "檸檬", "say": "檸檬", "sayLang": "zh" }, { "text": "lemon", "lang": "en", "say": "lemon" }], [{ "text": "桃子", "say": "桃子", "sayLang": "zh" }, { "text": "peach", "lang": "en", "say": "peach" }]] },
+    { "level": 3, "type": "match", "prompt": "數字和英文配對", "say": "把數字，和英文單字連起來",
+      "pairs": [[{ "text": "11", "say": "11", "sayLang": "en" }, { "text": "eleven", "lang": "en", "say": "eleven" }], [{ "text": "12", "say": "12", "sayLang": "en" }, { "text": "twelve", "lang": "en", "say": "twelve" }], [{ "text": "15", "say": "15", "sayLang": "en" }, { "text": "fifteen", "lang": "en", "say": "fifteen" }], [{ "text": "20", "say": "20", "sayLang": "en" }, { "text": "twenty", "lang": "en", "say": "twenty" }], [{ "text": "50", "say": "50", "sayLang": "en" }, { "text": "fifty", "lang": "en", "say": "fifty" }]] },
+    { "level": 3, "type": "match", "prompt": "中文和英文配對", "say": "把中文，和意思一樣的英文連起來",
+      "pairs": [[{ "text": "星期一", "say": "星期一", "sayLang": "zh" }, { "text": "Monday", "lang": "en", "say": "Monday" }], [{ "text": "星期三", "say": "星期三", "sayLang": "zh" }, { "text": "Wednesday", "lang": "en", "say": "Wednesday" }], [{ "text": "星期五", "say": "星期五", "sayLang": "zh" }, { "text": "Friday", "lang": "en", "say": "Friday" }], [{ "text": "星期六", "say": "星期六", "sayLang": "zh" }, { "text": "Saturday", "lang": "en", "say": "Saturday" }], [{ "text": "星期日", "say": "星期日", "sayLang": "zh" }, { "text": "Sunday", "lang": "en", "say": "Sunday" }]] }
+  ]
+}

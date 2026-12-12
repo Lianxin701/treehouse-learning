@@ -1,0 +1,32 @@
+{
+  "topic": "math",
+  "age": "3-5",
+  "questions": [
+    { "level": 1, "type": "count", "item": "apple", "count": 1, "prompt": "把 1 顆蘋果放進籃子", "say": "請把一顆蘋果，放進籃子裡" },
+    { "level": 1, "type": "count", "item": "orange", "count": 2, "prompt": "把 2 顆橘子放進籃子", "say": "請把兩顆橘子，放進籃子裡" },
+    { "level": 1, "type": "count", "item": "strawberry", "count": 2, "prompt": "把 2 顆草莓放進籃子", "say": "請把兩顆草莓，放進籃子裡" },
+    { "level": 1, "type": "count", "item": "carrot", "count": 3, "prompt": "把 3 根紅蘿蔔放進籃子", "say": "請把三根紅蘿蔔，放進籃子裡" },
+    { "level": 1, "type": "choose", "visual": { "img": "fish", "groups": [2] }, "options": [{ "num": 1 }, { "num": 2 }], "answer": 1, "prompt": "有幾條小魚？", "say": "數一數，有幾條小魚？" },
+    { "level": 1, "type": "choose", "visual": { "img": "chick", "groups": [1] }, "options": [{ "num": 1 }, { "num": 3 }], "answer": 0, "prompt": "有幾隻小雞？", "say": "數一數，有幾隻小雞？" },
+    { "level": 1, "type": "choose", "options": [{ "img": "circle", "say": "圓形" }, { "img": "square", "say": "正方形" }], "answer": 0, "prompt": "哪一個是圓形？", "say": "哪一個是圓形？把它拖進框框裡" },
+    { "level": 1, "type": "choose", "options": [{ "img": "triangle" }, { "img": "circle" }], "answer": 0, "prompt": "哪一個是三角形？", "say": "哪一個是三角形？把它拖進框框裡" },
+
+    { "level": 2, "type": "count", "item": "apple", "count": 4, "prompt": "把 4 顆蘋果放進籃子", "say": "請把四顆蘋果，放進籃子裡" },
+    { "level": 2, "type": "count", "item": "orange", "count": 3, "prompt": "把 3 顆橘子放進籃子", "say": "請把三顆橘子，放進籃子裡" },
+    { "level": 2, "type": "count", "item": "fish", "count": 5, "prompt": "把 5 條魚放進籃子", "say": "請把五條魚，放進籃子裡" },
+    { "level": 2, "type": "choose", "visual": { "img": "duck", "groups": [3] }, "options": [{ "num": 2 }, { "num": 3 }, { "num": 4 }], "answer": 1, "prompt": "有幾隻鴨子？", "say": "數一數，有幾隻鴨子？" },
+    { "level": 2, "type": "choose", "visual": { "img": "strawberry", "groups": [4] }, "options": [{ "num": 4 }, { "num": 5 }, { "num": 3 }], "answer": 0, "prompt": "有幾顆草莓？", "say": "數一數，有幾顆草莓？" },
+    { "level": 2, "type": "choose", "visual": { "img": "star", "groups": [5] }, "options": [{ "num": 3 }, { "num": 5 }, { "num": 4 }], "answer": 1, "prompt": "有幾顆星星？", "say": "數一數，有幾顆星星？" },
+    { "level": 2, "type": "choose", "options": [{ "img": "square" }, { "img": "triangle" }, { "img": "circle" }], "answer": 0, "prompt": "哪一個是正方形？", "say": "哪一個是正方形？把它拖進框框裡" },
+    { "level": 2, "type": "choose", "options": [{ "img": "star" }, { "img": "heart" }, { "img": "square" }], "answer": 1, "prompt": "哪一個是愛心？", "say": "哪一個是愛心形狀？把它拖進框框裡" },
+    { "level": 2, "type": "choose", "options": [{ "img": "circle" }, { "img": "star" }, { "img": "triangle" }], "answer": 1, "prompt": "哪一個是星星？", "say": "哪一個是星星形狀？把它拖進框框裡" },
+
+    { "level": 3, "type": "count", "item": "apple", "count": 4, "start": 2, "prompt": "籃子裡有 2 顆，放到一共 4 顆", "say": "籃子裡已經有兩顆蘋果了。再放進去，讓籃子裡一共有四顆" },
+    { "level": 3, "type": "count", "item": "carrot", "count": 5, "start": 3, "prompt": "籃子裡有 3 根，放到一共 5 根", "say": "籃子裡已經有三根紅蘿蔔了。再放進去，讓籃子裡一共有五根" },
+    { "level": 3, "type": "count", "item": "strawberry", "count": 6, "prompt": "把 6 顆草莓放進籃子", "say": "請把六顆草莓，放進籃子裡" },
+    { "level": 3, "type": "choose", "visual": { "img": "apple", "groups": [1, 1], "op": "+" }, "options": [{ "num": 1 }, { "num": 2 }, { "num": 3 }], "answer": 1, "prompt": "1 個加 1 個，一共幾個？", "say": "一顆蘋果，再加一顆蘋果，一共有幾顆？" },
+    { "level": 3, "type": "choose", "visual": { "img": "chick", "groups": [2, 1], "op": "+" }, "options": [{ "num": 3 }, { "num": 2 }, { "num": 4 }], "answer": 0, "prompt": "2 隻加 1 隻，一共幾隻？", "say": "兩隻小雞，又來了一隻，一共有幾隻？" },
+    { "level": 3, "type": "choose", "visual": { "img": "fish", "groups": [2, 2], "op": "+" }, "options": [{ "num": 3 }, { "num": 4 }, { "num": 5 }], "answer": 1, "prompt": "2 條加 2 條，一共幾條？", "say": "兩條魚，再加兩條魚，一共有幾條？" },
+    { "level": 3, "type": "choose", "visual": { "img": "orange", "groups": [3], "remove": 1 }, "options": [{ "num": 2 }, { "num": 3 }, { "num": 1 }], "answer": 0, "prompt": "3 顆吃掉 1 顆，還剩幾顆？", "say": "有三顆橘子，吃掉了一顆，還剩幾顆？" }
+  ]
+}

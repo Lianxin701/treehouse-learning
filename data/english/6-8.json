@@ -1,0 +1,36 @@
+{
+  "topic": "english",
+  "age": "6-8",
+  "questions": [
+    { "level": 1, "type": "match", "prompt": "大寫和小寫連起來", "say": "把大寫字母，和小寫字母連起來",
+      "pairs": [[{ "letter": "G", "say": "G" }, { "letter": "g", "say": "g" }], [{ "letter": "H", "say": "H" }, { "letter": "h", "say": "h" }], [{ "letter": "R", "say": "R" }, { "letter": "r", "say": "r" }]] },
+    { "level": 1, "type": "match", "prompt": "大寫和小寫連起來", "say": "把大寫字母，和小寫字母連起來",
+      "pairs": [[{ "letter": "M", "say": "M" }, { "letter": "m", "say": "m" }], [{ "letter": "N", "say": "N" }, { "letter": "n", "say": "n" }], [{ "letter": "Q", "say": "Q" }, { "letter": "q", "say": "q" }]] },
+    { "level": 1, "type": "match", "prompt": "大寫和小寫連起來", "say": "把大寫字母，和小寫字母連起來",
+      "pairs": [[{ "letter": "B", "say": "B" }, { "letter": "b", "say": "b" }], [{ "letter": "D", "say": "D" }, { "letter": "d", "say": "d" }], [{ "letter": "P", "say": "P" }, { "letter": "p", "say": "p" }]] },
+    { "level": 1, "type": "match", "prompt": "東西和開頭字母連起來", "say": "把東西，和它開頭的字母連起來",
+      "pairs": [[{ "img": "grape", "say": "grape" }, { "letter": "G", "say": "G" }], [{ "img": "orange", "say": "orange" }, { "letter": "O", "say": "O" }], [{ "img": "elephant", "say": "elephant" }, { "letter": "E", "say": "E" }]] },
+    { "level": 1, "type": "match", "prompt": "東西和開頭字母連起來", "say": "把東西，和它開頭的字母連起來",
+      "pairs": [[{ "img": "duck", "say": "duck" }, { "letter": "D", "say": "D" }], [{ "img": "frog", "say": "frog" }, { "letter": "F", "say": "F" }], [{ "img": "cat", "say": "cat" }, { "letter": "C", "say": "C" }]] },
+
+    { "level": 2, "type": "match", "prompt": "圖片和英文單字連起來", "say": "把圖片，和英文單字連起來",
+      "pairs": [[{ "img": "cat", "say": "cat" }, { "text": "cat", "lang": "en", "say": "cat" }], [{ "img": "dog", "say": "dog" }, { "text": "dog", "lang": "en", "say": "dog" }], [{ "img": "fish", "say": "fish" }, { "text": "fish", "lang": "en", "say": "fish" }]] },
+    { "level": 2, "type": "match", "prompt": "圖片和英文單字連起來", "say": "把圖片，和英文單字連起來",
+      "pairs": [[{ "img": "apple", "say": "apple" }, { "text": "apple", "lang": "en", "say": "apple" }], [{ "img": "banana", "say": "banana" }, { "text": "banana", "lang": "en", "say": "banana" }], [{ "img": "grape", "say": "grape" }, { "text": "grape", "lang": "en", "say": "grape" }]] },
+    { "level": 2, "type": "match", "prompt": "圖片和英文單字連起來", "say": "把圖片，和英文單字連起來",
+      "pairs": [[{ "img": "duck", "say": "duck" }, { "text": "duck", "lang": "en", "say": "duck" }], [{ "img": "frog", "say": "frog" }, { "text": "frog", "lang": "en", "say": "frog" }], [{ "img": "chick", "say": "chick" }, { "text": "chick", "lang": "en", "say": "chick" }]] },
+    { "level": 2, "type": "match", "prompt": "顏色和英文單字連起來", "say": "把顏色，和英文單字連起來",
+      "pairs": [[{ "color": "#e8705f", "say": "red" }, { "text": "red", "lang": "en", "say": "red" }], [{ "color": "#8ec1ea", "say": "blue" }, { "text": "blue", "lang": "en", "say": "blue" }], [{ "color": "#f7d55c", "say": "yellow" }, { "text": "yellow", "lang": "en", "say": "yellow" }]] },
+    { "level": 2, "type": "match", "prompt": "顏色和英文單字連起來", "say": "把顏色，和英文單字連起來",
+      "pairs": [[{ "color": "#8cc084", "say": "green" }, { "text": "green", "lang": "en", "say": "green" }], [{ "color": "#f4b6c2", "say": "pink" }, { "text": "pink", "lang": "en", "say": "pink" }], [{ "color": "#a184cc", "say": "purple" }, { "text": "purple", "lang": "en", "say": "purple" }]] },
+
+    { "level": 3, "type": "match", "prompt": "圖片和英文單字連起來", "say": "把圖片，和英文單字連起來",
+      "pairs": [[{ "img": "elephant", "say": "elephant" }, { "text": "elephant", "lang": "en", "say": "elephant" }], [{ "img": "strawberry", "say": "strawberry" }, { "text": "strawberry", "lang": "en", "say": "strawberry" }], [{ "img": "carrot", "say": "carrot" }, { "text": "carrot", "lang": "en", "say": "carrot" }], [{ "img": "orange", "say": "orange" }, { "text": "orange", "lang": "en", "say": "orange" }]] },
+    { "level": 3, "type": "match", "prompt": "圖片和英文單字連起來", "say": "把圖片，和英文單字連起來",
+      "pairs": [[{ "img": "cat", "say": "cat" }, { "text": "cat", "lang": "en", "say": "cat" }], [{ "img": "chick", "say": "chick" }, { "text": "chick", "lang": "en", "say": "chick" }], [{ "img": "duck", "say": "duck" }, { "text": "duck", "lang": "en", "say": "duck" }], [{ "img": "dog", "say": "dog" }, { "text": "dog", "lang": "en", "say": "dog" }]] },
+    { "level": 3, "type": "match", "prompt": "形狀和英文單字連起來", "say": "把形狀，和英文單字連起來",
+      "pairs": [[{ "img": "circle", "say": "circle" }, { "text": "circle", "lang": "en", "say": "circle" }], [{ "img": "square", "say": "square" }, { "text": "square", "lang": "en", "say": "square" }], [{ "img": "triangle", "say": "triangle" }, { "text": "triangle", "lang": "en", "say": "triangle" }], [{ "img": "star", "say": "star" }, { "text": "star", "lang": "en", "say": "star" }]] },
+    { "level": 3, "type": "match", "prompt": "顏色和英文單字連起來", "say": "把顏色，和英文單字連起來",
+      "pairs": [[{ "color": "#f5a142", "say": "orange" }, { "text": "orange", "lang": "en", "say": "orange" }], [{ "color": "#a87e5a", "say": "brown" }, { "text": "brown", "lang": "en", "say": "brown" }], [{ "color": "#a184cc", "say": "purple" }, { "text": "purple", "lang": "en", "say": "purple" }], [{ "color": "#8cc084", "say": "green" }, { "text": "green", "lang": "en", "say": "green" }]] }
+  ]
+}
