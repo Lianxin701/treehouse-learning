@@ -7,11 +7,14 @@ import { isMuted, setMuted } from './settings.js';
 import { startSolo } from './solo.js';
 import { showMultiSetup } from './multi-setup.js';
 import { startDuel } from './duel.js';
+import { showParentKids, parentGate, showParentAdmin, showSetEditor } from './parent.js';
+import { setToTopic } from './sets.js';
 
 const app = document.getElementById('app');
 let config = null;          // data/topics.json
 let current = null;         // 目前畫面的清理函式
 const choice = { age: null };
+let editingId = null;       // 親子時間：正在編輯哪一組題目（null = 新的一組）
 
 function mount(el, cleanup) {
   current?.();
@@ -41,7 +44,10 @@ window.addEventListener('pointerdown', sound.unlockAudio, { once: true });
 /* ---------- 簡單的「上一頁」支援 ---------- */
 function go(screen, push = true) {
   if (push) history.pushState({ screen }, '');
-  ({ home: showHome, age: showAge, topic: showTopics, multi: showMulti }[screen] || showHome)();
+  ({
+    home: showHome, age: showAge, topic: showTopics, multi: showMulti,
+    parent: showParent, 'parent-admin': showAdmin, 'parent-edit': showEditor,
+  }[screen] || showHome)();
 }
 window.addEventListener('popstate', (e) => go(e.state?.screen || 'home', false));
 
@@ -93,7 +99,7 @@ function showHome() {
   for (const m of config.modes) {
     grid.appendChild(choiceCard({
       title: m.name, sub: m.sub, image: m.img, color: m.color, locked: !m.ready,
-      onPick: () => { speak(m.name); go(m.id === 'multi' ? 'multi' : 'age'); },
+      onPick: () => { speak(m.name); go({ multi: 'multi', parent: 'parent' }[m.id] || 'age'); },
     }));
   }
   mount(s);
@@ -159,6 +165,55 @@ function showMulti() {
 function duel(opts) {
   mount(h('<section class="screen loading">準備中……</section>'));
   startDuel({ ...opts, mount, onHome: goHome, onAgain: () => duel(opts) });
+}
+
+/* ---------- 親子時間：孩子選題目組；家長專區（出題、學習紀錄） ---------- */
+function showParent() {
+  if (!config) return;
+  showParentKids({
+    mount,
+    onBack: () => history.back(),
+    onPlay: (set) => playSet(set, showParent, '換一組'),
+    onAdmin: () => parentGate({ host: app, onPass: () => go('parent-admin') }),
+  });
+}
+
+function showAdmin() {
+  if (!config) return;
+  // 用「上一頁／下一頁」回到這裡時也要先過家長關卡
+  parentGate({
+    host: app,
+    onCancel: () => history.back(),
+    onPass: () => showParentAdmin({
+      mount,
+      config,
+      onBack: () => history.back(),
+      onPlay: (set) => playSet(set, showAdmin, '回家長專區'),
+      onEdit: (id) => { editingId = id; go('parent-edit'); },
+    }),
+  });
+}
+
+function showEditor() {
+  if (!config) return;
+  parentGate({
+    host: app,
+    onCancel: () => history.back(),
+    onPass: () => showSetEditor({ mount, setId: editingId, onDone: () => history.back() }),
+  });
+}
+
+function playSet(set, back, backLabel) {
+  mount(h('<section class="screen loading">準備中……</section>'));
+  startSolo({
+    topic: setToTopic(set),
+    age: { id: set.age },
+    questions: set.questions,
+    mount,
+    onHome: goHome,
+    onTopics: back,
+    onTopicsLabel: backLabel,
+  });
 }
 
 function goHome() {
