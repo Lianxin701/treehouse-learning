@@ -26,16 +26,22 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
   const ages = AGE_ORDER.filter((a) => players.some((p) => p.age === a));
   const rounds = new Map();
   try {
-    await Promise.all(ages.map(async (a) => {
-      const bank = await fetch(`data/${topic.id}/${a}.json`, { cache: 'no-cache' }).then((r) => r.json());
-      rounds.set(a, pickRound(bank.questions, a, ROUND));
-    }));
+    if (topic.questions) {
+      // 親子時間的自訂題目：不分年齡，大家答同一組
+      const shared = pickRound(topic.questions, ages[0], ROUND);
+      ages.forEach((a) => rounds.set(a, shared));
+    } else {
+      await Promise.all(ages.map(async (a) => {
+        const bank = await fetch(`data/${topic.id}/${a}.json`, { cache: 'no-cache' }).then((r) => r.json());
+        rounds.set(a, pickRound(bank.questions, a, ROUND));
+      }));
+    }
   } catch {
     mount(h('<section class="screen loading">題目載入失敗，請重新整理頁面試試看。</section>'));
     return;
   }
   const total = Math.min(...[...rounds.values()].map((r) => r.length));
-  const mixed = ages.length > 1;
+  const mixed = ages.length > 1 && !topic.questions; // 年齡不同、題目也不同
   const showKeys = window.matchMedia('(hover: hover)').matches || seat === 'side';
 
   let alive = true;

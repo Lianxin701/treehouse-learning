@@ -2,7 +2,7 @@
 //   連續答對 3 題 → 難一點；連續答錯 2 題 → 簡單一點。
 //   「答對」指第一次就答對；答錯可以一直重試，第 2 次錯會出現提示。
 
-import { h, esc, img, pick, starBurst, praiseText, wait } from './ui.js';
+import { h, esc, img, pick, shuffle, starBurst, praiseText, wait } from './ui.js';
 import { speak, stopSpeaking } from './speech.js';
 import * as sound from './sound.js';
 import { getLevel, setLevel, recordAnswer, recordPlay } from './settings.js';
@@ -11,20 +11,36 @@ import chooseGame from './games/choose.js';
 import matchGame from './games/match.js';
 
 const GAMES = { count: countGame, choose: chooseGame, match: matchGame };
-const ROUND = 10;
+const ROUND_MAX = 10;
 const PRAISE = ['好棒！', '答對了！', '你真厲害！', '太棒了！', '好聰明！', '做得好！'];
 
-export async function startSolo({ topic, age, mount, onHome, onTopics }) {
+/**
+ * questions（可省略）：直接給題目（親子時間的自訂題目），不從 data/ 讀，也不記住難度；
+ *   這時一輪的題數 = 題目數（最多 10 題），依序出題。
+ */
+export async function startSolo(opts) {
+  const { topic, age, mount, onHome, onTopics, onTopicsLabel } = opts;
+  const custom = Array.isArray(opts.questions);
   let bank;
-  try {
-    bank = await fetch(`data/${topic.id}/${age.id}.json`, { cache: 'no-cache' }).then((r) => r.json());
-  } catch {
-    mount(h('<section class="screen loading">題目載入失敗，請重新整理頁面試試看。</section>'));
-    return;
+  if (custom) {
+    bank = { questions: opts.questions };
+  } else {
+    try {
+      bank = await fetch(`data/${topic.id}/${age.id}.json`, { cache: 'no-cache' }).then((r) => r.json());
+    } catch {
+      mount(h('<section class="screen loading">題目載入失敗，請重新整理頁面試試看。</section>'));
+      return;
+    }
   }
   const questions = bank.questions.filter((q) => GAMES[q.type]);
+  if (!questions.length) {
+    mount(h('<section class="screen loading">這一組還沒有題目喔。</section>'));
+    return;
+  }
+  const ROUND = custom ? Math.min(questions.length, ROUND_MAX) : ROUND_MAX;
+  const order = custom ? shuffle(questions) : null; // 自訂題目：每題都出到，順序打亂
   const levels = [...new Set(questions.map((q) => q.level || 1))].sort((a, b) => a - b);
-  let level = Math.min(Math.max(getLevel(topic.id, age.id), levels[0]), levels[levels.length - 1]);
+  let level = custom ? levels[0] : Math.min(Math.max(getLevel(topic.id, age.id), levels[0]), levels[levels.length - 1]);
   let upStreak = 0;
   let downStreak = 0;
   const used = new Set();
@@ -65,6 +81,7 @@ export async function startSolo({ topic, age, mount, onHome, onTopics }) {
   }
 
   function nextQuestion() {
+    if (order) return order[index];
     let pool = questions.filter((x) => (x.level || 1) === level && !used.has(x));
     if (!pool.length) {
       questions.filter((x) => (x.level || 1) === level).forEach((x) => used.delete(x));
@@ -81,7 +98,7 @@ export async function startSolo({ topic, age, mount, onHome, onTopics }) {
       upStreak = 0;
       if (++downStreak >= 2) { downStreak = 0; level = levels[Math.max(levels.indexOf(level) - 1, 0)]; }
     }
-    setLevel(topic.id, age.id, level);
+    if (!custom) setLevel(topic.id, age.id, level);
   }
 
   function show() {
@@ -141,13 +158,13 @@ export async function startSolo({ topic, age, mount, onHome, onTopics }) {
         <p>你好認真，${esc(topic.charName || '')}覺得你好棒！</p>
         <div class="row">
           <button class="btn primary again" type="button"><img src="${img('ui-again')}" alt="" width="40" height="40">再玩一次</button>
-          <button class="btn topics" type="button"><img src="${img('ui-grid')}" alt="" width="40" height="40">換一個</button>
+          <button class="btn topics" type="button"><img src="${img('ui-grid')}" alt="" width="40" height="40">${esc(onTopicsLabel || '換一個')}</button>
           <button class="btn home" type="button"><img src="${img('ui-home')}" alt="" width="40" height="40">回首頁</button>
         </div>
       </section>`);
     mount(f, () => stopSpeaking());
     speak(`全部完成了！你好認真，${topic.charName || ''}覺得你好棒！`);
-    f.querySelector('.again').addEventListener('click', () => { sound.tap(); startSolo({ topic, age, mount, onHome, onTopics }); });
+    f.querySelector('.again').addEventListener('click', () => { sound.tap(); startSolo(opts); });
     f.querySelector('.topics').addEventListener('click', () => { sound.tap(); onTopics(); });
     f.querySelector('.home').addEventListener('click', () => { sound.tap(); onHome(); });
   }

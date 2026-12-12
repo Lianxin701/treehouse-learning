@@ -12,6 +12,7 @@ function write(data) {
 let state = read();
 state.stats ??= {};   // { 主題: { plays, answered, correct, last } }
 state.levels ??= {};  // { "主題/年齡": 難度 }
+state.sets ??= [];    // 親子時間：爸爸媽媽出的題目組 [{ id, name, char, age, questions }]
 
 export const isMuted = () => !!state.muted;
 export function setMuted(v) { state.muted = !!v; write(state); }
@@ -35,3 +36,21 @@ export function recordAnswer(topic, firstTry) {
   write(state);
 }
 export const getStats = () => structuredClone(state.stats);
+
+/** 清除學習紀錄和難度（題目組不會刪掉） */
+export function clearStats() { state.stats = {}; state.levels = {}; write(state); }
+export const getLevels = () => ({ ...state.levels });
+
+/* ---------- 親子時間：爸爸媽媽出的題目組 ---------- */
+export const getSets = () => structuredClone(state.sets);
+export const getSet = (id) => structuredClone(state.sets.find((x) => x.id === id) || null);
+/** 新增或更新（用 id 判斷）；回傳 false 表示存不進去（例如容量滿了） */
+export function saveSet(set) {
+  const i = state.sets.findIndex((x) => x.id === set.id);
+  if (i >= 0) state.sets[i] = set; else state.sets.push(set);
+  return writeChecked();
+}
+export function deleteSet(id) { state.sets = state.sets.filter((x) => x.id !== id); write(state); }
+function writeChecked() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
+}

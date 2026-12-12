@@ -3,16 +3,11 @@
 import { h, esc, img, shake } from './ui.js';
 import { speak } from './speech.js';
 import * as sound from './sound.js';
+import { CHARACTERS } from './characters.js';
+import { getSets } from './settings.js';
+import { setToTopic } from './sets.js';
 
-/** 每位玩家可以選的角色，每個角色有自己的顏色 */
-export const CHARACTERS = [
-  { char: 'bear',     name: '小熊',   color: '#e8944a', light: '#ffe6c7' },
-  { char: 'bunny',    name: '小兔',   color: '#e0788c', light: '#fde1e6' },
-  { char: 'turtle',   name: '小烏龜', color: '#5f9f54', light: '#dff0d6' },
-  { char: 'owl',      name: '貓頭鷹', color: '#8270c4', light: '#e8e3f8' },
-  { char: 'hedgehog', name: '小刺蝟', color: '#a0714a', light: '#f1e4d4' },
-  { char: 'piggy',    name: '小豬',   color: '#d86f8f', light: '#fde3ea' },
-];
+export { CHARACTERS };
 
 const AGE_SHORT = { '3-5': '小小班', '6-8': '低年級', '9-10': '中年級' };
 
@@ -120,12 +115,13 @@ export function showMultiSetup({ config, mount, onBack, onStart, defaultAge }) {
 
   // 主題（只列出已經做好的）
   const grid = s.querySelector('.topics-start');
-  for (const t of config.topics.filter((x) => x.ready)) {
+  // 親子時間裡爸爸媽媽出的題目組也可以拿來比賽
+  for (const t of [...config.topics.filter((x) => x.ready), ...getSets().map(setToTopic)]) {
     const b = h(`
       <button class="card choice" type="button" style="--c:${esc(t.color)}">
         <img src="${img(t.char)}" alt="">
         <span>${esc(t.name)}</span>
-        <small>開始比賽</small>
+        <small>${t.questions ? `${esc(t.sub)}・爸爸媽媽出的題` : '開始比賽'}</small>
       </button>`);
     b.addEventListener('click', () => {
       sound.tap();

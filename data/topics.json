@@ -2,7 +2,7 @@
   "modes": [
     { "id": "solo",   "name": "單人練習",  "sub": "自己慢慢玩",       "img": "mode-solo",   "color": "#ffe7b8", "ready": true },
     { "id": "multi",  "name": "一起玩",    "sub": "同一台裝置一起比賽", "img": "mode-multi",  "color": "#d9ecf7", "ready": true },
-    { "id": "parent", "name": "親子時間",  "sub": "爸爸媽媽出題",     "img": "mode-parent", "color": "#fbdbe0", "ready": false }
+    { "id": "parent", "name": "親子時間",  "sub": "爸爸媽媽出題",     "img": "mode-parent", "color": "#fbdbe0", "ready": true }
   ],
   "ages": [
     { "id": "3-5",  "name": "小小班", "range": "3–5 歲",  "img": "sprout",  "color": "#e8f4dc" },
