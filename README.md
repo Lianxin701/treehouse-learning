@@ -7,6 +7,16 @@
 - **第 1 階段**：主畫面＋單人練習，主題有「數學」和「英文」。
 - **第 2 階段**：「一起玩」——同一台裝置分割畫面，2 人比賽。
 - **第 3 階段**：「親子時間」——爸爸媽媽自己出題給孩子玩，並在家長專區看學習紀錄。
+- **第 4 階段**：開放全部主題（數學、英文、注音國字、自然常識、生活常識、邏輯思考），題庫擴充到約 1,660 題；
+  「一起玩」可以 2–4 人，並新增「合作」玩法。
+
+## 不容易玩到重複的題目
+
+- 每個主題、每個年齡都有一百題上下（分 3 個難度）。
+- 這台裝置會記住最近出過哪些題目（localStorage 的 `seen`，每組最多記 400 題）。
+  出題時**優先挑從來沒出過的**；全部都出過了，就挑「最久以前出過」的那幾題。一起玩的比賽也一樣。
+- 選項順序、連連看的左右順序每次都會打亂。
+- 家長專區「清除學習紀錄」也會一併清掉這份紀錄。
 
 ## 親子時間怎麼運作
 
@@ -24,12 +34,16 @@
 
 ## 多人比賽怎麼運作
 
+- 2–4 人。3、4 人時畫面切成上下兩排，面對面坐時上排倒過來（兩邊各坐 1–2 人）。
+- **比賽**：同時出題，先答對的人得分（下面的說明）。
+- **合作**：每個人答自己的題目，答對了會顯示「等等好朋友」，大家都答對才換下一題；
+  第一次就答對會幫大家拿一顆星星，答錯兩次會輕輕提示正確答案。最後沒有名次，每個人都有鼓勵稱號。
 - 每位玩家選自己的角色（顏色跟著角色）和年齡，**每個人答自己年齡的題目**，同時出題、先答對的人得分。年齡一樣的玩家會拿到同一題。
 - 語音：每題自動念**年紀最小那位**的題目（年齡不同時會先說「小熊的題目」）；中間的「再聽一次」重念這段。
   年齡不同時，每人區塊上方還有自己的「聽」按鈕，念自己的題目。
 - 坐法：
   - **面對面**（觸控裝置預設）：平板平放在兩人中間，對面那一半會倒過來。橫放時左右分，直放（手機）時上下分。
-  - **坐旁邊**（電腦預設）：不倒過來，玩家 1 按 `1`–`4`、玩家 2 按 `7` `8` `9` `0` 作答，按鈕上有標示。
+  - **坐旁邊**（電腦預設）：不倒過來，玩家 1 按 `1`–`4`、玩家 2 按 `7` `8` `9` `0`、玩家 3 按 `Q` `W` `E` `R`、玩家 4 按 `U` `I` `O` `P` 作答，按鈕上有標示。
 - 先答對的人得分；答錯的人這一題暫停 2 秒，暫停完可以再試。共 10 題，前面簡單、後面慢慢變難。
 - 比賽不用另外寫題目：單人題庫會自動轉成選擇題（`js/quiz.js`）。
   拖曳數數 → 「數一數，有幾個？」；連連看 → 拿其中一對出題；選項超過 4 個會自動挑 4 個。
@@ -55,7 +69,10 @@ js/games/match.js     玩法：配對連連看
 js/drag.js            拖曳（滑鼠、觸控、多點觸控都可以）
 js/speech.js          念題目（先播 assets/audio 的音檔，沒有才用瀏覽器語音）
 data/voice-lines.json 介面會念的固定句子（產生音檔用）
-data/voice-fixes.json 多音字更正（產生音檔用）
+data/voice-fixes.json 多音字更正（BreezyVoice 產生音檔用）
+data/voicepacks.json  中文聲音角色（阿克老師……，Azure 預錄）
+js/phrases.js         句子 → 音檔名稱（錄音程式和遊戲共用）
+tools/make-voices.mjs 用 Azure 錄中文聲音角色（GitHub Actions「錄製中文語音」）
 tools/breezyvoice_kaggle.py  在 Kaggle 用 BreezyVoice 產生所有音檔
 assets/audio/         產生好的音檔與 manifest.json
 js/sound.js           音效（即時合成，不需要音檔）
@@ -130,6 +147,8 @@ python -m http.server 8000
 - `answer` 是正確答案在 `options` 裡的位置，**從 0 開始數**（上例的 5 是第 1 個）。選項在畫面上會自動打亂順序。
 - `visual`（可省略）：用圖片表示算式。減法寫成 `{ "img": "fish", "groups": [5], "remove": 2 }`，最後 2 條會變淡。
 - `equation`（可省略）：`?` 的位置會變成放答案的框。
+- `row`（可省略）：一排東西，例如找規律 `[{ "img": "cat" }, { "img": "chick" }, { "img": "cat" }, { "blank": true }]`，
+  `blank` 的位置會變成放答案的框。沒有 `blank` 時只是排一排給孩子看（例如「從左邊數第 3 個是誰？」）。
 - 選項數量建議：小小班 2–3 個、低年級 3–4 個、中年級 4–5 個。
 
 ### `match`：配對連連看
@@ -145,18 +164,42 @@ python -m http.server 8000
 
 ### 現有的圖片
 
-水果：`apple` `banana` `grape` `orange` `strawberry` `carrot`
-動物：`cat` `dog` `fish` `chick` `duck` `elephant` `frog`
+水果、食物：`apple` `banana` `grape` `orange` `strawberry` `carrot` `egg` `milk` `candy` `icecream`
+動物：`cat` `dog` `fish` `chick` `duck` `elephant` `frog` `cow` `bird` `ant` `bee` `butterfly`（還有角色 `bear` `bunny` `turtle` `owl` `hedgehog` `piggy`）
+自然：`sun` `moon` `cloud` `rain` `snowflake` `flower` `leaf` `tree` `fire`
+生活：`toothbrush` `soap` `umbrella` `traffic-light` `book`
 形狀：`circle` `square` `triangle` `rectangle` `oval` `diamond` `star` `heart`
 
 新增圖片：把 SVG 檔放進 `assets/img/`（建議 `viewBox="0 0 100 100"`、線條色 `#5b4a3c`、線寬 4、圓角線頭），題目裡用檔名（不含 `.svg`）即可。
 
 ### 新增一個主題
 
-1. 在 `data/topics.json` 把該主題的 `"ready"` 改成 `true`。
+目前六個主題都已經開放。之後要再加新主題：
+
+1. 在 `data/topics.json` 加一筆，`"ready"` 設成 `true`（`false` 會顯示「即將推出」）。
 2. 建立 `data/<主題 id>/3-5.json`、`6-8.json`、`9-10.json`。
 
 ## 語音
+
+**中文聲音角色（和「英文小鎮」同一組）：** 阿克老師（預設）、晨晨老師、小瑜姊姊、雲哲哥哥、安安，
+是用 Microsoft Azure 語音服務預先錄好的台灣國語音檔（清單在 `data/voicepacks.json`）。
+家長專區 →「中文語音」可以選角色。還沒錄到的句子會先用這台裝置的聲音念。
+
+錄音（第一次、或新增題目之後）：
+1. GitHub 這個 repo → Settings → Secrets and variables → Actions → New repository secret，
+   新增 `AZURE_SPEECH_KEY` 和 `AZURE_SPEECH_REGION`（和英文小鎮用一樣的值）。
+2. Actions →「錄製中文語音」→ Run workflow。`packs` 可以只填 `ke`（先錄阿克老師），空白就是全部。
+3. 每個角色約 1,400 句、約 15,000 字（Azure 免費方案每月 50 萬字）。免費方案有速度限制，每個角色約 75 分鐘；
+   一次最多跑約 5 個多小時，沒錄完會先存起來，再按一次 Run workflow 就會接著錄。錄好的音檔會自動存進 `assets/audio/packs/`，網站會自動更新。
+   已經錄過的句子不會重錄。
+
+**換成這台裝置的聲音：** 家長專區 →「中文語音」，從這台裝置的國語聲音裡挑一個、調速度，按「試聽」。
+選了某個聲音之後，中文就一律用它（不用錄好的音檔）；英文的聲音不會改變。
+- 電腦：Edge 瀏覽器內建比較自然的「Microsoft HsiaoChen／HsiaoYu／YunJhe Online (Natural)」台灣國語聲音；Chrome 有「Google 國語（臺灣）」。
+- iPhone／iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣），下載「美佳（增強版）」等聲音後就會出現在清單裡。
+- Android：設定 → 文字轉語音 → 安裝中文（台灣）語音資料。
+
+**預設（自動）：**
 
 1. **優先播放事先產生好的音檔**：`assets/audio/manifest.json` 列出「每句話 → 哪個 .mp3」。
    音檔用 [BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice)（聯發科研究院，Apache-2.0，台灣國語）產生。
@@ -165,8 +208,8 @@ python -m http.server 8000
 
 ### 產生語音音檔（用 Kaggle 免費 GPU，不用在自己電腦裝任何東西）
 
-**聲音：** 預設 `VOICE = "example"`，用 BreezyVoice 附的範本聲音，不用自己錄音。
-之後想換成自己的聲音：
+**聲音：** 預設 `VOICE = "example"`，用 BreezyVoice 附的範本聲音（官方只附這一個），不用自己錄音。
+BreezyVoice 是「模仿一段錄音的聲音」，所以**想換成別的中文聲音，就是換一段錄音**：
 - 錄一段 `voice.wav`：5–15 秒、一個人清楚地說一段話、沒有背景雜音（網站公開後，任何人都會聽到這個聲音）。
 - 一起放進 Dataset，把 `VOICE` 改成 `"mine"`，`VOICE_TEXT` 改成錄音裡說的話（一字不差）。
 
@@ -179,9 +222,9 @@ python -m http.server 8000
 5. 跑完後到右邊 Output 下載 `audio.zip`，解壓縮到網站的 `assets/audio/`。
 6. 打開 `assets/audio/review.html` 一句一句試聽。
 
-**念錯字（多音字）怎麼辦：** 在 `data/voice-fixes.json` 加一行，例如 `"長頸鹿": "長[:ㄔㄤ2]頸鹿"`，再重新產生一次。
+**念錯字（多音字）怎麼辦：** 在 `data/voice-fixes.json` 加一行，例如 `"長頸鹿": "長[:ㄔㄤ2]頸鹿"`，句子裡出現這個詞就會照注音念，再重新產生一次。已經先加好「長針、長大、數一數、還剩、種子」等常見多音字。
 
-**新增題目或改了句子：** 重新跑一次步驟 2–5 即可（Dataset 可以 New Version 更新 data 資料夾）。
+**新增題目或改了句子：** 重新跑一次步驟 2–5 即可（目前題庫加上介面一共約 1,370 句中文）（Dataset 可以 New Version 更新 data 資料夾）。
 程式裡會念的固定句子都列在 `data/voice-lines.json`，改程式的語音時記得一起改。
 
 **英文單字：** 預設交給瀏覽器的英文語音（`ENGLISH = "browser"`）。想試試 BreezyVoice 念英文，改成 `"breezy"`。

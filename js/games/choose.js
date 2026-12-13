@@ -4,6 +4,8 @@
 //   "visual":   { "img": "apple", "groups": [2, 3], "op": "+" },   ← 圖片算式（可省略）
 //               { "img": "apple", "groups": [5], "remove": 2 }     ← 拿走幾個（減法）
 //   "equation": "2 + 3 = ?",      ← 問號的位置會變成放答案的框（可省略）
+//   "row": [ {"img": "apple"}, {"img": "banana"}, {"blank": true} ],  ← 一排東西，blank 的位置放答案（找規律用，可省略；
+//            沒有 blank 時只是排一排給孩子看，答案框在下面）
 //   "options":  [ {"num": 4}, {"num": 5}, {"img": "circle"} ... ],
 //   "answer":   1,                ← 正確答案是 options 的第幾個（從 0 開始）
 //   "prompt": "...", "say": "..." }
@@ -20,12 +22,17 @@ export default function chooseGame(stage, q, ctx) {
 
   const slotHTML = `<div class="slot${q.equation ? '' : ' big'}" data-drop="slot" aria-label="答案放這裡"><img class="hand" src="${img('ui-hand')}" alt=""></div>`;
   let slotHost;
-  if (q.equation) {
+  const rowHTML = (withSlot) => q.row.map((it) => (it.blank && withSlot ? slotHTML : `<div class="seq-item">${itemHTML(it, { dots })}</div>`)).join('');
+  if (q.row && q.row.some((it) => it.blank)) {
+    slotHost = h(`<div class="seq">${rowHTML(true)}</div>`);
+  } else if (q.equation) {
     const [before, after = ''] = q.equation.split('?');
     slotHost = h(`<div class="equation">${before ? `<span>${esc(before)}</span>` : ''}${slotHTML}${after ? `<span>${esc(after)}</span>` : ''}</div>`);
   } else {
     slotHost = h(`<div class="slot-wrap">${slotHTML}</div>`);
   }
+  // 一排東西但沒有空格（例如「從左邊數第 3 個」）：排在上面，答案框放下面
+  if (q.row && !q.row.some((it) => it.blank)) stage.appendChild(h(`<div class="seq">${rowHTML(false)}</div>`));
   stage.appendChild(slotHost);
   const slot = slotHost.querySelector('.slot');
 

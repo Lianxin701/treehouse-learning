@@ -149,6 +149,18 @@ def num_zh(n):
     return s
 
 
+def apply_fixes(text, fixes):
+    """voice-fixes.json：整句一樣就整句換；否則把句子裡出現的詞換成標了注音的版本（長的詞優先）"""
+    import re
+    if text in fixes:
+        return fixes[text]
+    keys = sorted((k for k in fixes if k and k in text), key=len, reverse=True)
+    if not keys:
+        return text
+    pat = re.compile("|".join(re.escape(k) for k in keys))
+    return pat.sub(lambda m: fixes[m.group()], text)
+
+
 def speakable(text):
     import re
     return re.sub(r"\d+", lambda m: num_zh(m.group()), text)
@@ -217,7 +229,7 @@ def main():
             key = f"{lang}|{text}"
             name = hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
             names[key] = name
-            content = fixes.get(text, text)
+            content = apply_fixes(text, fixes)
             if lang == "zh":
                 content = speakable(content)
             w.writerow(["voice", prompt_text, content, name])

@@ -1,0 +1,54 @@
+name: 錄製中文語音
+
+# 到 GitHub 的 Actions 頁面，選「錄製中文語音」→「Run workflow」就會開始錄音。
+# 需要先在 Settings → Secrets and variables → Actions 設定（和「英文小鎮」用一樣的值即可）：
+#   AZURE_SPEECH_KEY     Azure 語音資源的金鑰
+#   AZURE_SPEECH_REGION  Azure 語音資源的區域（例如 eastasia）
+# 一次跑不完會自動先存起來，再按一次 Run workflow 就會接著錄。
+
+on:
+  workflow_dispatch:
+    inputs:
+      packs:
+        description: '只錄哪些聲音（例如 ke,chen；空白 = 全部。ke 阿克老師、chen 晨晨老師、yu 小瑜姊姊、jhe 雲哲哥哥、an 安安）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voices
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 錄音
+        run: node tools/make-voices.mjs
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          VOICE_PACKS: ${{ inputs.packs }}
+
+      - name: 儲存音檔
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/packs
+          if git diff --cached --quiet; then
+            echo "沒有新的音檔"
+          else
+            git commit -m "錄製中文語音檔"
+            git pull --rebase
+            git push
+          fi

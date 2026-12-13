@@ -1,0 +1,39 @@
+{
+  "topic": "life",
+  "age": "3-5",
+  "questions": [
+    {"level": 1, "type": "choose", "options": [{"img": "toothbrush"}, {"img": "candy"}, {"img": "book"}], "answer": 0, "prompt": "刷牙要用什麼？", "say": "刷牙的時候，要用什麼？"},
+    {"level": 1, "type": "choose", "options": [{"img": "soap"}, {"img": "fire"}, {"img": "candy"}], "answer": 0, "prompt": "洗手要用什麼？", "say": "洗手的時候，要用什麼，才會洗得乾乾淨淨？"},
+    {"level": 1, "type": "choose", "options": [{"img": "umbrella"}, {"img": "icecream"}, {"img": "fire"}], "answer": 0, "prompt": "下雨天出門要帶什麼？", "say": "下雨天出門，要帶什麼？"},
+    {"level": 1, "type": "choose", "options": [{"img": "book"}, {"img": "fire"}, {"img": "apple"}], "answer": 1, "prompt": "哪一個很燙，不可以摸？", "say": "哪一個很燙很危險，不可以摸？"},
+    {"level": 1, "type": "choose", "options": [{"img": "tree"}, {"img": "umbrella"}, {"img": "traffic-light"}], "answer": 2, "prompt": "哪一個是紅綠燈？"},
+    {"level": 1, "type": "choose", "options": [{"img": "egg"}, {"img": "soap"}, {"img": "book"}], "answer": 2, "prompt": "想聽故事，要拿什麼？", "say": "睡前想聽故事，要拿什麼？"},
+    {"level": 1, "type": "choose", "options": [{"color": "#8cc084", "say": "綠色", "sayLang": "zh"}, {"color": "#e8705f", "say": "紅色", "sayLang": "zh"}], "answer": 1, "prompt": "看到什麼顏色的燈要停下來？", "say": "過馬路的時候，看到什麼顏色的燈，要停下來？"},
+    {"level": 1, "type": "choose", "options": [{"color": "#e8705f", "say": "紅色", "sayLang": "zh"}, {"color": "#8cc084", "say": "綠色", "sayLang": "zh"}], "answer": 1, "prompt": "看到什麼顏色的燈可以走？", "say": "過馬路的時候，看到什麼顏色的燈，才可以走？"},
+
+    {"level": 2, "type": "choose", "options": [{"img": "candy"}, {"img": "apple"}], "answer": 1, "prompt": "哪一個比較健康？", "say": "哪一個吃了比較健康？"},
+    {"level": 2, "type": "choose", "options": [{"img": "candy"}, {"img": "carrot"}], "answer": 1, "prompt": "哪一個比較健康？", "say": "哪一個吃了比較健康？"},
+    {"level": 2, "type": "choose", "options": [{"img": "candy"}, {"img": "milk"}], "answer": 1, "prompt": "哪一個比較健康？"},
+    {"level": 2, "type": "choose", "options": [{"img": "fire"}, {"img": "icecream"}, {"img": "egg"}], "answer": 1, "prompt": "天氣好熱，吃什麼涼涼的？", "say": "天氣好熱，吃什麼會涼涼的？"},
+    {"level": 2, "type": "choose", "options": [{"img": "star"}, {"img": "sun"}, {"img": "moon"}], "answer": 1, "prompt": "早上起床，天上有什麼？", "say": "早上起床，天上亮亮的是什麼？"},
+    {"level": 2, "type": "choose", "options": [{"img": "rain"}, {"img": "moon"}, {"img": "sun"}], "answer": 1, "prompt": "晚上該睡覺了，天上有什麼？", "say": "晚上該睡覺了，天上會看到什麼？"},
+    {"level": 2, "type": "choose", "options": [{"img": "soap"}, {"img": "fire"}, {"img": "milk"}], "answer": 2, "prompt": "早餐可以喝什麼？"},
+    {"level": 2, "type": "choose", "options": [{"img": "toothbrush"}, {"img": "candy"}, {"img": "icecream"}], "answer": 0, "prompt": "睡覺前要先做什麼？", "say": "睡覺前，要先做什麼事？"},
+    {"level": 2, "type": "choose", "options": [{"color": "#8cc084", "say": "綠色", "sayLang": "zh"}, {"color": "#e8705f", "say": "紅色", "sayLang": "zh"}, {"color": "#f7d55c", "say": "黃色", "sayLang": "zh"}], "answer": 2, "prompt": "黃燈是哪一個顏色？", "say": "黃燈亮了，要準備停下來。找一找，黃燈是哪一個顏色？"},
+    {"level": 2, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來",
+      "pairs": [[{"img": "toothbrush"}, {"img": "toothbrush"}], [{"img": "soap"}, {"img": "soap"}], [{"img": "umbrella"}, {"img": "umbrella"}]] },
+
+    {"level": 3, "type": "choose", "options": [{"num": 1}, {"num": 3}, {"num": 2}], "answer": 2, "prompt": "我們有幾個眼睛？"},
+    {"level": 3, "type": "choose", "options": [{"num": 2}, {"num": 3}, {"num": 1}], "answer": 2, "prompt": "我們有幾個鼻子？"},
+    {"level": 3, "type": "choose", "options": [{"num": 1}, {"num": 2}, {"num": 4}], "answer": 1, "prompt": "我們有幾隻耳朵？"},
+    {"level": 3, "type": "choose", "options": [{"num": 3}, {"num": 5}, {"num": 4}], "answer": 1, "prompt": "一隻手有幾根手指？", "say": "一隻手，有幾根手指頭？"},
+    {"level": 3, "type": "choose", "options": [{"num": 1}, {"num": 2}, {"num": 3}], "answer": 1, "prompt": "一雙鞋子有幾隻？", "say": "一雙鞋子，有幾隻？"},
+    {"level": 3, "type": "choose", "options": [{"num": 2}, {"num": 5}, {"num": 7}], "answer": 1, "prompt": "一個星期要上學幾天？", "say": "一個星期，通常要上學幾天？"},
+    {"level": 3, "type": "choose", "options": [{"img": "book"}, {"img": "candy"}, {"img": "soap"}], "answer": 2, "prompt": "吃飯前要先做什麼？", "say": "吃飯前，要先做什麼？選一個用得到的東西"},
+    {"level": 3, "type": "choose", "options": [{"img": "soap"}, {"img": "banana"}, {"img": "apple"}], "answer": 0, "prompt": "哪一個不能放進嘴巴？", "say": "哪一個不能吃，不可以放進嘴巴？"},
+    {"level": 3, "type": "choose", "options": [{"img": "apple"}, {"img": "candy"}, {"img": "carrot"}], "answer": 1, "prompt": "吃太多會蛀牙的是哪一個？", "say": "哪一個吃太多，牙齒會蛀掉？"},
+    {"level": 3, "type": "choose", "options": [{"img": "sun"}, {"img": "icecream"}, {"img": "snowflake"}], "answer": 2, "prompt": "冷冷的冬天，天上可能飄下什麼？", "say": "很冷的冬天，在高山上，天上可能會飄下什麼？"},
+    {"level": 3, "type": "match", "prompt": "把有關係的連起來", "say": "把有關係的連起來。下雨要撐傘，小雞從蛋裡出來，牛奶是牛給的",
+      "pairs": [[{"img": "rain"}, {"img": "umbrella"}], [{"img": "egg"}, {"img": "chick"}], [{"img": "cow"}, {"img": "milk"}]] }
+  ]
+}

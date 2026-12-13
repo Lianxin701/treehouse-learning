@@ -85,7 +85,7 @@ function choiceCard({ title, sub, image, color, locked, onPick }) {
 /* ---------- 首頁：選模式 ---------- */
 function showHome() {
   const s = h(`
-    <section class="screen">
+    <section class="screen home">
       <div class="home-hero">
         <div class="friends">
           ${config.topics.map((t) => `<img src="${img(t.char)}" alt="">`).join('')}

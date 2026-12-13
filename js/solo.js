@@ -5,7 +5,7 @@
 import { h, esc, img, pick, shuffle, starBurst, praiseText, wait } from './ui.js';
 import { speak, stopSpeaking } from './speech.js';
 import * as sound from './sound.js';
-import { getLevel, setLevel, recordAnswer, recordPlay } from './settings.js';
+import { getLevel, setLevel, recordAnswer, recordPlay, getSeen, markSeen, pickFresh, questionKey } from './settings.js';
 import countGame from './games/count.js';
 import chooseGame from './games/choose.js';
 import matchGame from './games/match.js';
@@ -80,14 +80,19 @@ export async function startSolo(opts) {
     char.classList.add(cls);
   }
 
+  // 題庫：記住最近出過哪些題目（存在這台裝置），下次優先出沒玩過的
+  const bankKey = custom ? null : `${topic.id}/${age.id}`;
+  const seen = bankKey ? getSeen(bankKey) : new Map();
+
   function nextQuestion() {
     if (order) return order[index];
-    let pool = questions.filter((x) => (x.level || 1) === level && !used.has(x));
+    const atLevel = questions.filter((x) => (x.level || 1) === level);
+    let pool = atLevel.filter((x) => !used.has(x));
     if (!pool.length) {
-      questions.filter((x) => (x.level || 1) === level).forEach((x) => used.delete(x));
-      pool = questions.filter((x) => (x.level || 1) === level);
+      atLevel.forEach((x) => used.delete(x));
+      pool = atLevel;
     }
-    return pick(pool);
+    return pickFresh(pool, seen);
   }
 
   function adjust(firstTry) {
@@ -105,6 +110,11 @@ export async function startSolo(opts) {
     dots.forEach((d, i) => { d.className = i < index ? 'done' : i === index ? 'now' : ''; });
     q = nextQuestion();
     used.add(q);
+    if (bankKey) {
+      const k = questionKey(q);
+      markSeen(bankKey, k);
+      seen.set(k, seen.size + 1e6); // 這一輪裡也算「剛出過」
+    }
     promptText.textContent = q.prompt;
     let attempts = 0;
     let finished = false;
