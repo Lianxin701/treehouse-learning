@@ -18,7 +18,7 @@ import { pickRound } from './quiz.js';
 
 const ROUND = 10;
 const LOCK_MS = 2000;
-const AGE_ORDER = ['3-5', '6-8', '9-10'];
+const AGE_ORDER = ['3-5', '6-8', '9-10', '11-13'];
 /** 每位玩家的按鍵：玩家 1 用 1–4，玩家 2 用 7–0（之後的玩家 3、4 先預留） */
 const KEYS = [['1', '2', '3', '4'], ['7', '8', '9', '0'], ['q', 'w', 'e', 'r'], ['u', 'i', 'o', 'p']];
 

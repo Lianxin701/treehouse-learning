@@ -19,7 +19,7 @@ export const PICTURES = [
 const PICTURE_IDS = new Set(PICTURES.map((p) => p.id));
 export const pictureName = (id) => PICTURES.find((p) => p.id === id)?.name || '';
 
-export const AGES = { '3-5': '小小班', '6-8': '低年級', '9-10': '中年級' };
+export const AGES = { '3-5': '小小班', '6-8': '低年級', '9-10': '中年級', '11-13': '高年級' };
 export const MAX_QUESTIONS = 30;
 export const MAX_OPTIONS = 4;
 const MAX_TEXT = 60;

@@ -7,14 +7,21 @@
   "ages": [
     { "id": "3-5",  "name": "小小班", "range": "3–5 歲",  "img": "sprout",  "color": "#e8f4dc" },
     { "id": "6-8",  "name": "低年級", "range": "6–8 歲",  "img": "sapling", "color": "#fff1cf" },
-    { "id": "9-10", "name": "中年級", "range": "9–10 歲", "img": "tree",    "color": "#fbe0d4" }
+    { "id": "9-10", "name": "中年級", "range": "9–10 歲", "img": "tree",    "color": "#fbe0d4" },
+    { "id": "11-13", "name": "高年級", "range": "11–13 歲", "img": "big-tree", "color": "#e3e6f7" }
   ],
   "topics": [
-    { "id": "math",    "name": "數學",     "sub": "數一數、加加減減", "char": "bear",     "charName": "小熊",   "color": "#ffe0b8", "ready": true },
-    { "id": "english", "name": "英文",     "sub": "字母和單字",       "char": "bunny",    "charName": "小兔",   "color": "#fbdbe0", "ready": true },
-    { "id": "zhuyin",  "name": "注音國字", "sub": "ㄅㄆㄇ",           "char": "hedgehog", "charName": "小刺蝟", "color": "#f1e2cf", "ready": true },
-    { "id": "nature",  "name": "自然常識", "sub": "動物、植物、天氣", "char": "turtle",   "charName": "小烏龜", "color": "#dcefd2", "ready": true },
-    { "id": "life",    "name": "生活常識", "sub": "安全、衛生",       "char": "piggy",    "charName": "小豬",   "color": "#fde3e7", "ready": true },
-    { "id": "logic",   "name": "邏輯思考", "sub": "找規律、排順序",   "char": "owl",      "charName": "貓頭鷹", "color": "#e6e0f6", "ready": true }
+    { "id": "math",    "name": "數學",     "sub": "數一數、加加減減", "char": "bear",     "charName": "小熊",   "color": "#ffe0b8", "ready": true,
+      "byAge": { "11-13": { "sub": "分數、比例、方程式" } } },
+    { "id": "english", "name": "英文",     "sub": "字母和單字",       "char": "bunny",    "charName": "小兔",   "color": "#fbdbe0", "ready": true,
+      "byAge": { "11-13": { "sub": "單字和文法" } } },
+    { "id": "zhuyin",  "name": "注音國字", "sub": "ㄅㄆㄇ",           "char": "hedgehog", "charName": "小刺蝟", "color": "#f1e2cf", "ready": true,
+      "byAge": { "11-13": { "name": "國語", "sub": "成語、字詞、修辭" } } },
+    { "id": "nature",  "name": "自然常識", "sub": "動物、植物、天氣", "char": "turtle",   "charName": "小烏龜", "color": "#dcefd2", "ready": true,
+      "byAge": { "11-13": { "name": "自然科學", "sub": "生物、物理、地球" } } },
+    { "id": "life",    "name": "生活常識", "sub": "安全、衛生",       "char": "piggy",    "charName": "小豬",   "color": "#fde3e7", "ready": true,
+      "byAge": { "11-13": { "name": "社會", "sub": "地理、歷史、公民" } } },
+    { "id": "logic",   "name": "邏輯思考", "sub": "找規律、排順序",   "char": "owl",      "charName": "貓頭鷹", "color": "#e6e0f6", "ready": true,
+      "byAge": { "11-13": { "sub": "推理、規律、空間" } } }
   ]
 }

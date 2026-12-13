@@ -114,7 +114,7 @@ function showAge() {
   for (const a of config.ages) {
     grid.appendChild(choiceCard({
       title: a.name, sub: a.range, image: a.img, color: a.color,
-      onPick: () => { choice.age = a; speak(`${a.name}，${a.range.replace('–', '到')}`); go('topic'); },
+      onPick: () => { choice.age = a; speak(`${a.name}，${a.range.replace('–', '到').replace(/\s/g, '')}`); go('topic'); },
     }));
   }
   mount(s);
@@ -127,7 +127,9 @@ function showTopics() {
   const s = h('<section class="screen"><div class="choice-grid topics"></div></section>');
   s.prepend(header('想玩什麼呢？', () => history.back()));
   const grid = s.querySelector('.choice-grid');
-  for (const t of config.topics) {
+  for (const base of config.topics) {
+    // 有些主題在不同年齡有不同的名稱（例如高年級的「注音國字」叫「國語」）
+    const t = { ...base, ...(base.byAge?.[choice.age.id] || {}) };
     grid.appendChild(choiceCard({
       title: t.name, sub: t.sub, image: t.char, color: t.color, locked: !t.ready,
       onPick: () => play(t),
