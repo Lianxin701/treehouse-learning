@@ -119,7 +119,20 @@ function pickVoice(lang) {
   }
   const { zhVoice } = getVoicePref();
   const list = listZhVoices();
-  return list.find((v) => v.voiceURI === zhVoice) || list[0];
+  return list.find((v) => v.voiceURI === zhVoice) || packDeviceVoice(zhVoice, list) || list[0];
+}
+
+/**
+ * 聲音角色還沒錄好時，找這台裝置上同一個聲音來念。
+ * 例如 Edge 瀏覽器有「Microsoft YunJhe Online (Natural)」，就是阿克老師用的同一個聲音。
+ */
+function packDeviceVoice(zhVoice, list) {
+  const id = zhVoice.startsWith('pack:') ? zhVoice.slice(5) : zhVoice === 'auto' ? defaultPack : null;
+  const p = id && packs.find((x) => x.id === id);
+  const m = p && /^[a-z]{2}-[A-Z]{2}-(\w+?)Neural$/.exec(p.voice || '');
+  if (!m) return null;
+  const name = m[1].toLowerCase();
+  return list.find((v) => v.name.toLowerCase().replace(/\s/g, '').includes(name)) || null;
 }
 
 function synthSay(lang, text) {
