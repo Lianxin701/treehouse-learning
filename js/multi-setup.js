@@ -9,7 +9,7 @@ import { setToTopic } from './sets.js';
 
 export { CHARACTERS };
 
-const AGE_SHORT = { '3-5': '小小班', '6-8': '低年級', '9-10': '中年級' };
+const AGE_SHORT = { '3-5': '小小班', '6-8': '低年級', '9-10': '中年級', '11-13': '高年級' };
 
 const prefersTouch = () => window.matchMedia('(pointer: coarse)').matches;
 
