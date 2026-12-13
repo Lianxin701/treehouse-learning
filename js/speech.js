@@ -1,11 +1,13 @@
 // 語音：
 //  1. 先找事先用 BreezyVoice 產生好的音檔（assets/audio/manifest.json 列出每句話對應的檔案）
 //  2. 找不到音檔，就用瀏覽器內建的語音（中文優先找台灣國語 zh-TW、比較自然的聲音）
-//  家長專區可以指定這台裝置的某個中文聲音（就不用音檔）和速度；英文不受影響。
+//  中文另外有「聲音角色」（Azure 預錄的阿克老師、晨晨老師……，tools/make-voices.mjs 錄製）。
+//  家長專區可以選聲音角色或這台裝置的某個中文聲音，和速度；英文不受影響。
 // 音檔怎麼產生：見 README「產生語音音檔」與 tools/breezyvoice_kaggle.py。
 
 import { isMuted, getVoicePref } from './settings.js';
 import { ac } from './sound.js';
+import { voiceKey, phraseHash } from './phrases.js';
 
 /* ---------- 事先錄好的音檔 ---------- */
 let manifest = {};          // { "zh|好棒！": "3f2a9c1b0d4e.mp3", ... }
@@ -17,6 +19,33 @@ const ready = fetch('assets/audio/manifest.json', { cache: 'no-cache' })
     Object.keys(manifest).forEach((k) => langsWithAudio.add(k.split('|')[0]));
   })
   .catch(() => {});
+
+/* ---------- 中文聲音角色（Azure 預錄：阿克老師、晨晨老師……，見 data/voicepacks.json） ---------- */
+let packs = [];             // [{ id, name, desc, voice, pitch }]
+let defaultPack = null;
+let packFiles = {};         // { 聲音資料夾: Set(檔名) }
+const packsReady = Promise.all([
+  fetch('data/voicepacks.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})),
+  fetch('assets/audio/packs/manifest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})),
+]).then(([cfg, man]) => {
+  packs = cfg.packs || [];
+  defaultPack = cfg.default || null;
+  packFiles = Object.fromEntries(Object.entries(man.files || {}).map(([k, v]) => [k, new Set(v)]));
+}).catch(() => {});
+
+/** 聲音角色清單，加上錄好了幾句（家長專區用） */
+export async function listPacks() {
+  await packsReady;
+  return packs.map((p) => ({ ...p, recorded: packFiles[voiceKey(p)]?.size || 0 }));
+}
+/** 這句話在某個聲音角色有沒有錄好的音檔 → 路徑 */
+function packFile(id, text) {
+  const p = packs.find((x) => x.id === id);
+  if (!p) return null;
+  const key = voiceKey(p);
+  const h = phraseHash(text);
+  return packFiles[key]?.has(h) ? `packs/${key}/${h}.mp3` : null;
+}
 
 const buffers = new Map();  // 檔名 → Promise<AudioBuffer>
 function loadBuffer(file) {
@@ -90,7 +119,7 @@ function pickVoice(lang) {
   }
   const { zhVoice } = getVoicePref();
   const list = listZhVoices();
-  return (zhVoice !== 'auto' && list.find((v) => v.voiceURI === zhVoice)) || list[0];
+  return list.find((v) => v.voiceURI === zhVoice) || list[0];
 }
 
 function synthSay(lang, text) {
@@ -112,15 +141,28 @@ function synthSay(lang, text) {
 let gen = 0;                 // 每次打斷就 +1，舊的排程就會自己停下來
 let chain = Promise.resolve();
 
+/**
+ * 中文要播哪個音檔：
+ *   家長選了聲音角色（pack:阿克老師…）→ 那個角色錄好的音檔
+ *   自動 → BreezyVoice 音檔（有的話）→ 預設角色（阿克老師）錄好的音檔
+ *   家長選了這台裝置的某個聲音 → 不用音檔
+ * 找不到音檔就用瀏覽器語音念。
+ */
+function zhFile(text) {
+  const { zhVoice } = getVoicePref();
+  if (zhVoice.startsWith('pack:')) return packFile(zhVoice.slice(5), text);
+  if (zhVoice !== 'auto') return null;
+  return manifest[`zh|${text}`] || (defaultPack && packFile(defaultPack, text)) || null;
+}
+
 async function playParts(parts, g) {
   await ready;
+  await packsReady;
   for (const [lang, raw] of parts) {
     const text = String(raw ?? '').trim();
     if (!text || g !== gen || isMuted()) return;
     const key = `${lang}|${text}`;
-    // 家長在家長專區選了這台裝置的某個中文聲音：中文就不用錄好的音檔
-    const useFile = !(lang === 'zh' && getVoicePref().zhVoice !== 'auto');
-    const file = useFile ? manifest[key] : null;
+    const file = lang === 'zh' ? zhFile(text) : manifest[key];
     if (file) {
       try {
         const buf = await loadBuffer(file);
@@ -128,7 +170,7 @@ async function playParts(parts, g) {
         await playBuffer(buf);
         continue;
       } catch { /* 音檔壞了就用瀏覽器語音 */ }
-    } else if (useFile) {
+    } else if (lang !== 'zh' || getVoicePref().zhVoice === 'auto') {
       warnMissing(key);
     }
     if (g !== gen) return;

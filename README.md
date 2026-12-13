@@ -69,7 +69,10 @@ js/games/match.js     玩法：配對連連看
 js/drag.js            拖曳（滑鼠、觸控、多點觸控都可以）
 js/speech.js          念題目（先播 assets/audio 的音檔，沒有才用瀏覽器語音）
 data/voice-lines.json 介面會念的固定句子（產生音檔用）
-data/voice-fixes.json 多音字更正（產生音檔用）
+data/voice-fixes.json 多音字更正（BreezyVoice 產生音檔用）
+data/voicepacks.json  中文聲音角色（阿克老師……，Azure 預錄）
+js/phrases.js         句子 → 音檔名稱（錄音程式和遊戲共用）
+tools/make-voices.mjs 用 Azure 錄中文聲音角色（GitHub Actions「錄製中文語音」）
 tools/breezyvoice_kaggle.py  在 Kaggle 用 BreezyVoice 產生所有音檔
 assets/audio/         產生好的音檔與 manifest.json
 js/sound.js           音效（即時合成，不需要音檔）
@@ -178,7 +181,19 @@ python -m http.server 8000
 
 ## 語音
 
-**換中文聲音（最快）：** 家長專區 →「中文語音」，從這台裝置的國語聲音裡挑一個、調速度，按「試聽」。
+**中文聲音角色（和「英文小鎮」同一組）：** 阿克老師（預設）、晨晨老師、小瑜姊姊、雲哲哥哥、安安，
+是用 Microsoft Azure 語音服務預先錄好的台灣國語音檔（清單在 `data/voicepacks.json`）。
+家長專區 →「中文語音」可以選角色。還沒錄到的句子會先用這台裝置的聲音念。
+
+錄音（第一次、或新增題目之後）：
+1. GitHub 這個 repo → Settings → Secrets and variables → Actions → New repository secret，
+   新增 `AZURE_SPEECH_KEY` 和 `AZURE_SPEECH_REGION`（和英文小鎮用一樣的值）。
+2. Actions →「錄製中文語音」→ Run workflow。`packs` 可以只填 `ke`（先錄阿克老師），空白就是全部。
+3. 每個角色約 1,400 句、約 15,000 字（Azure 免費方案每月 50 萬字）。免費方案有速度限制，每個角色約 75 分鐘；
+   一次最多跑約 5 個多小時，沒錄完會先存起來，再按一次 Run workflow 就會接著錄。錄好的音檔會自動存進 `assets/audio/packs/`，網站會自動更新。
+   已經錄過的句子不會重錄。
+
+**換成這台裝置的聲音：** 家長專區 →「中文語音」，從這台裝置的國語聲音裡挑一個、調速度，按「試聽」。
 選了某個聲音之後，中文就一律用它（不用錄好的音檔）；英文的聲音不會改變。
 - 電腦：Edge 瀏覽器內建比較自然的「Microsoft HsiaoChen／HsiaoYu／YunJhe Online (Natural)」台灣國語聲音；Chrome 有「Google 國語（臺灣）」。
 - iPhone／iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣），下載「美佳（增強版）」等聲音後就會出現在清單裡。

@@ -8,7 +8,7 @@
 // 所有資料只存在這台裝置的瀏覽器（localStorage）。
 
 import { h, esc, img, shake } from './ui.js';
-import { speak, stopSpeaking, listZhVoices, hasRecordedZh } from './speech.js';
+import { speak, stopSpeaking, listZhVoices, hasRecordedZh, listPacks } from './speech.js';
 import * as sound from './sound.js';
 import { getSets, getSet, saveSet, deleteSet, getStats, getLevels, clearStats, getVoicePref, setVoicePref } from './settings.js';
 import { CHARACTERS } from './characters.js';
@@ -146,7 +146,7 @@ export function showParentAdmin({ mount, config, onBack, onPlay, onEdit }) {
       </div>
       <div class="panel card voice-panel">
         <h3>中文語音</h3>
-        <p class="hint">選一個這台裝置上聽起來最舒服的中文聲音，按「試聽」聽聽看。英文的聲音不會改變。只影響這台裝置。</p>
+        <p class="hint">可以選「聲音角色」（和英文小鎮一樣的阿克老師、晨晨老師……），或這台裝置自己的中文聲音，按「試聽」聽聽看。英文的聲音不會改變。只影響這台裝置。</p>
         <div class="row voice-row">
           <label class="field"><span>聲音</span><select class="voice-select"></select></label>
           <label class="field"><span>速度</span><select class="rate-select">
@@ -274,14 +274,31 @@ export function showParentAdmin({ mount, config, onBack, onPlay, onEdit }) {
     const pref = getVoicePref();
     const list = listZhVoices();
     const recorded = await hasRecordedZh();
+    const packList = await listPacks();
+    const defP = packList[0]; // 預設角色排第一個（阿克老師）
     vSel.replaceChildren();
-    vSel.appendChild(new Option(recorded ? '自動（用錄好的語音檔）' : '自動（挑最自然的聲音）', 'auto'));
-    list.forEach((v) => vSel.appendChild(new Option(`${v.name}${/tw|taiwan|台灣|臺灣/i.test(v.lang + v.name) ? '' : '（非台灣腔）'}`, v.voiceURI)));
-    vSel.value = list.some((v) => v.voiceURI === pref.zhVoice) ? pref.zhVoice : 'auto';
+    vSel.appendChild(new Option(recorded ? '自動（用錄好的語音檔）' : defP?.recorded ? `自動（${defP.name}）` : '自動（挑最自然的聲音）', 'auto'));
+    if (packList.length) {
+      const g = document.createElement('optgroup');
+      g.label = '聲音角色';
+      packList.forEach((p) => g.appendChild(new Option(`${p.name}（${p.desc}）${p.recorded ? '' : '・還沒錄好'}`, `pack:${p.id}`)));
+      vSel.appendChild(g);
+    }
+    if (list.length) {
+      const g = document.createElement('optgroup');
+      g.label = '這台裝置的聲音';
+      list.forEach((v) => g.appendChild(new Option(`${v.name}${/tw|taiwan|台灣|臺灣/i.test(v.lang + v.name) ? '' : '（非台灣腔）'}`, v.voiceURI)));
+      vSel.appendChild(g);
+    }
+    const values = [...vSel.options].map((o) => o.value);
+    vSel.value = values.includes(pref.zhVoice) ? pref.zhVoice : 'auto';
     rSel.value = String([0.75, 0.9, 1.05].reduce((a, b) => (Math.abs(b - pref.zhRate) < Math.abs(a - pref.zhRate) ? b : a)));
-    vMsg.textContent = list.length
-      ? `這台裝置有 ${list.length} 個國語聲音。電腦上的 Edge 瀏覽器有比較自然的「Natural」聲音；iPhone／iPad 可以到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣）」下載「美佳（增強版）」。`
-      : '這台裝置找不到國語聲音。可以到系統設定的「文字轉語音」下載中文（台灣）語音。';
+    const notReady = packList.filter((p) => !p.recorded).map((p) => p.name);
+    vMsg.textContent = [
+      notReady.length ? `「${notReady.join('、')}」的音檔還沒錄好，選了會先用這台裝置的聲音念（錄音方法見 README）。` : '',
+      '速度只影響這台裝置的聲音。',
+      list.length ? '想要更自然的裝置聲音：電腦用 Edge 瀏覽器有「Natural」聲音；iPhone／iPad 到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣）」下載「美佳（增強版）」。' : '這台裝置找不到國語聲音，可以到系統設定的「文字轉語音」下載中文（台灣）語音。',
+    ].filter(Boolean).join('');
   }
   vSel.addEventListener('change', () => { setVoicePref({ zhVoice: vSel.value }); });
   rSel.addEventListener('change', () => { setVoicePref({ zhRate: +rSel.value }); });

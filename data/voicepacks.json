@@ -1,0 +1,11 @@
+{
+  "_說明": "中文聲音角色（和「英文小鎮」同一組 Azure 聲音）。改了這裡，到 GitHub 的 Actions 執行「錄製中文語音」就會補錄。",
+  "default": "ke",
+  "packs": [
+    { "id": "ke",   "name": "阿克老師", "desc": "沉穩男聲",   "voice": "zh-TW-YunJheNeural",   "pitch": "-5%" },
+    { "id": "chen", "name": "晨晨老師", "desc": "溫柔女聲",   "voice": "zh-TW-HsiaoChenNeural" },
+    { "id": "yu",   "name": "小瑜姊姊", "desc": "活潑女聲",   "voice": "zh-TW-HsiaoYuNeural" },
+    { "id": "jhe",  "name": "雲哲哥哥", "desc": "清楚男聲",   "voice": "zh-TW-YunJheNeural" },
+    { "id": "an",   "name": "安安",     "desc": "小女孩聲音", "voice": "zh-TW-HsiaoYuNeural", "pitch": "+10%" }
+  ]
+}
