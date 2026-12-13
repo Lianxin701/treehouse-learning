@@ -6,10 +6,11 @@
 //  - 語音：每題自動念「年紀最小那位」的題目（大家年齡一樣就是共用的那題）；
 //    中間的「再聽一次」重念這一段；年齡不同時，每人區塊另有自己的「聽」按鈕
 //  - 觸控用 pointerdown，多位玩家同時按都會各自反應；電腦可用鍵盤
-//
-// 程式以「玩家陣列」來寫，之後加 3–4 人只要補畫面切法（CSS）。
+//  - 2–4 人：3、4 人時畫面切成上下兩排（面對面時上排倒過來）
+//  - 合作（mode: 'coop'）：每個人答自己的題目，大家都答對了才換下一題；
+//    沒有名次，第一次就答對會幫大家拿一顆星星，答錯兩次會提示正確答案
 
-import { h, esc, img, itemHTML, visualHTML, starBurst, wait } from './ui.js';
+import { h, esc, img, itemHTML, visualHTML, rowHTML, starBurst, wait } from './ui.js';
 import { speak, stopSpeaking } from './speech.js';
 import * as sound from './sound.js';
 import { isMuted, setMuted } from './settings.js';
@@ -21,7 +22,8 @@ const AGE_ORDER = ['3-5', '6-8', '9-10'];
 /** 每位玩家的按鍵：玩家 1 用 1–4，玩家 2 用 7–0（之後的玩家 3、4 先預留） */
 const KEYS = [['1', '2', '3', '4'], ['7', '8', '9', '0'], ['q', 'w', 'e', 'r'], ['u', 'i', 'o', 'p']];
 
-export async function startDuel({ topic, players, seat, mount, onHome, onAgain }) {
+export async function startDuel({ topic, players, seat, mode = 'race', mount, onHome, onAgain }) {
+  const coop = mode === 'coop';
   // 每個年齡各挑一組 10 題；同年齡的玩家共用同一組（年齡依小到大排，ages[0] 是最小的）
   const ages = AGE_ORDER.filter((a) => players.some((p) => p.age === a));
   const rounds = new Map();
@@ -33,7 +35,7 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
     } else {
       await Promise.all(ages.map(async (a) => {
         const bank = await fetch(`data/${topic.id}/${a}.json`, { cache: 'no-cache' }).then((r) => r.json());
-        rounds.set(a, pickRound(bank.questions, a, ROUND));
+        rounds.set(a, pickRound(bank.questions, a, ROUND, `${topic.id}/${a}`));
       }));
     }
   } catch {
@@ -49,7 +51,7 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); if (alive) fn(); }, ms); timers.add(t); };
 
   const ps = players.map((p, i) => ({
-    ...p, i, score: 0, wrong: 0, times: [], lockedUntil: 0, zone: null, q: null,
+    ...p, i, score: 0, wrong: 0, times: [], lockedUntil: 0, zone: null, q: null, done: false, tries: 0,
   }));
   /** 念某位玩家的題目；年齡不同時先說是誰的題目 */
   const sayFor = (p) => {
@@ -59,7 +61,7 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
   };
   const youngest = () => ps.find((p) => p.age === ages[0]);
 
-  const root = h(`<section class="duel seat-${seat} players-${ps.length}"></section>`);
+  const root = h(`<section class="duel seat-${seat} players-${ps.length}${ps.length > 2 ? ' many' : ''}${coop ? ' coop' : ''}"></section>`);
   ps.forEach((p) => {
     p.zone = h(`
       <div class="zone p${p.i}" style="--pc:${esc(p.color)};--pl:${esc(p.light)}">
@@ -73,6 +75,7 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
           <div class="zone-body"></div>
         </div>
         <div class="zone-lock" hidden><span>等一下下⋯</span><i></i></div>
+        <div class="zone-done" hidden><img src="${img('ui-check')}" alt=""><span>答對了！</span><small>等等好朋友</small></div>
       </div>`);
     p.zone.querySelector('.zone-listen')?.addEventListener('pointerdown', (e) => {
       e.preventDefault();
@@ -85,9 +88,11 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
       <button class="btn icon-btn d-home" type="button" aria-label="離開比賽"><img src="${img('ui-home')}" alt=""></button>
       <button class="btn d-listen" type="button"><img src="${img('ui-listen')}" alt=""><span>再聽一次</span></button>
       <span class="d-count">1/${total}</span>
+      ${coop ? `<span class="d-team" aria-label="大家的星星"><img src="${img('star')}" alt=""><b>0</b></span>` : ''}
       <button class="btn icon-btn d-mute" type="button" aria-label="靜音"><img alt=""></button>
     </div>`);
   root.insertBefore(center, ps[1].zone);
+  let teamStars = 0;
 
   document.body.classList.add('duel-mode');
   const onKey = (e) => handleKey(e);
@@ -141,6 +146,7 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
     let visual = '';
     if (q.show) visual = `<div class="show-item${q.show.letter ? ' letter' : ''}${q.show.lang === 'en' ? ' en' : ''}">${itemHTML(q.show)}</div>`;
     else if (q.visual) visual = visualHTML(q.visual);
+    if (q.row) visual += rowHTML(q.row);
     const eq = q.equation
       ? `<div class="zone-eq">${esc(q.equation).replace('?', '<b class="qbox">?</b>')}</div>` : '';
     const opts = q.options.map((o, k) => `
@@ -162,7 +168,10 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
     ps.forEach((p) => {
       p.q = rounds.get(p.age)[qi];
       p.lockedUntil = 0;
+      p.done = false;
+      p.tries = 0;
       p.zone.querySelector('.zone-lock').hidden = true;
+      p.zone.querySelector('.zone-done').hidden = true;
       const body = p.zone.querySelector('.zone-body');
       body.innerHTML = questionHTML(p);
       body.querySelectorAll('.opt').forEach((b) => {
@@ -175,11 +184,13 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
   }
 
   function answer(p, k) {
-    if (!alive || solved || !playing) return;
+    if (!alive || solved || !playing || p.done) return;
     const now = performance.now();
     if (now < p.lockedUntil) return;
     const btn = p.zone.querySelector(`.opt[data-k="${k}"]`);
     if (!btn || btn.classList.contains('out')) return;
+
+    if (coop) { answerCoop(p, k, btn, now); return; }
 
     if (k === p.q.answer) {
       solved = true;
@@ -210,6 +221,44 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
       const bar = lock.querySelector('i');
       bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
       later(() => { if (!solved) lock.hidden = true; }, LOCK_MS);
+    }
+  }
+
+  /** 合作：每個人都要答對自己的題目；第一次就答對幫大家拿一顆星星 */
+  function answerCoop(p, k, btn, now) {
+    if (k === p.q.answer) {
+      p.done = true;
+      p.times.push(now - shownAt);
+      btn.classList.add('right');
+      if (p.tries === 0) {
+        p.score += 1;
+        teamStars += 1;
+        center.querySelector('.d-team b').textContent = teamStars;
+        p.zone.querySelector('.zone-score b').textContent = p.score;
+      }
+      sound.correct();
+      starBurst(8, p.zone);
+      p.zone.classList.add('win');
+      const waiting = ps.some((o) => !o.done);
+      const done = p.zone.querySelector('.zone-done');
+      done.querySelector('small').hidden = !waiting;
+      later(() => { if (p.done) done.hidden = false; }, 500);
+      if (waiting) { speak(`${p.name}答對了！`); return; }
+      solved = true;
+      speak('大家都答對了！');
+      later(() => {
+        ps.forEach((o) => o.zone.classList.remove('win'));
+        qi += 1;
+        if (qi >= total) finish(); else showQuestion();
+      }, 2000);
+    } else {
+      p.wrong += 1;
+      p.tries += 1;
+      sound.wrong();
+      btn.classList.add('out');
+      // 錯兩次：輕輕提示正確答案（合作不比快，只要短暫停一下避免亂按）
+      if (p.tries >= 2) p.zone.querySelector(`.opt[data-k="${p.q.answer}"]`)?.classList.add('nudge');
+      p.lockedUntil = now + 1000;
     }
   }
 
@@ -244,6 +293,7 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
 
   function finish() {
     playing = false;
+    if (coop) { finishCoop(); return; }
     const got = awards();
     const sorted = [...ps].sort((a, b) => b.score - a.score);
     const rankOf = (p) => 1 + sorted.filter((o) => o.score > p.score).length;
@@ -274,6 +324,35 @@ export async function startDuel({ topic, players, seat, mount, onHome, onAgain }
     const parts = [['zh', '比賽結束！']];
     if (top.length === ps.length) parts.push(['zh', '平手！']);
     else top.forEach((p) => parts.push(['zh', `${p.name}得到第一名！`]));
+    ps.forEach((p) => parts.push(['zh', `${p.name}是${got.get(p).name}`]));
+    parts.push(['zh', '大家都好棒！']);
+    speak(parts);
+  }
+
+  function finishCoop() {
+    const got = awards();
+    sound.fanfare();
+    ps.forEach((p) => {
+      const a = got.get(p);
+      p.zone.querySelector('.zone-lock').hidden = true;
+      p.zone.querySelector('.zone-done').hidden = true;
+      p.zone.querySelector('.zone-body').innerHTML = `
+        <div class="zone-result">
+          <div class="rank r1">一起完成了！</div>
+          <div class="award"><img src="${img('heart')}" alt="">${esc(a.name)}</div>
+          <p>${esc(a.text)}</p>
+          <p class="got">幫大家拿到 ${p.score} 顆星星</p>
+        </div>`;
+      p.zone.querySelector('.zone-char').classList.add('cheer');
+      starBurst(8, p.zone);
+    });
+    center.innerHTML = `
+      <span class="d-team big" aria-label="大家的星星"><img src="${img('star')}" alt=""><b>${teamStars}</b></span>
+      <button class="btn primary d-again" type="button"><img src="${img('ui-again')}" alt="">再玩</button>
+      <button class="btn d-home2" type="button"><img src="${img('ui-home')}" alt="">首頁</button>`;
+    center.querySelector('.d-again').addEventListener('click', () => { sound.tap(); onAgain(); });
+    center.querySelector('.d-home2').addEventListener('click', () => { sound.tap(); onHome(); });
+    const parts = [['zh', '一起完成了！'], ['zh', `大家一共拿到${teamStars}顆星星`]];
     ps.forEach((p) => parts.push(['zh', `${p.name}是${got.get(p).name}`]));
     parts.push(['zh', '大家都好棒！']);
     speak(parts);

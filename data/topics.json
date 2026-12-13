@@ -12,9 +12,9 @@
   "topics": [
     { "id": "math",    "name": "數學",     "sub": "數一數、加加減減", "char": "bear",     "charName": "小熊",   "color": "#ffe0b8", "ready": true },
     { "id": "english", "name": "英文",     "sub": "字母和單字",       "char": "bunny",    "charName": "小兔",   "color": "#fbdbe0", "ready": true },
-    { "id": "zhuyin",  "name": "注音國字", "sub": "ㄅㄆㄇ",           "char": "hedgehog", "charName": "小刺蝟", "color": "#f1e2cf", "ready": false },
-    { "id": "nature",  "name": "自然常識", "sub": "動物、植物、天氣", "char": "turtle",   "charName": "小烏龜", "color": "#dcefd2", "ready": false },
-    { "id": "life",    "name": "生活常識", "sub": "安全、衛生",       "char": "piggy",    "charName": "小豬",   "color": "#fde3e7", "ready": false },
-    { "id": "logic",   "name": "邏輯思考", "sub": "找規律、排順序",   "char": "owl",      "charName": "貓頭鷹", "color": "#e6e0f6", "ready": false }
+    { "id": "zhuyin",  "name": "注音國字", "sub": "ㄅㄆㄇ",           "char": "hedgehog", "charName": "小刺蝟", "color": "#f1e2cf", "ready": true },
+    { "id": "nature",  "name": "自然常識", "sub": "動物、植物、天氣", "char": "turtle",   "charName": "小烏龜", "color": "#dcefd2", "ready": true },
+    { "id": "life",    "name": "生活常識", "sub": "安全、衛生",       "char": "piggy",    "charName": "小豬",   "color": "#fde3e7", "ready": true },
+    { "id": "logic",   "name": "邏輯思考", "sub": "找規律、排順序",   "char": "owl",      "charName": "貓頭鷹", "color": "#e6e0f6", "ready": true }
   ]
 }

@@ -3,6 +3,7 @@
 // 這樣同一個題庫就能同時給單人模式和多人模式用，不用另外寫題目。
 
 import { shuffle } from './ui.js';
+import { getSeen, markSeen, questionKey } from './settings.js';
 
 const MAX_OPTIONS = 4; // 多人模式每人最多 4 個按鍵
 
@@ -15,7 +16,7 @@ function trimOptions(options, answer) {
 }
 
 function fromChoose(q) {
-  return { prompt: q.prompt, say: q.say ?? q.prompt, visual: q.visual, equation: q.equation, ...trimOptions(q.options, q.answer) };
+  return { prompt: q.prompt, say: q.say ?? q.prompt, visual: q.visual, row: q.row, equation: q.equation, ...trimOptions(q.options, q.answer) };
 }
 
 function fromCount(q, age) {
@@ -50,9 +51,18 @@ export function toQuiz(q, age) {
   return null;
 }
 
-/** 從題庫挑出一場比賽的題目：前面簡單、後面慢慢變難 */
-export function pickRound(questions, age, total = 10) {
-  const byLevel = (lv) => shuffle(questions.filter((q) => (q.level || 1) === lv));
+/**
+ * 從題庫挑出一場比賽的題目：前面簡單、後面慢慢變難。
+ * bank（可省略）：例如 "math/6-8"，會優先挑這台裝置最近沒出過的題目，並記下這次出了哪些。
+ */
+export function pickRound(questions, age, total = 10, bank = null) {
+  const seen = bank ? getSeen(bank) : new Map();
+  // 同一難度裡：沒出過的排前面（順序打亂），出過的照「越久以前越前面」
+  const fresh = (list) => {
+    const withT = shuffle(list).map((q) => ({ q, t: seen.get(questionKey(q)) || 0 }));
+    return withT.sort((a, b) => a.t - b.t).map((x) => x.q);
+  };
+  const byLevel = (lv) => fresh(questions.filter((q) => (q.level || 1) === lv));
   const plan = [[1, Math.ceil(total * 0.4)], [2, Math.ceil(total * 0.3)], [3, total]];
   const chosen = [];
   for (const [lv, n] of plan) {
@@ -62,9 +72,11 @@ export function pickRound(questions, age, total = 10) {
     }
   }
   // 題目不夠就從全部再補
-  for (const q of shuffle(questions)) {
+  for (const q of fresh(questions)) {
     if (chosen.length >= total) break;
     if (!chosen.includes(q)) chosen.push(q);
   }
-  return chosen.slice(0, total).map((q) => toQuiz(q, age)).filter(Boolean);
+  const picked = chosen.slice(0, total);
+  if (bank) markSeen(bank, picked.map(questionKey));
+  return picked.map((q) => toQuiz(q, age)).filter(Boolean);
 }

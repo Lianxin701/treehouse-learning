@@ -44,7 +44,15 @@ export function itemHTML(item, { dots = false } = {}) {
   }
   if (item.color) return `<span class="swatch" style="background:${esc(item.color)}" aria-label="${esc(item.say || '')}"></span>`;
   if (item.letter) return `<span>${esc(item.letter)}</span>`;
-  return `<span>${esc(item.text ?? '')}</span>`;
+  const text = String(item.text ?? '');
+  // 比較長的中文（例如「先洗手」）字小一點，免得卡片撐太大
+  const len = [...text].length;
+  return `<span${len > 6 ? ' class="txt-xl"' : len > 3 ? ' class="txt-l"' : ''}>${esc(text)}</span>`;
+}
+
+/** 找規律用的一排東西：{ "blank": true } 的位置畫成問號框（比賽畫面用） */
+export function rowHTML(row) {
+  return `<div class="seq small">${row.map((it) => (it.blank ? '<b class="qbox">?</b>' : `<div class="seq-item">${itemHTML(it)}</div>`)).join('')}</div>`;
 }
 
 /** 用圖片表示算式：{ img, groups: [2, 3], op: "+" }，或 { img, groups: [5], remove: 2 } */

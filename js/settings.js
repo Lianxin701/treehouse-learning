@@ -38,7 +38,7 @@ export function recordAnswer(topic, firstTry) {
 export const getStats = () => structuredClone(state.stats);
 
 /** 清除學習紀錄和難度（題目組不會刪掉） */
-export function clearStats() { state.stats = {}; state.levels = {}; write(state); }
+export function clearStats() { state.stats = {}; state.levels = {}; state.seen = {}; write(state); }
 export const getLevels = () => ({ ...state.levels });
 
 /* ---------- 親子時間：爸爸媽媽出的題目組 ---------- */
@@ -53,4 +53,48 @@ export function saveSet(set) {
 export function deleteSet(id) { state.sets = state.sets.filter((x) => x.id !== id); write(state); }
 function writeChecked() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
+}
+
+/* ---------- 最近出過的題目（避免重複玩時一直遇到一樣的題目） ---------- */
+// state.seen = { "主題/年齡": [題目代號, ...] }，越後面越新；每組最多記 RECENT_MAX 題。
+state.seen ??= {};
+const RECENT_MAX = 400;
+
+/** 題目的代號：用題目內容算出來的短字串（題庫改了內容就當成新題目） */
+export function questionKey(q) {
+  const s = JSON.stringify(q);
+  let a = 5381, b = 52711;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    a = ((a << 5) + a + c) | 0;
+    b = ((b << 5) + b) ^ c;
+  }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+}
+
+/** 回傳 Map：題目代號 → 新舊順序（數字越大越近期出過） */
+export function getSeen(bank) {
+  const list = state.seen[bank] || [];
+  return new Map(list.map((k, i) => [k, i + 1]));
+}
+export function markSeen(bank, keys) {
+  const set = new Set(Array.isArray(keys) ? keys : [keys]);
+  const list = (state.seen[bank] || []).filter((k) => !set.has(k));
+  list.push(...set);
+  state.seen[bank] = list.slice(-RECENT_MAX);
+  write(state);
+}
+
+/**
+ * 從 pool 挑一題：優先挑「從來沒出過」的；全都出過了就挑「最久以前出過」的那幾題之一。
+ * seen 是 getSeen() 的結果。
+ */
+export function pickFresh(pool, seen, keyOf = questionKey) {
+  if (!pool.length) return null;
+  const scored = pool.map((q) => ({ q, t: seen.get(keyOf(q)) || 0 }));
+  const unseen = scored.filter((x) => x.t === 0);
+  if (unseen.length) return unseen[Math.floor(Math.random() * unseen.length)].q;
+  scored.sort((x, y) => x.t - y.t);
+  const oldest = scored.slice(0, Math.max(1, Math.ceil(scored.length / 3)));
+  return oldest[Math.floor(Math.random() * oldest.length)].q;
 }
