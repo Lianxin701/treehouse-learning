@@ -15,6 +15,17 @@ state.levels ??= {};  // { "主題/年齡": 難度 }
 state.sets ??= [];    // 親子時間：爸爸媽媽出的題目組 [{ id, name, char, age, questions }]
 
 export const isMuted = () => !!state.muted;
+
+/* ---------- 中文語音（家長專區可以換） ----------
+ * zhVoice: 'auto' = 有事先錄好的音檔就用音檔，沒有就自動挑這台裝置最自然的中文聲音
+ *          其他字串 = 這台裝置上某個中文聲音的 voiceURI（一律用它，不用音檔）
+ * zhRate:  念的速度（0.7–1.2） */
+export const getVoicePref = () => ({ zhVoice: state.zhVoice || 'auto', zhRate: state.zhRate || 0.9 });
+export function setVoicePref({ zhVoice, zhRate }) {
+  if (zhVoice !== undefined) state.zhVoice = zhVoice;
+  if (zhRate !== undefined) state.zhRate = zhRate;
+  write(state);
+}
 export function setMuted(v) { state.muted = !!v; write(state); }
 
 export const getLevel = (topic, age) => state.levels[`${topic}/${age}`] || 1;

@@ -625,3 +625,9 @@ body.duel-mode { overflow: hidden; }
 /* 比較長的文字選項（生活常識、注音國字） */
 .txt-l { font-size: .72em; }
 .txt-xl { font-size: .52em; line-height: 1.25; max-width: 9em; text-align: center; }
+
+/* 家長專區：中文語音 */
+.voice-row { align-items: flex-end; flex-wrap: wrap; }
+.voice-row .field { margin: 0; }
+.voice-select { max-width: min(100%, 440px); }
+.voice-try { gap: 6px; }

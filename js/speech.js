@@ -1,9 +1,10 @@
 // 語音：
 //  1. 先找事先用 BreezyVoice 產生好的音檔（assets/audio/manifest.json 列出每句話對應的檔案）
-//  2. 找不到音檔，就用瀏覽器內建的語音（中文優先找台灣國語 zh-TW）
+//  2. 找不到音檔，就用瀏覽器內建的語音（中文優先找台灣國語 zh-TW、比較自然的聲音）
+//  家長專區可以指定這台裝置的某個中文聲音（就不用音檔）和速度；英文不受影響。
 // 音檔怎麼產生：見 README「產生語音音檔」與 tools/breezyvoice_kaggle.py。
 
-import { isMuted } from './settings.js';
+import { isMuted, getVoicePref } from './settings.js';
 import { ac } from './sound.js';
 
 /* ---------- 事先錄好的音檔 ---------- */
@@ -58,18 +59,38 @@ function loadVoices() { if (synth) voices = synth.getVoices(); }
 loadVoices();
 if (synth && 'onvoiceschanged' in synth) synth.addEventListener('voiceschanged', loadVoices);
 
+// 粵語（香港）的聲音念起來不是國語，不能拿來用
+const isMandarin = (v) => {
+  const l = v.lang.replace('_', '-').toLowerCase();
+  return (l.startsWith('zh') || l.startsWith('cmn')) && !/hk|yue|mo$/.test(l) && !/粵|廣東|cantonese/i.test(v.name);
+};
+/** 中文聲音的分數：台灣國語、比較自然的（Natural／Online／Google／增強版）優先 */
+function zhScore(v) {
+  const l = v.lang.replace('_', '-').toLowerCase();
+  let n = 0;
+  if (l === 'zh-tw' || l === 'cmn-hant-tw' || /taiwan|台灣|臺灣/i.test(v.name)) n += 100;
+  if (/natural|neural|online|google|premium|enhanced|增強|優化/i.test(v.name)) n += 50;
+  if (/compact|精簡/i.test(v.name)) n -= 30;
+  if (!v.localService) n += 5; // 線上聲音通常比較自然
+  return n;
+}
+/** 這台裝置上的國語聲音，比較好的排前面（家長專區用） */
+export function listZhVoices() {
+  if (!voices.length) loadVoices();
+  return voices.filter(isMandarin).sort((a, b) => zhScore(b) - zhScore(a));
+}
+/** 有沒有事先錄好的中文音檔 */
+export async function hasRecordedZh() { await ready; return langsWithAudio.has('zh'); }
+
 function pickVoice(lang) {
   if (!voices.length) loadVoices();
-  const by = (test) => voices.find((v) => test(v.lang.replace('_', '-').toLowerCase(), v));
   if (lang === 'en') {
+    const by = (test) => voices.find((v) => test(v.lang.replace('_', '-').toLowerCase(), v));
     return by((l) => l === 'en-us') || by((l) => l === 'en-gb') || by((l) => l.startsWith('en'));
   }
-  return (
-    by((l) => l === 'zh-tw') ||
-    by((l, v) => l.startsWith('zh') && /taiwan|台灣|臺灣/i.test(v.name)) ||
-    by((l) => l === 'cmn-hant-tw') ||
-    by((l) => l.startsWith('zh') || l.startsWith('cmn'))
-  );
+  const { zhVoice } = getVoicePref();
+  const list = listZhVoices();
+  return (zhVoice !== 'auto' && list.find((v) => v.voiceURI === zhVoice)) || list[0];
 }
 
 function synthSay(lang, text) {
@@ -79,9 +100,9 @@ function synthSay(lang, text) {
     const v = pickVoice(lang);
     if (v) u.voice = v;
     u.lang = v ? v.lang : (lang === 'en' ? 'en-US' : 'zh-TW');
-    u.rate = lang === 'en' ? 0.8 : 0.9;
-    u.pitch = 1.1;
-    const t = setTimeout(resolve, 8000); // 有些瀏覽器不會觸發 onend
+    u.rate = lang === 'en' ? 0.8 : getVoicePref().zhRate;
+    u.pitch = lang === 'en' ? 1.1 : 1.05;
+    const t = setTimeout(resolve, 8000 + text.length * 250); // 有些瀏覽器不會觸發 onend
     u.onend = u.onerror = () => { clearTimeout(t); resolve(); };
     synth.speak(u);
   });
@@ -97,7 +118,9 @@ async function playParts(parts, g) {
     const text = String(raw ?? '').trim();
     if (!text || g !== gen || isMuted()) return;
     const key = `${lang}|${text}`;
-    const file = manifest[key];
+    // 家長在家長專區選了這台裝置的某個中文聲音：中文就不用錄好的音檔
+    const useFile = !(lang === 'zh' && getVoicePref().zhVoice !== 'auto');
+    const file = useFile ? manifest[key] : null;
     if (file) {
       try {
         const buf = await loadBuffer(file);
@@ -105,7 +128,7 @@ async function playParts(parts, g) {
         await playBuffer(buf);
         continue;
       } catch { /* 音檔壞了就用瀏覽器語音 */ }
-    } else {
+    } else if (useFile) {
       warnMissing(key);
     }
     if (g !== gen) return;

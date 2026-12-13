@@ -8,7 +8,7 @@
     {"level": 1, "type": "count", "item": "carrot", "count": 3, "prompt": "把 3 根紅蘿蔔放進籃子", "say": "請把三根紅蘿蔔，放進籃子裡"},
     {"level": 1, "type": "choose", "visual": {"img": "fish", "groups": [2]}, "options": [{"num": 1}, {"num": 2}], "answer": 1, "prompt": "有幾條小魚？", "say": "數一數，有幾條小魚？"},
     {"level": 1, "type": "choose", "visual": {"img": "chick", "groups": [1]}, "options": [{"num": 1}, {"num": 3}], "answer": 0, "prompt": "有幾隻小雞？", "say": "數一數，有幾隻小雞？"},
-    {"level": 1, "type": "choose", "options": [{"img": "circle", "say": "圓形"}, {"img": "square", "say": "正方形"}], "answer": 0, "prompt": "哪一個是圓形？", "say": "哪一個是圓形？把它拖進框框裡"},
+    {"level": 1, "type": "choose", "options": [{"img": "circle", "say": "圓形", "sayLang": "zh"}, {"img": "square", "say": "正方形", "sayLang": "zh"}], "answer": 0, "prompt": "哪一個是圓形？", "say": "哪一個是圓形？把它拖進框框裡"},
     {"level": 1, "type": "choose", "options": [{"img": "triangle"}, {"img": "circle"}], "answer": 0, "prompt": "哪一個是三角形？", "say": "哪一個是三角形？把它拖進框框裡"},
     {"level": 1, "type": "count", "item": "apple", "count": 2, "prompt": "把 2 顆蘋果放進籃子", "say": "請把兩顆蘋果，放進籃子裡"},
     {"level": 1, "type": "count", "item": "fish", "count": 2, "prompt": "把 2 條魚放進籃子", "say": "請把兩條魚，放進籃子裡"},

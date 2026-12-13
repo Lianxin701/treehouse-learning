@@ -178,6 +178,14 @@ python -m http.server 8000
 
 ## 語音
 
+**換中文聲音（最快）：** 家長專區 →「中文語音」，從這台裝置的國語聲音裡挑一個、調速度，按「試聽」。
+選了某個聲音之後，中文就一律用它（不用錄好的音檔）；英文的聲音不會改變。
+- 電腦：Edge 瀏覽器內建比較自然的「Microsoft HsiaoChen／HsiaoYu／YunJhe Online (Natural)」台灣國語聲音；Chrome 有「Google 國語（臺灣）」。
+- iPhone／iPad：設定 → 輔助使用 → 朗讀內容 → 聲音 → 中文（台灣），下載「美佳（增強版）」等聲音後就會出現在清單裡。
+- Android：設定 → 文字轉語音 → 安裝中文（台灣）語音資料。
+
+**預設（自動）：**
+
 1. **優先播放事先產生好的音檔**：`assets/audio/manifest.json` 列出「每句話 → 哪個 .mp3」。
    音檔用 [BreezyVoice](https://huggingface.co/MediaTek-Research/BreezyVoice)（聯發科研究院，Apache-2.0，台灣國語）產生。
 2. **找不到音檔就用瀏覽器內建語音**（中文優先找台灣國語 zh-TW）。
@@ -185,8 +193,8 @@ python -m http.server 8000
 
 ### 產生語音音檔（用 Kaggle 免費 GPU，不用在自己電腦裝任何東西）
 
-**聲音：** 預設 `VOICE = "example"`，用 BreezyVoice 附的範本聲音，不用自己錄音。
-之後想換成自己的聲音：
+**聲音：** 預設 `VOICE = "example"`，用 BreezyVoice 附的範本聲音（官方只附這一個），不用自己錄音。
+BreezyVoice 是「模仿一段錄音的聲音」，所以**想換成別的中文聲音，就是換一段錄音**：
 - 錄一段 `voice.wav`：5–15 秒、一個人清楚地說一段話、沒有背景雜音（網站公開後，任何人都會聽到這個聲音）。
 - 一起放進 Dataset，把 `VOICE` 改成 `"mine"`，`VOICE_TEXT` 改成錄音裡說的話（一字不差）。
 
@@ -199,7 +207,7 @@ python -m http.server 8000
 5. 跑完後到右邊 Output 下載 `audio.zip`，解壓縮到網站的 `assets/audio/`。
 6. 打開 `assets/audio/review.html` 一句一句試聽。
 
-**念錯字（多音字）怎麼辦：** 在 `data/voice-fixes.json` 加一行，例如 `"長頸鹿": "長[:ㄔㄤ2]頸鹿"`，再重新產生一次。
+**念錯字（多音字）怎麼辦：** 在 `data/voice-fixes.json` 加一行，例如 `"長頸鹿": "長[:ㄔㄤ2]頸鹿"`，句子裡出現這個詞就會照注音念，再重新產生一次。已經先加好「長針、長大、數一數、還剩、種子」等常見多音字。
 
 **新增題目或改了句子：** 重新跑一次步驟 2–5 即可（目前題庫加上介面一共約 1,370 句中文）（Dataset 可以 New Version 更新 data 資料夾）。
 程式裡會念的固定句子都列在 `data/voice-lines.json`，改程式的語音時記得一起改。
