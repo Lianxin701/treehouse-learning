@@ -2,24 +2,23 @@
 // 暫時的試音程式：把幾種注音念法錄下來比較（不會進正式音檔）
 import fs from 'node:fs';
 const KEY = process.env.AZURE_SPEECH_KEY, REGION = process.env.AZURE_SPEECH_REGION;
-const out = 'assets/audio/probe'; fs.mkdirSync(out, { recursive: true });
+const out = 'assets/audio/probe2'; fs.mkdirSync(out, { recursive: true });
 const V = 'zh-TW-YunJheNeural';
 const wrap = (inner, rate = '-8%') => `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-TW"><voice name="${V}"><prosody rate="${rate}" pitch="-5%">${inner}</prosody></voice></speak>`;
 const ph = (p, c) => `<phoneme alphabet="sapi" ph="${p}">${c}</phoneme>`;
+const wrapV = (voice, inner) => `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-TW"><voice name="${voice}"><prosody rate="-15%">${inner}</prosody></voice></speak>`;
+const cont = (inner, c) => wrap(`<prosody contour="${c}">${inner}</prosody>`, '-15%');
 const items = {
-  // 現在的念法
-  'old-bo': wrap('玻'), 'old-de': wrap('得'), 'old-te': wrap('特'), 'old-le': wrap('勒'), 'old-ne': wrap('訥'),
-  'old-fo': wrap('佛'), 'old-o': wrap('喔'), 'old-e': wrap('鵝'), 'old-yu': wrap('迂'), 'old-a': wrap('啊'),
-  'old-sent': wrap('聽一聽，哪一個注音念「得」？'),
-  // phoneme 有沒有效：同一個字給不同聲調
-  'tone-de1': wrap(ph('ㄉㄜ', '得')), 'tone-de2': wrap(ph('ㄉㄜˊ', '得')), 'tone-de4': wrap(ph('ㄉㄜˋ', '得')),
-  'tone-ma1': wrap(ph('ㄇㄚ', '馬')), 'tone-ma3': wrap(ph('ㄇㄚˇ', '馬')),
-  // 新念法
-  'new-bo': wrap(ph('ㄅㄛ', '玻'), '-20%'), 'new-de': wrap(ph('ㄉㄜ', '得'), '-20%'), 'new-te': wrap(ph('ㄊㄜ', '特'), '-20%'),
-  'new-le': wrap(ph('ㄌㄜ', '勒'), '-20%'), 'new-ne': wrap(ph('ㄋㄜ', '訥'), '-20%'), 'new-fo': wrap(ph('ㄈㄛ', '佛'), '-20%'),
-  'new-o': wrap(ph('ㄛ', '喔'), '-20%'), 'new-e': wrap(ph('ㄜ', '鵝'), '-20%'), 'new-yu': wrap(ph('ㄩ', '迂'), '-20%'),
-  'new-a': wrap(ph('ㄚ', '啊'), '-20%'),
-  'new-sent': wrap(`聽一聽，哪一個注音念<break time="300ms"/><prosody rate="-15%">${ph('ㄉㄜ', '得')}</prosody><break time="200ms"/>？`),
+  'p2-bo-macron': wrap(ph('ㄅㄛˉ', '玻'), '-15%'),
+  'p2-bo-chen': wrapV('zh-TW-HsiaoChenNeural', ph('ㄅㄛ', '玻')),
+  'p2-bo-yu': wrapV('zh-TW-HsiaoYuNeural', ph('ㄅㄛ', '玻')),
+  'p2-bo-cont': cont(ph('ㄅㄛ', '玻'), '(0%,-10%) (50%,+5%) (100%,+30%)'),
+  'p2-de-cont': cont(ph('ㄉㄜ', '得'), '(0%,-10%) (50%,+5%) (100%,+30%)'),
+  'p2-ba': wrap('八', '-15%'),
+  'p2-raw-bo': wrap('ㄅ', '-15%'), 'p2-raw-de': wrap('ㄉ', '-15%'), 'p2-raw-o': wrap('ㄛ', '-15%'), 'p2-raw-yu': wrap('ㄩ', '-15%'),
+  'p2-chant': wrap(['ㄅㄛ玻','ㄆㄛ坡','ㄇㄛ摸','ㄈㄛ佛'].map((x) => ph(x.slice(0, 2), x[2])).join('，'), '-15%'),
+  'p2-bo-period': wrap(ph('ㄅㄛ', '玻') + '。', '-15%'),
+  'p2-de-excl': wrap(ph('ㄉㄜ', '得') + '～', '-15%'),
 };
 for (const [name, body] of Object.entries(items)) {
   const r = await fetch(`https://${REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', headers: {
