@@ -3,7 +3,7 @@
   "age": "6-8",
   "questions": [
     {"level": 1, "type": "choose", "options": [{"text": "安全島外面"}, {"text": "停車場"}, {"text": "車道中間"}, {"text": "斑馬線"}], "answer": 3, "prompt": "過馬路要走哪裡？", "say": "過馬路的時候，要走在哪裡？"},
-    {"level": 1, "type": "choose", "visual": {"img": "traffic-light", "groups": [1]}, "options": [{"text": "跳過去"}, {"text": "快點跑過去"}, {"text": "停下來等"}, {"text": "閉著眼睛走"}], "answer": 2, "prompt": "紅燈亮了要怎麼做？"},
+    {"level": 1, "type": "choose", "visual": {"img": "traffic-light-red", "groups": [1]}, "options": [{"text": "跳過去"}, {"text": "快點跑過去"}, {"text": "停下來等"}, {"text": "閉著眼睛走"}], "answer": 2, "prompt": "紅燈亮了要怎麼做？"},
     {"level": 1, "type": "choose", "options": [{"text": "用跑的"}, {"text": "不用看"}, {"text": "邊走邊看手機"}, {"text": "看看左右有沒有車"}], "answer": 3, "prompt": "綠燈亮了，過馬路前還要做什麼？", "say": "綠燈亮了，過馬路前，還要做什麼？"},
     {"level": 1, "type": "choose", "options": [{"text": "繫好安全帶"}, {"text": "打開車門"}, {"text": "站在椅子上"}, {"text": "把頭伸出窗外"}], "answer": 0, "prompt": "坐車的時候要記得什麼？", "say": "坐車的時候，要記得做什麼？"},
     {"level": 1, "type": "choose", "options": [{"text": "123"}, {"text": "165"}, {"text": "110"}, {"text": "119"}], "answer": 3, "prompt": "發生火災要打幾號？", "say": "發生火災，或有人受傷要叫救護車，要打幾號？"},
