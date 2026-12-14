@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/audio/packs assets/audio/probe4
+          git add assets/audio/packs assets/audio/probe5
           if git diff --cached --quiet; then
             echo "沒有新的音檔"
           else
