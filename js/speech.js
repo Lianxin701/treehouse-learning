@@ -7,7 +7,7 @@
 
 import { isMuted, getVoicePref } from './settings.js';
 import { ac } from './sound.js';
-import { voiceKey, phraseHash } from './phrases.js';
+import { voiceKey, phraseHash, zhuyinToChars } from './phrases.js';
 
 /* ---------- 事先錄好的音檔 ---------- */
 let manifest = {};          // { "zh|好棒！": "3f2a9c1b0d4e.mp3", ... }
@@ -138,7 +138,7 @@ function packDeviceVoice(zhVoice, list) {
 function synthSay(lang, text) {
   if (!synth) return Promise.resolve();
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(lang === 'zh' ? zhuyinToChars(text) : text);
     const v = pickVoice(lang);
     if (v) u.voice = v;
     u.lang = v ? v.lang : (lang === 'en' ? 'en-US' : 'zh-TW');
