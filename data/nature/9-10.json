@@ -18,6 +18,13 @@
       "pairs": [[{"text": "鯨魚", "say": "鯨魚", "sayLang": "zh"}, {"text": "哺乳類", "say": "哺乳類", "sayLang": "zh"}], [{"text": "鯊魚", "say": "鯊魚", "sayLang": "zh"}, {"text": "魚類", "say": "魚類", "sayLang": "zh"}], [{"text": "青蛙", "say": "青蛙", "sayLang": "zh"}, {"text": "兩生類", "say": "兩生類", "sayLang": "zh"}], [{"text": "蛇", "say": "蛇", "sayLang": "zh"}, {"text": "爬蟲類", "say": "爬蟲類", "sayLang": "zh"}]] },
     {"level": 1, "type": "match", "prompt": "動物和牠的分類連起來", "say": "把動物，和牠屬於的類別連起來",
       "pairs": [[{"text": "蝙蝠", "say": "蝙蝠", "sayLang": "zh"}, {"text": "哺乳類", "say": "哺乳類", "sayLang": "zh"}], [{"text": "企鵝", "say": "企鵝", "sayLang": "zh"}, {"text": "鳥類", "say": "鳥類", "sayLang": "zh"}], [{"text": "鱷魚", "say": "鱷魚", "sayLang": "zh"}, {"text": "爬蟲類", "say": "爬蟲類", "sayLang": "zh"}], [{"text": "鮭魚", "say": "鮭魚", "sayLang": "zh"}, {"text": "魚類", "say": "魚類", "sayLang": "zh"}]] },
+    {"level": 1, "type": "choose", "options": [{"text": "腦"}, {"text": "心臟"}, {"text": "胃"}, {"text": "肺"}], "answer": 1, "prompt": "把血液送到全身的器官是什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "肺"}, {"text": "心臟"}, {"text": "胃"}, {"text": "腎臟"}], "answer": 0, "prompt": "我們用哪個器官呼吸？"},
+    {"level": 1, "type": "choose", "options": [{"text": "氫氣"}, {"text": "氮氣"}, {"text": "二氧化碳"}, {"text": "氧氣"}], "answer": 3, "prompt": "我們呼吸需要空氣中的什麼氣體？"},
+    {"level": 1, "type": "choose", "options": [{"text": "彎彎的"}, {"text": "圓圓的"}, {"text": "看不見"}, {"text": "只有一半"}], "answer": 1, "prompt": "滿月的時候，月亮看起來是什麼樣子？"},
+    {"level": 1, "type": "choose", "options": [{"text": "傳播種子"}, {"text": "開花"}, {"text": "吸收水分、固定植物"}, {"text": "製造果實"}], "answer": 2, "prompt": "植物的根有什麼功能？"},
+    {"level": 1, "type": "choose", "options": [{"text": "阿里山"}, {"text": "合歡山"}, {"text": "玉山"}, {"text": "陽明山"}], "answer": 2, "prompt": "台灣最高的山是哪一座？"},
+    {"level": 1, "type": "choose", "options": [{"text": "南方"}, {"text": "北方"}, {"text": "西方"}, {"text": "東方"}], "answer": 1, "prompt": "北極星在哪個方向？"},
 
     {"level": 2, "type": "choose", "options": [{"text": "金星"}, {"text": "水星"}, {"text": "地球"}, {"text": "火星"}], "answer": 1, "prompt": "離太陽最近的行星是哪一顆？"},
     {"level": 2, "type": "choose", "options": [{"text": "地球"}, {"text": "土星"}, {"text": "木星"}, {"text": "水星"}], "answer": 2, "prompt": "太陽系最大的行星是哪一顆？"},
@@ -36,6 +43,14 @@
       "pairs": [[{"text": "冰", "say": "冰", "sayLang": "zh"}, {"text": "固體", "say": "固體", "sayLang": "zh"}], [{"text": "水", "say": "水", "sayLang": "zh"}, {"text": "液體", "say": "液體", "sayLang": "zh"}], [{"text": "水蒸氣", "say": "水蒸氣", "sayLang": "zh"}, {"text": "氣體", "say": "氣體", "sayLang": "zh"}]] },
     {"level": 2, "type": "match", "prompt": "行星和它的特色連起來", "say": "把行星，和它的特色連起來",
       "pairs": [[{"text": "水星", "say": "水星", "sayLang": "zh"}, {"text": "離太陽最近", "say": "離太陽最近", "sayLang": "zh"}], [{"text": "木星", "say": "木星", "sayLang": "zh"}, {"text": "最大", "say": "最大", "sayLang": "zh"}], [{"text": "土星", "say": "土星", "sayLang": "zh"}, {"text": "有光環", "say": "有光環", "sayLang": "zh"}], [{"text": "火星", "say": "火星", "sayLang": "zh"}, {"text": "紅色星球", "say": "紅色星球", "sayLang": "zh"}]] },
+    {"level": 2, "type": "choose", "options": [{"text": "心臟"}, {"text": "骨頭"}, {"text": "肺"}, {"text": "胃和腸"}], "answer": 3, "prompt": "食物主要在哪裡被消化？"},
+    {"level": 2, "type": "choose", "options": [{"text": "支撐身體、保護內臟"}, {"text": "聞味道"}, {"text": "製造口水"}, {"text": "發出聲音"}], "answer": 0, "prompt": "骨頭有什麼功能？"},
+    {"level": 2, "type": "choose", "options": [{"text": "月食"}, {"text": "流星雨"}, {"text": "月相變化"}, {"text": "日食"}], "answer": 2, "prompt": "月亮每天看起來形狀不一樣，叫做什麼？"},
+    {"level": 2, "type": "choose", "options": [{"text": "只要鹽巴"}, {"text": "只要黑暗"}, {"text": "只要糖"}, {"text": "水、空氣、適當的溫度"}], "answer": 3, "prompt": "種子發芽需要哪些條件？"},
+    {"level": 2, "type": "choose", "options": [{"text": "木頭"}, {"text": "橡皮擦"}, {"text": "塑膠"}, {"text": "鐵"}], "answer": 3, "prompt": "哪一個可以導電？"},
+    {"level": 2, "type": "choose", "options": [{"text": "往上"}, {"text": "往下"}, {"text": "往地底"}, {"text": "不會動"}], "answer": 0, "prompt": "熱空氣會往哪裡跑？"},
+    {"level": 2, "type": "choose", "options": [{"text": "二氧化碳"}, {"text": "氧氣"}, {"text": "煙"}, {"text": "氮氣"}], "answer": 1, "prompt": "植物行光合作用會放出什麼氣體？"},
+    {"level": 2, "type": "choose", "options": [{"text": "幼蟲 → 卵 → 蛹 → 成蟲"}, {"text": "卵 → 蛹 → 幼蟲 → 成蟲"}, {"text": "蛹 → 卵 → 幼蟲 → 成蟲"}, {"text": "卵 → 幼蟲 → 蛹 → 成蟲"}], "answer": 3, "prompt": "蝴蝶一生的順序是哪一個？", "say": "蝴蝶一生的順序，是哪一個？"},
 
     {"level": 3, "type": "choose", "options": [{"text": "鐵釘"}, {"text": "橡皮擦"}, {"text": "塑膠尺"}, {"text": "木頭"}], "answer": 0, "prompt": "磁鐵可以吸住什麼？"},
     {"level": 3, "type": "choose", "options": [{"text": "互相推開"}, {"text": "互相吸住"}, {"text": "沒有反應"}, {"text": "變成電"}], "answer": 0, "prompt": "兩個磁鐵的 N 極靠近會怎樣？", "say": "兩個磁鐵的 N 極靠在一起，會怎麼樣？"},
@@ -51,6 +66,14 @@
     {"level": 3, "type": "choose", "options": [{"text": "凝結"}, {"text": "蒸發"}, {"text": "沸騰"}, {"text": "結冰"}], "answer": 1, "prompt": "水在太陽下慢慢變少，是因為什麼？", "say": "水放在太陽下面，慢慢變少了，是因為什麼？"},
     {"level": 3, "type": "choose", "options": [{"text": "沸騰"}, {"text": "蒸發"}, {"text": "凝結"}, {"text": "融化"}], "answer": 2, "prompt": "冰涼的杯子外面出現小水珠，叫做什麼？"},
     {"level": 3, "type": "match", "prompt": "植物部位和工作連起來", "say": "把植物的部位，和它的工作連起來",
-      "pairs": [[{"text": "根", "say": "根", "sayLang": "zh"}, {"text": "吸水", "say": "吸水", "sayLang": "zh"}], [{"text": "葉", "say": "葉", "sayLang": "zh"}, {"text": "製造養分", "say": "製造養分", "sayLang": "zh"}], [{"text": "花", "say": "花", "sayLang": "zh"}, {"text": "長出果實和種子", "say": "長出果實和種子", "sayLang": "zh"}], [{"text": "莖", "say": "莖", "sayLang": "zh"}, {"text": "運送水分", "say": "運送水分", "sayLang": "zh"}]] }
+      "pairs": [[{"text": "根", "say": "根", "sayLang": "zh"}, {"text": "吸水", "say": "吸水", "sayLang": "zh"}], [{"text": "葉", "say": "葉", "sayLang": "zh"}, {"text": "製造養分", "say": "製造養分", "sayLang": "zh"}], [{"text": "花", "say": "花", "sayLang": "zh"}, {"text": "長出果實和種子", "say": "長出果實和種子", "sayLang": "zh"}], [{"text": "莖", "say": "莖", "sayLang": "zh"}, {"text": "運送水分", "say": "運送水分", "sayLang": "zh"}]] },
+    {"level": 3, "type": "choose", "options": [{"text": "心臟"}, {"text": "肝臟"}, {"text": "皮膚"}, {"text": "腦"}], "answer": 2, "prompt": "人體最大的器官是什麼？"},
+    {"level": 3, "type": "choose", "options": [{"text": "接成一圈，讓電流通過"}, {"text": "只接一條線"}, {"text": "不接電池"}, {"text": "剪斷一條線"}], "answer": 0, "prompt": "要讓燈泡亮，電路要怎樣？"},
+    {"level": 3, "type": "choose", "options": [{"text": "對流"}, {"text": "蒸發"}, {"text": "傳導"}, {"text": "輻射"}], "answer": 2, "prompt": "金屬湯匙放進熱湯，握的地方也變熱，這是哪一種傳熱？"},
+    {"level": 3, "type": "choose", "options": [{"text": "蒸發"}, {"text": "對流"}, {"text": "傳導"}, {"text": "輻射"}], "answer": 3, "prompt": "太陽的熱是怎麼傳到地球的？"},
+    {"level": 3, "type": "choose", "options": [{"text": "氧氣"}, {"text": "二氧化碳"}, {"text": "水蒸氣"}, {"text": "氮氣"}], "answer": 3, "prompt": "空氣中最多的氣體是什麼？"},
+    {"level": 3, "type": "choose", "options": [{"text": "肥皂水"}, {"text": "檸檬汁"}, {"text": "小蘇打水"}, {"text": "清水"}], "answer": 1, "prompt": "哪一個是酸性的？"},
+    {"level": 3, "type": "choose", "options": [{"text": "火山爆發"}, {"text": "地震"}, {"text": "沉積"}, {"text": "風化"}], "answer": 3, "prompt": "岩石被風吹、雨打，慢慢變成碎石和沙子，叫做什麼？"},
+    {"level": 3, "type": "choose", "options": [{"text": "蛇"}, {"text": "人"}, {"text": "狗"}, {"text": "麻雀"}], "answer": 0, "prompt": "哪一種動物的體溫會跟著環境改變？"}
   ]
 }

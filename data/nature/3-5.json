@@ -16,6 +16,15 @@
     {"level": 1, "type": "choose", "options": [{"img": "rain"}, {"img": "moon"}, {"img": "sun"}], "answer": 1, "prompt": "晚上天空會看到什麼？", "say": "晚上抬頭看天空，會看到什麼？"},
     {"level": 1, "type": "choose", "options": [{"img": "moon"}, {"img": "cloud"}, {"img": "sun"}], "answer": 2, "prompt": "哪一個是太陽？", "say": "哪一個是太陽公公？"},
     {"level": 1, "type": "choose", "options": [{"img": "flower"}, {"img": "leaf"}, {"img": "tree"}], "answer": 0, "prompt": "哪一個是花？"},
+    {"level": 1, "type": "choose", "options": [{"img": "elephant"}, {"img": "cow"}, {"img": "bear"}], "answer": 0, "prompt": "哪一隻是大象？"},
+    {"level": 1, "type": "choose", "options": [{"img": "turtle"}, {"img": "fish"}, {"img": "frog"}], "answer": 0, "prompt": "哪一隻是烏龜？"},
+    {"level": 1, "type": "choose", "options": [{"img": "owl"}, {"img": "bird"}, {"img": "chick"}], "answer": 0, "prompt": "哪一隻是貓頭鷹？"},
+    {"level": 1, "type": "choose", "options": [{"img": "bunny"}, {"img": "hedgehog"}, {"img": "piggy"}], "answer": 1, "prompt": "哪一隻是刺蝟？"},
+    {"level": 1, "type": "choose", "options": [{"img": "leaf"}, {"img": "flower"}, {"img": "tree"}], "answer": 2, "prompt": "哪一個是樹？", "say": "哪一個是大樹？"},
+    {"level": 1, "type": "choose", "options": [{"img": "moon"}, {"img": "sun"}, {"img": "cloud"}], "answer": 2, "prompt": "哪一個是雲？", "say": "哪一個是白雲？"},
+    {"level": 1, "type": "choose", "options": [{"img": "moon"}, {"img": "star"}, {"img": "sun"}], "answer": 1, "prompt": "哪一個是星星？"},
+    {"level": 1, "type": "choose", "options": [{"img": "cat"}, {"img": "cow"}, {"img": "duck"}], "answer": 2, "prompt": "哪一隻會「嘎嘎」叫？", "say": "哪一隻動物，會嘎嘎叫？"},
+    {"level": 1, "type": "choose", "options": [{"img": "cow"}, {"img": "piggy"}, {"img": "bird"}], "answer": 2, "prompt": "哪一隻會「啾啾」叫？", "say": "哪一隻動物，會啾啾叫？"},
 
     {"level": 2, "type": "choose", "options": [{"img": "book"}, {"img": "icecream"}, {"img": "umbrella"}], "answer": 2, "prompt": "下雨了，要帶什麼出門？", "say": "下雨了，出門要帶什麼？"},
     {"level": 2, "type": "choose", "options": [{"img": "sun"}, {"img": "snowflake"}, {"img": "rain"}], "answer": 2, "prompt": "哪一個是在下雨？", "say": "哪一個圖片，是在下雨？"},
@@ -34,6 +43,14 @@
       "pairs": [[{"img": "rain"}, {"img": "rain"}], [{"img": "snowflake"}, {"img": "snowflake"}]] },
     {"level": 2, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來",
       "pairs": [[{"img": "butterfly"}, {"img": "butterfly"}], [{"img": "bee"}, {"img": "bee"}], [{"img": "ant"}, {"img": "ant"}]] },
+    {"level": 2, "type": "choose", "options": [{"img": "bunny"}, {"img": "turtle"}, {"img": "dog"}], "answer": 1, "prompt": "誰會慢慢爬，還會把頭縮進殼裡？", "say": "誰會慢慢地爬，還會把頭縮進殼裡？"},
+    {"level": 2, "type": "choose", "options": [{"img": "star"}, {"img": "sun"}, {"img": "moon"}], "answer": 1, "prompt": "白天天上亮亮的是什麼？", "say": "白天的時候，天上亮亮的是什麼？"},
+    {"level": 2, "type": "choose", "options": [{"img": "sun"}, {"img": "snowflake"}, {"img": "fire"}], "answer": 1, "prompt": "哪一個是冰冰冷冷的？", "say": "哪一個摸起來，是冰冰冷冷的？"},
+    {"level": 2, "type": "choose", "options": [{"img": "carrot"}, {"img": "milk"}, {"img": "apple"}], "answer": 2, "prompt": "哪一種水果長在樹上？", "say": "哪一種水果，是長在樹上的？"},
+    {"level": 2, "type": "choose", "options": [{"img": "carrot"}, {"img": "apple"}, {"img": "star"}], "answer": 0, "prompt": "哪一個是長在土裡的？", "say": "哪一個是長在泥土裡的？"},
+    {"level": 2, "type": "choose", "options": [{"img": "frog"}, {"img": "fish"}, {"img": "bird"}], "answer": 2, "prompt": "哪一隻動物身上有羽毛？", "say": "哪一隻動物，身上有羽毛？"},
+    {"level": 2, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來",
+      "pairs": [[{"img": "owl"}, {"img": "owl"}], [{"img": "turtle"}, {"img": "turtle"}], [{"img": "hedgehog"}, {"img": "hedgehog"}]] },
 
     {"level": 3, "type": "choose", "options": [{"img": "fish"}, {"img": "cat"}, {"img": "flower"}], "answer": 2, "prompt": "哪一個不是動物？"},
     {"level": 3, "type": "choose", "options": [{"img": "apple"}, {"img": "carrot"}, {"img": "banana"}], "answer": 1, "prompt": "哪一個不是水果？"},
@@ -53,6 +70,13 @@
     {"level": 3, "type": "match", "prompt": "把一樣的連起來", "say": "把一樣的連起來",
       "pairs": [[{"img": "sun"}, {"img": "sun"}], [{"img": "moon"}, {"img": "moon"}], [{"img": "cloud"}, {"img": "cloud"}]] },
     {"level": 3, "type": "match", "prompt": "把東西和它的顏色連起來", "say": "把東西，和它的顏色連起來",
-      "pairs": [[{"img": "leaf"}, {"color": "#8cc084"}], [{"img": "sun"}, {"color": "#f7d55c"}], [{"img": "apple"}, {"color": "#e8705f"}]] }
+      "pairs": [[{"img": "leaf"}, {"color": "#8cc084"}], [{"img": "sun"}, {"color": "#f7d55c"}], [{"img": "apple"}, {"color": "#e8705f"}]] },
+    {"level": 3, "type": "choose", "options": [{"img": "dog"}, {"img": "bird"}, {"img": "ant"}], "answer": 2, "prompt": "哪一隻動物有六隻腳？", "say": "哪一隻小動物，有六隻腳？"},
+    {"level": 3, "type": "choose", "options": [{"img": "bird"}, {"img": "fish"}, {"img": "cow"}], "answer": 2, "prompt": "哪一隻動物有四隻腳？", "say": "哪一隻動物，有四隻腳？"},
+    {"level": 3, "type": "choose", "options": [{"img": "cat"}, {"img": "flower"}, {"img": "star"}], "answer": 1, "prompt": "哪一個是植物？"},
+    {"level": 3, "type": "choose", "options": [{"img": "owl"}, {"img": "cow"}, {"img": "cat"}], "answer": 1, "prompt": "哪一隻動物喜歡吃草？", "say": "哪一隻動物，喜歡吃草？"},
+    {"level": 3, "type": "choose", "options": [{"img": "cow"}, {"img": "bird"}, {"img": "bunny"}], "answer": 1, "prompt": "哪一隻動物會吃小蟲？", "say": "哪一隻動物，會吃小蟲子？"},
+    {"level": 3, "type": "choose", "options": [{"img": "bunny"}, {"img": "fish"}, {"img": "bird"}], "answer": 1, "prompt": "哪一隻動物身上有鱗片？", "say": "哪一隻動物，身上有鱗片？"},
+    {"level": 3, "type": "choose", "options": [{"img": "icecream"}, {"img": "sun"}, {"img": "snowflake"}], "answer": 2, "prompt": "下雪天很冷，看到的是哪一個？", "say": "下雪天很冷很冷，會看到哪一個？"}
   ]
 }

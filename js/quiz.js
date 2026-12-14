@@ -4,6 +4,7 @@
 
 import { shuffle } from './ui.js';
 import { getSeen, markSeen, questionKey } from './settings.js';
+import { hasGen, generate } from './gen.js';
 
 const MAX_OPTIONS = 4; // 多人模式每人最多 4 個按鍵
 
@@ -57,19 +58,37 @@ export function toQuiz(q, age) {
  */
 export function pickRound(questions, age, total = 10, bank = null) {
   const seen = bank ? getSeen(bank) : new Map();
+  const [topicId] = bank ? bank.split('/') : [];
+  const canGen = bank && hasGen(topicId, age);
+  const isSeen = (q) => seen.has(questionKey(q));
   // 同一難度裡：沒出過的排前面（順序打亂），出過的照「越久以前越前面」
   const fresh = (list) => {
     const withT = shuffle(list).map((q) => ({ q, t: seen.get(questionKey(q)) || 0 }));
     return withT.sort((a, b) => a.t - b.t).map((x) => x.q);
   };
-  const byLevel = (lv) => fresh(questions.filter((q) => (q.level || 1) === lv));
+  /** 程式出一題沒出過、這一場也還沒有的題目 */
+  const genOne = (lv, chosen) => {
+    for (let i = 0; i < 25; i++) {
+      const g = generate(topicId, age, lv);
+      const k = g && questionKey(g);
+      if (g && !seen.has(k) && !chosen.some((c) => questionKey(c) === k)) return g;
+    }
+    return null;
+  };
   const plan = [[1, Math.ceil(total * 0.4)], [2, Math.ceil(total * 0.3)], [3, total]];
   const chosen = [];
   for (const [lv, n] of plan) {
-    for (const q of byLevel(lv)) {
-      if (chosen.length >= total || chosen.filter((c) => (c.level || 1) === lv).length >= n) break;
-      chosen.push(q);
+    const want = Math.min(n, total - chosen.length);
+    const pool = fresh(questions.filter((q) => (q.level || 1) === lv));
+    let got = 0;
+    // 先放題庫裡沒出過的；能用程式出題的主題一半用程式出題，題庫用完了就全部程式出題
+    for (const q of pool) {
+      if (got >= want || isSeen(q)) break;
+      if (canGen && got % 2 === 1) { const g = genOne(lv, chosen); if (g) { chosen.push(g); got++; continue; } }
+      chosen.push(q); got++;
     }
+    while (canGen && got < want) { const g = genOne(lv, chosen); if (!g) break; chosen.push(g); got++; }
+    for (const q of pool) { if (got >= want) break; if (!chosen.includes(q)) { chosen.push(q); got++; } }
   }
   // 題目不夠就從全部再補
   for (const q of fresh(questions)) {

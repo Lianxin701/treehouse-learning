@@ -16,6 +16,15 @@
     {"level": 1, "type": "choose", "options": [{"text": "北邊"}, {"text": "東邊"}, {"text": "南邊"}, {"text": "西邊"}], "answer": 1, "prompt": "太陽從哪一邊升起？", "say": "太陽每天從哪一邊升起來？"},
     {"level": 1, "type": "choose", "options": [{"text": "沙子"}, {"text": "冰"}, {"text": "雲"}, {"text": "水蒸氣"}], "answer": 1, "prompt": "水放進冷凍庫會變成什麼？", "say": "水放進冷凍庫，會變成什麼？"},
     {"level": 1, "type": "choose", "options": [{"text": "不會變"}, {"text": "融化成水"}, {"text": "變成石頭"}, {"text": "變大"}], "answer": 1, "prompt": "冰塊放在太陽下會怎樣？", "say": "冰塊放在太陽下面，會怎麼樣？"},
+    {"level": 1, "type": "choose", "options": [{"text": "太陽"}, {"text": "雲"}, {"text": "月亮"}, {"text": "地球"}], "answer": 0, "prompt": "天上會發光、發熱的是什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "彩虹"}, {"text": "星星"}, {"text": "烏雲"}, {"text": "太陽"}], "answer": 2, "prompt": "下大雨前，天上常常有很多什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "紫色"}, {"text": "白色"}, {"text": "藍色"}, {"text": "黃色或紅色"}], "answer": 3, "prompt": "秋天很多樹葉會變成什麼顏色？"},
+    {"level": 1, "type": "choose", "options": [{"text": "西瓜"}, {"text": "蘋果"}, {"text": "高麗菜"}, {"text": "香蕉"}], "answer": 2, "prompt": "哪一個是蔬菜？"},
+    {"level": 1, "type": "choose", "options": [{"text": "紅蘿蔔"}, {"text": "菠菜"}, {"text": "高麗菜"}, {"text": "西瓜"}], "answer": 3, "prompt": "哪一個是水果？"},
+    {"level": 1, "type": "choose", "options": [{"text": "長長的脖子"}, {"text": "身上有刺"}, {"text": "硬硬的殼"}, {"text": "長長的鼻子"}], "answer": 0, "prompt": "長頸鹿最特別的是什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "彩色羽毛"}, {"text": "尖尖的刺"}, {"text": "紅色斑點"}, {"text": "黑白條紋"}], "answer": 3, "prompt": "斑馬身上有什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "翅膀"}, {"text": "殼"}, {"text": "刺"}, {"text": "羽毛"}], "answer": 1, "prompt": "蝸牛背上有什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "星星"}, {"text": "太陽"}, {"text": "彩虹"}, {"text": "雲"}], "answer": 0, "prompt": "夜晚天上一閃一閃的是什麼？"},
 
     {"level": 2, "type": "choose", "options": [{"text": "夏天"}, {"text": "冬天"}, {"text": "春天"}, {"text": "秋天"}], "answer": 0, "prompt": "台灣哪個季節最熱？", "say": "台灣哪一個季節最熱？"},
     {"level": 2, "type": "choose", "options": [{"text": "秋天"}, {"text": "夏天"}, {"text": "春天"}, {"text": "冬天"}], "answer": 3, "prompt": "哪個季節最冷？", "say": "一年四季，哪一個季節最冷？"},
@@ -34,6 +43,14 @@
       "pairs": [[{"text": "眼睛", "say": "眼睛", "sayLang": "zh"}, {"text": "看", "say": "看", "sayLang": "zh"}], [{"text": "耳朵", "say": "耳朵", "sayLang": "zh"}, {"text": "聽", "say": "聽", "sayLang": "zh"}], [{"text": "鼻子", "say": "鼻子", "sayLang": "zh"}, {"text": "聞", "say": "聞", "sayLang": "zh"}], [{"text": "舌頭", "say": "舌頭", "sayLang": "zh"}, {"text": "嚐", "say": "嚐", "sayLang": "zh"}]] },
     {"level": 2, "type": "match", "prompt": "天氣和圖片連起來", "say": "把圖片，和天氣連起來",
       "pairs": [[{"img": "sun"}, {"text": "晴天", "say": "晴天", "sayLang": "zh"}], [{"img": "rain"}, {"text": "雨天", "say": "雨天", "sayLang": "zh"}], [{"img": "snowflake"}, {"text": "下雪", "say": "下雪", "sayLang": "zh"}]] },
+    {"level": 2, "type": "choose", "options": [{"text": "鰭和尾巴"}, {"text": "翅膀"}, {"text": "耳朵"}, {"text": "腳"}], "answer": 0, "prompt": "魚用什麼游泳？"},
+    {"level": 2, "type": "choose", "options": [{"text": "長長的舌頭"}, {"text": "手"}, {"text": "尾巴"}, {"text": "耳朵"}], "answer": 0, "prompt": "青蛙用什麼抓蟲吃？"},
+    {"level": 2, "type": "choose", "options": [{"text": "鴕鳥"}, {"text": "老鷹"}, {"text": "企鵝"}, {"text": "奇異鳥"}], "answer": 1, "prompt": "哪一種鳥會飛？"},
+    {"level": 2, "type": "choose", "options": [{"text": "樹上"}, {"text": "背上"}, {"text": "水裡"}, {"text": "肚子前面的育兒袋"}], "answer": 3, "prompt": "袋鼠媽媽把寶寶放在哪裡？"},
+    {"level": 2, "type": "choose", "options": [{"text": "土裡"}, {"text": "天上"}, {"text": "海裡"}, {"text": "樹上"}], "answer": 0, "prompt": "蚯蚓住在哪裡？"},
+    {"level": 2, "type": "choose", "options": [{"text": "山頂"}, {"text": "雲"}, {"text": "月亮"}, {"text": "太陽"}], "answer": 1, "prompt": "雨是從哪裡掉下來的？"},
+    {"level": 2, "type": "choose", "options": [{"text": "變顏色"}, {"text": "不見了"}, {"text": "變小"}, {"text": "變大"}], "answer": 3, "prompt": "用放大鏡看東西，會看起來怎樣？"},
+    {"level": 2, "type": "choose", "options": [{"text": "沙漠"}, {"text": "冰河"}, {"text": "颱風"}, {"text": "下雪"}], "answer": 2, "prompt": "台灣夏天常有的強風大雨叫什麼？"},
 
     {"level": 3, "type": "choose", "options": [{"text": "是，牠是鳥"}, {"text": "是，牠是魚"}, {"text": "不是，牠是昆蟲"}, {"text": "不是，牠是哺乳類"}], "answer": 3, "prompt": "鯨魚是魚嗎？"},
     {"level": 3, "type": "choose", "options": [{"text": "是，牠是鳥"}, {"text": "不是，牠是昆蟲"}, {"text": "不是，牠是哺乳類"}, {"text": "不是，牠是魚"}], "answer": 2, "prompt": "蝙蝠是鳥嗎？", "say": "蝙蝠會飛，那牠是鳥嗎？"},
@@ -50,6 +67,13 @@
     {"level": 3, "type": "match", "prompt": "動物和牠的家連起來", "say": "把動物，和牠住的地方連起來",
       "pairs": [[{"img": "bird"}, {"text": "鳥巢", "say": "鳥巢", "sayLang": "zh"}], [{"img": "bee"}, {"text": "蜂窩", "say": "蜂窩", "sayLang": "zh"}], [{"img": "fish"}, {"text": "河裡", "say": "河裡", "sayLang": "zh"}]] },
     {"level": 3, "type": "match", "prompt": "動物和牠的身體連起來", "say": "把動物，和牠身上有的東西連起來",
-      "pairs": [[{"img": "bird"}, {"text": "羽毛", "say": "羽毛", "sayLang": "zh"}], [{"img": "fish"}, {"text": "鱗片", "say": "鱗片", "sayLang": "zh"}], [{"img": "turtle"}, {"text": "硬殼", "say": "硬殼", "sayLang": "zh"}], [{"img": "hedgehog"}, {"text": "刺", "say": "刺", "sayLang": "zh"}]] }
+      "pairs": [[{"img": "bird"}, {"text": "羽毛", "say": "羽毛", "sayLang": "zh"}], [{"img": "fish"}, {"text": "鱗片", "say": "鱗片", "sayLang": "zh"}], [{"img": "turtle"}, {"text": "硬殼", "say": "硬殼", "sayLang": "zh"}], [{"img": "hedgehog"}, {"text": "刺", "say": "刺", "sayLang": "zh"}]] },
+    {"level": 3, "type": "choose", "options": [{"text": "小雞"}, {"text": "青蛙"}, {"text": "小狗"}, {"text": "金魚"}], "answer": 2, "prompt": "哪一種動物是哺乳類（喝媽媽的奶長大）？", "say": "哪一種動物是哺乳類，小時候喝媽媽的奶長大？"},
+    {"level": 3, "type": "choose", "options": [{"text": "木頭筷子"}, {"text": "橡皮擦"}, {"text": "紙"}, {"text": "迴紋針"}], "answer": 3, "prompt": "磁鐵可以吸住哪一個？"},
+    {"level": 3, "type": "choose", "options": [{"text": "石頭"}, {"text": "木頭"}, {"text": "鐵釘"}, {"text": "硬幣"}], "answer": 1, "prompt": "哪一個東西會浮在水上？"},
+    {"level": 3, "type": "choose", "options": [{"text": "乒乓球"}, {"text": "樹葉"}, {"text": "木頭"}, {"text": "石頭"}], "answer": 3, "prompt": "哪一個東西會沉到水底？"},
+    {"level": 3, "type": "choose", "options": [{"text": "雲把天空蓋住"}, {"text": "太陽會關燈"}, {"text": "月亮擋住太陽"}, {"text": "地球自己會轉"}], "answer": 3, "prompt": "為什麼會有白天和晚上？"},
+    {"level": 3, "type": "choose", "options": [{"text": "殼"}, {"text": "後腳"}, {"text": "角"}, {"text": "翅膀"}], "answer": 1, "prompt": "蝌蚪變青蛙，最先長出什麼？"},
+    {"level": 3, "type": "choose", "options": [{"text": "都不會"}, {"text": "熱水"}, {"text": "一樣多"}, {"text": "冷水"}], "answer": 1, "prompt": "熱水和冷水，哪一個會冒出白白的水氣？"}
   ]
 }

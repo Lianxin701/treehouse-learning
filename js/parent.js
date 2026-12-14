@@ -10,7 +10,7 @@
 import { h, esc, img, shake } from './ui.js';
 import { speak, stopSpeaking, listZhVoices, hasRecordedZh, listPacks } from './speech.js';
 import * as sound from './sound.js';
-import { getSets, getSet, saveSet, deleteSet, getStats, getLevels, clearStats, getVoicePref, setVoicePref } from './settings.js';
+import { getSets, getSet, saveSet, deleteSet, getStats, getLevels, clearStats, missCounts, getVoicePref, setVoicePref } from './settings.js';
 import { CHARACTERS } from './characters.js';
 import {
   PICTURES, AGES, MAX_QUESTIONS, MAX_OPTIONS, pictureName,
@@ -232,6 +232,7 @@ export function showParentAdmin({ mount, config, onBack, onPlay, onEdit }) {
   function paintStats() {
     const stats = getStats();
     const levels = getLevels();
+    const miss = missCounts();
     const topics = [
       ...config.topics.filter((t) => t.ready),
       { id: 'parent', name: '爸爸媽媽出的題', char: 'mode-parent' },
@@ -241,7 +242,8 @@ export function showParentAdmin({ mount, config, onBack, onPlay, onEdit }) {
       const lv = Object.keys(AGES)
         .filter((a) => levels[`${t.id}/${a}`])
         .map((a) => `${AGES[a]} ${levels[`${t.id}/${a}`]}`).join('、');
-      if (!st) return `<tr><th scope="row"><img src="${img(t.char)}" alt="">${esc(t.name)}</th><td colspan="4" class="none">還沒玩過</td></tr>`;
+      if (!st) return `<tr><th scope="row"><img src="${img(t.char)}" alt="">${esc(t.name)}</th><td colspan="5" class="none">還沒玩過</td></tr>`;
+      const review = Object.keys(AGES).map((a) => miss[`${t.id}/${a}`] || 0).reduce((x, y) => x + y, 0);
       const pct = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
       return `
         <tr>
@@ -249,12 +251,13 @@ export function showParentAdmin({ mount, config, onBack, onPlay, onEdit }) {
           <td data-label="玩完幾輪">${st.plays}</td>
           <td data-label="第一次就答對"><span class="bar"><i style="width:${pct}%"></i></span>${pct}%<small>（${st.correct}/${st.answered} 題）</small></td>
           <td data-label="目前難度">${esc(lv || '—')}</td>
+          <td data-label="等著複習">${review ? `${review} 題` : '—'}</td>
           <td data-label="最近一次">${esc(st.last || '—')}</td>
         </tr>`;
     }).join('');
     statsBox.replaceChildren(h(`
       <table class="stats-table">
-        <thead><tr><th>主題</th><th>玩完幾輪</th><th>第一次就答對</th><th>目前難度</th><th>最近一次</th></tr></thead>
+        <thead><tr><th>主題</th><th>玩完幾輪</th><th>第一次就答對</th><th>目前難度</th><th>等著複習</th><th>最近一次</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>`));
   }
