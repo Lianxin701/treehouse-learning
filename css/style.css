@@ -173,6 +173,7 @@ button { font-family: inherit; color: inherit; }
   transition: opacity .2s, transform .15s;
 }
 .tile img { width: clamp(56px, 11vmin, 100px); height: clamp(56px, 11vmin, 100px); pointer-events: none; }
+.tile .swatch { display: block; width: clamp(56px, 11vmin, 100px); height: clamp(56px, 11vmin, 100px); border-radius: 48% 52% 45% 55% / 52% 45% 55% 48%; border: 3px solid var(--line); pointer-events: none; }
 .tile.ghost { opacity: .25; }
 .tile.out { opacity: .3; filter: grayscale(1); pointer-events: none; }
 .tile.hint { animation: hint 1s ease-in-out infinite; }
