@@ -65,6 +65,23 @@
     {"level": 3, "type": "choose", "options": [{"text": "30 歲才能看電視"}, {"text": "用眼 30 分鐘，休息 10 分鐘"}, {"text": "每天睡 30 小時"}, {"text": "一天看 10 次電視"}], "answer": 1, "prompt": "「3010」護眼口訣是什麼意思？", "say": "三零一零護眼口訣，是什麼意思？"},
     {"level": 3, "type": "choose", "options": [{"text": "5 月 8 日"}, {"text": "10 月 10 日"}, {"text": "8 月 8 日"}, {"text": "4 月 4 日"}], "answer": 2, "prompt": "台灣的父親節是哪一天？", "say": "台灣的父親節，是哪一天？"},
     {"level": 3, "type": "choose", "options": [{"text": "6 元"}, {"text": "51 元"}, {"text": "7 元"}, {"text": "5 元"}], "answer": 0, "prompt": "一個 5 元硬幣加一個 1 元硬幣，是幾元？", "say": "一個五元硬幣，加一個一元硬幣，一共是幾元？"},
-    {"level": 3, "type": "choose", "options": [{"text": "5 元"}, {"text": "35 元"}, {"text": "10 元"}, {"text": "15 元"}], "answer": 0, "prompt": "買 15 元的東西，付 20 元，要找回幾元？", "say": "買十五元的東西，付了二十元，要找回幾元？"}
+    {"level": 3, "type": "choose", "options": [{"text": "5 元"}, {"text": "35 元"}, {"text": "10 元"}, {"text": "15 元"}], "answer": 0, "prompt": "買 15 元的東西，付 20 元，要找回幾元？", "say": "買十五元的東西，付了二十元，要找回幾元？"},
+    {"level": 1, "type": "choose", "options": [{"text": "斑馬線"}, {"text": "馬路中間"}, {"text": "停著的車後面"}, {"text": "隨便哪裡"}], "answer": 0, "prompt": "過馬路要走在哪裡最安全？"},
+    {"level": 1, "type": "choose", "options": [{"text": "玩玩具"}, {"text": "刷牙洗臉"}, {"text": "看電視"}, {"text": "再睡覺"}], "answer": 1, "prompt": "早上起床以後，第一件要做的事通常是？"},
+    {"level": 1, "type": "choose", "options": [{"text": "玩手機"}, {"text": "跑步"}, {"text": "洗手"}, {"text": "打球"}], "answer": 2, "prompt": "吃飯以前要先做什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "馬上跟他走"}, {"text": "把家裡地址告訴他"}, {"text": "拿他給的糖果"}, {"text": "不跟他走，去找老師或警察"}], "answer": 3, "prompt": "陌生人說要帶你去找媽媽，你應該怎麼做？"},
+    {"level": 1, "type": "choose", "options": [{"text": "站在原地或找警察、店員幫忙"}, {"text": "自己亂走"}, {"text": "跟陌生人走"}, {"text": "大哭不動"}], "answer": 0, "prompt": "走失了，最好怎麼辦？"},
+    {"level": 2, "type": "choose", "options": [{"text": "119"}, {"text": "110"}, {"text": "105"}, {"text": "120"}], "answer": 1, "prompt": "臺灣的緊急報案電話是幾號？"},
+    {"level": 2, "type": "choose", "options": [{"text": "對著別人"}, {"text": "用手直接遮住再摸東西"}, {"text": "張大嘴巴"}, {"text": "用手肘或衛生紙遮住口鼻"}], "answer": 3, "prompt": "打噴嚏的時候要怎麼做？"},
+    {"level": 1, "type": "choose", "options": [{"text": "垃圾桶"}, {"text": "地上"}, {"text": "水溝"}, {"text": "別人的書包"}], "answer": 0, "prompt": "垃圾要丟到哪裡？"},
+    {"level": 2, "type": "choose", "options": [{"text": "青菜"}, {"text": "糖果"}, {"text": "牛奶"}, {"text": "白開水"}], "answer": 1, "prompt": "哪一種食物吃太多對牙齒不好？"},
+    {"level": 2, "type": "choose", "options": [{"text": "汽水"}, {"text": "奶茶"}, {"text": "白開水"}, {"text": "運動飲料"}], "answer": 2, "prompt": "一天最好喝什麼來補充水分？"},
+    {"level": 2, "type": "choose", "options": [{"text": "衣服大小"}, {"text": "鞋子顏色"}, {"text": "書包重量"}, {"text": "精神和長高"}], "answer": 3, "prompt": "睡覺的時間夠不夠，會影響什麼？"},
+    {"level": 2, "type": "choose", "options": [{"text": "繫好安全帶"}, {"text": "站在座位上"}, {"text": "把頭伸出窗外"}, {"text": "在車裡跑來跑去"}], "answer": 0, "prompt": "坐車的時候，要怎麼做才安全？"},
+    {"level": 2, "type": "choose", "options": [{"text": "自己留下來"}, {"text": "交給老師或警察"}, {"text": "丟掉"}, {"text": "借給朋友"}], "answer": 1, "prompt": "如果撿到別人掉的錢包，應該怎麼辦？"},
+    {"level": 2, "type": "choose", "options": [{"text": "偷偷放在自己家"}, {"text": "丟掉"}, {"text": "說謝謝並歸還"}, {"text": "藏起來"}], "answer": 2, "prompt": "向別人借東西，用完要怎麼做？"},
+    {"level": 3, "type": "choose", "options": [{"text": "18 元"}, {"text": "3 元"}, {"text": "8 元"}, {"text": "2 元"}], "answer": 3, "prompt": "買 8 元的東西，付 10 元，要找回幾元？"},
+    {"level": 3, "type": "choose", "options": [{"text": "10 元"}, {"text": "7 元"}, {"text": "25 元"}, {"text": "52 元"}], "answer": 0, "prompt": "5 元硬幣有 2 個，一共是幾元？"},
+    {"level": 2, "type": "choose", "options": [{"text": "繼續看"}, {"text": "休息、看遠方"}, {"text": "靠得更近"}, {"text": "關燈看"}], "answer": 1, "prompt": "看電視、玩平板太久，眼睛要怎麼辦？"}
   ]
 }

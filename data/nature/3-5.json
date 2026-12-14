@@ -77,6 +77,20 @@
     {"level": 3, "type": "choose", "options": [{"img": "owl"}, {"img": "cow"}, {"img": "cat"}], "answer": 1, "prompt": "哪一隻動物喜歡吃草？", "say": "哪一隻動物，喜歡吃草？"},
     {"level": 3, "type": "choose", "options": [{"img": "cow"}, {"img": "bird"}, {"img": "bunny"}], "answer": 1, "prompt": "哪一隻動物會吃小蟲？", "say": "哪一隻動物，會吃小蟲子？"},
     {"level": 3, "type": "choose", "options": [{"img": "bunny"}, {"img": "fish"}, {"img": "bird"}], "answer": 1, "prompt": "哪一隻動物身上有鱗片？", "say": "哪一隻動物，身上有鱗片？"},
-    {"level": 3, "type": "choose", "options": [{"img": "icecream"}, {"img": "sun"}, {"img": "snowflake"}], "answer": 2, "prompt": "下雪天很冷，看到的是哪一個？", "say": "下雪天很冷很冷，會看到哪一個？"}
+    {"level": 3, "type": "choose", "options": [{"img": "icecream"}, {"img": "sun"}, {"img": "snowflake"}], "answer": 2, "prompt": "下雪天很冷，看到的是哪一個？", "say": "下雪天很冷很冷，會看到哪一個？"},
+    {"level": 1, "type": "choose", "options": [{"img": "sun"}, {"img": "moon"}, {"img": "snowflake"}], "answer": 0, "prompt": "哪一個會在白天出來照亮大地？"},
+    {"level": 1, "type": "choose", "options": [{"img": "sun"}, {"img": "moon"}, {"img": "umbrella"}], "answer": 1, "prompt": "哪一個會在晚上掛在天空？"},
+    {"level": 1, "type": "choose", "options": [{"img": "fish"}, {"img": "turtle"}, {"img": "bee"}], "answer": 2, "prompt": "哪一個是會飛的小動物？"},
+    {"level": 1, "type": "choose", "options": [{"img": "fish"}, {"img": "cat"}, {"img": "bird"}], "answer": 0, "prompt": "哪一個住在水裡？"},
+    {"level": 1, "type": "choose", "options": [{"img": "cat"}, {"img": "frog"}, {"img": "cow"}], "answer": 1, "prompt": "哪一個會「呱呱」叫？"},
+    {"level": 1, "type": "choose", "options": [{"img": "duck"}, {"img": "dog"}, {"img": "cow"}], "answer": 2, "prompt": "哪一個會「哞哞」叫？"},
+    {"level": 1, "type": "choose", "options": [{"img": "dog"}, {"img": "cat"}, {"img": "chick"}], "answer": 0, "prompt": "哪一個會「汪汪」叫？"},
+    {"level": 1, "type": "choose", "options": [{"img": "dog"}, {"img": "cat"}, {"img": "cow"}], "answer": 1, "prompt": "哪一個會「喵喵」叫？"},
+    {"level": 2, "type": "choose", "options": [{"img": "bird"}, {"img": "elephant"}, {"img": "turtle"}], "answer": 2, "prompt": "哪一個會慢慢爬，背著硬硬的殼？"},
+    {"level": 2, "type": "choose", "options": [{"img": "elephant"}, {"img": "cat"}, {"img": "duck"}], "answer": 0, "prompt": "哪一個鼻子長長的？"},
+    {"level": 2, "type": "choose", "options": [{"img": "fish"}, {"img": "bee"}, {"img": "dog"}], "answer": 1, "prompt": "哪一個會從花裡採蜜？"},
+    {"level": 2, "type": "choose", "options": [{"img": "cat"}, {"img": "dog"}, {"img": "chick"}], "answer": 2, "prompt": "哪一個會從蛋裡孵出來？"},
+    {"level": 2, "type": "choose", "options": [{"img": "tree"}, {"img": "cloud"}, {"img": "moon"}], "answer": 0, "prompt": "哪一個是從小種子長大的？"},
+    {"level": 1, "type": "choose", "options": [{"img": "sun"}, {"img": "cloud"}, {"img": "leaf"}], "answer": 1, "prompt": "哪一個會下雨？"}
   ]
 }

@@ -100,6 +100,20 @@
     {"level": 1, "type": "match", "prompt": "發電方式和能源連起來", "say": "把發電的設備，和它用的能源連起來", "pairs": [[{"text": "太陽能板", "say": "太陽能板", "sayLang": "zh"}, {"text": "太陽能", "say": "太陽能", "sayLang": "zh"}], [{"text": "風力發電機", "say": "風力發電機", "sayLang": "zh"}, {"text": "風力", "say": "風力", "sayLang": "zh"}], [{"text": "水壩", "say": "水壩", "sayLang": "zh"}, {"text": "水力", "say": "水力", "sayLang": "zh"}], [{"text": "核能電廠", "say": "核能電廠", "sayLang": "zh"}, {"text": "核能", "say": "核能", "sayLang": "zh"}]]},
     {"level": 2, "type": "match", "prompt": "例子和熱的傳播方式連起來", "say": "把例子，和熱的傳播方式連起來", "pairs": [[{"text": "曬太陽變暖", "say": "曬太陽變暖", "sayLang": "zh"}, {"text": "輻射", "say": "輻射", "sayLang": "zh"}], [{"text": "煮水時水上下流動", "say": "煮水時水上下流動", "sayLang": "zh"}, {"text": "對流", "say": "對流", "sayLang": "zh"}], [{"text": "湯匙柄變燙", "say": "湯匙柄變燙", "sayLang": "zh"}, {"text": "傳導", "say": "傳導", "sayLang": "zh"}]]},
     {"level": 2, "type": "match", "prompt": "水溶液和它的性質連起來", "say": "把水溶液，和它的性質連起來", "pairs": [[{"text": "檸檬汁", "say": "檸檬汁", "sayLang": "zh"}, {"text": "酸性", "say": "酸性", "sayLang": "zh"}], [{"text": "肥皂水", "say": "肥皂水", "sayLang": "zh"}, {"text": "鹼性", "say": "鹼性", "sayLang": "zh"}], [{"text": "食鹽水", "say": "食鹽水", "sayLang": "zh"}, {"text": "中性", "say": "中性", "sayLang": "zh"}]]},
-    {"level": 3, "type": "match", "prompt": "血液成分和它的工作連起來", "say": "把血液的成分，和它的工作連起來", "pairs": [[{"text": "紅血球", "say": "紅血球", "sayLang": "zh"}, {"text": "運送氧氣", "say": "運送氧氣", "sayLang": "zh"}], [{"text": "白血球", "say": "白血球", "sayLang": "zh"}, {"text": "抵抗病菌", "say": "抵抗病菌", "sayLang": "zh"}], [{"text": "血小板", "say": "血小板", "sayLang": "zh"}, {"text": "幫忙止血", "say": "幫忙止血", "sayLang": "zh"}]]}
+    {"level": 3, "type": "match", "prompt": "血液成分和它的工作連起來", "say": "把血液的成分，和它的工作連起來", "pairs": [[{"text": "紅血球", "say": "紅血球", "sayLang": "zh"}, {"text": "運送氧氣", "say": "運送氧氣", "sayLang": "zh"}], [{"text": "白血球", "say": "白血球", "sayLang": "zh"}, {"text": "抵抗病菌", "say": "抵抗病菌", "sayLang": "zh"}], [{"text": "血小板", "say": "血小板", "sayLang": "zh"}, {"text": "幫忙止血", "say": "幫忙止血", "sayLang": "zh"}]]},
+    {"level": 2, "type": "choose", "options": [{"text": "水和二氧化碳"}, {"text": "氧氣和氮氣"}, {"text": "鹽和糖"}, {"text": "沙子和石頭"}], "answer": 0, "prompt": "植物行光合作用，需要的原料是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "水和鹽"}, {"text": "葡萄糖和氧氣"}, {"text": "二氧化碳和水"}, {"text": "氮氣"}], "answer": 1, "prompt": "光合作用的產物是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "颱風"}, {"text": "日食"}, {"text": "地震和山脈"}, {"text": "月食"}], "answer": 2, "prompt": "地球上板塊移動碰撞，最常造成什麼？"},
+    {"level": 2, "type": "choose", "options": [{"text": "月食"}, {"text": "流星"}, {"text": "極光"}, {"text": "日食"}], "answer": 3, "prompt": "月球擋住太陽光，在地球上看到的現象是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "月食"}, {"text": "日食"}, {"text": "潮汐"}, {"text": "颱風"}], "answer": 0, "prompt": "地球擋住太陽光照到月球，會發生什麼？"},
+    {"level": 3, "type": "choose", "options": [{"text": "風"}, {"text": "月球與太陽的引力"}, {"text": "魚群"}, {"text": "洋流"}], "answer": 1, "prompt": "造成海水「潮汐」的主要原因是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "氧氣"}, {"text": "二氧化碳"}, {"text": "氮氣"}, {"text": "氫氣"}], "answer": 2, "prompt": "空氣中含量最多的氣體是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "CO₂"}, {"text": "O₂"}, {"text": "NaCl"}, {"text": "H₂O"}], "answer": 3, "prompt": "水的化學式是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "電態"}, {"text": "固態"}, {"text": "液態"}, {"text": "氣態"}], "answer": 0, "prompt": "一般物質的三態不包括下面哪一個？"},
+    {"level": 3, "type": "choose", "options": [{"text": "藍色"}, {"text": "紅色"}, {"text": "綠色"}, {"text": "黑色"}], "answer": 1, "prompt": "酸性溶液可以讓藍色石蕊試紙變成什麼顏色？"},
+    {"level": 2, "type": "choose", "options": [{"text": "細胞壁"}, {"text": "細胞膜"}, {"text": "細胞核"}, {"text": "液泡"}], "answer": 2, "prompt": "DNA 主要存在於細胞的哪個部分？"},
+    {"level": 3, "type": "choose", "options": [{"text": "粒線體"}, {"text": "細胞核"}, {"text": "核糖體"}, {"text": "葉綠體"}], "answer": 3, "prompt": "細胞中負責進行光合作用的構造是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "歐亞板塊與菲律賓海板塊"}, {"text": "只有太平洋中央"}, {"text": "南極洲板塊"}, {"text": "北美板塊內部"}], "answer": 0, "prompt": "臺灣位於哪一個板塊交界附近，所以多地震？"},
+    {"level": 3, "type": "choose", "options": [{"text": "真空"}, {"text": "固體"}, {"text": "氣體"}, {"text": "都一樣"}], "answer": 1, "prompt": "聲音在哪一種介質中傳得最快？"}
   ]
 }

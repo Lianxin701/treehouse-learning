@@ -74,6 +74,23 @@
     {"level": 3, "type": "choose", "options": [{"text": "乒乓球"}, {"text": "樹葉"}, {"text": "木頭"}, {"text": "石頭"}], "answer": 3, "prompt": "哪一個東西會沉到水底？"},
     {"level": 3, "type": "choose", "options": [{"text": "雲把天空蓋住"}, {"text": "太陽會關燈"}, {"text": "月亮擋住太陽"}, {"text": "地球自己會轉"}], "answer": 3, "prompt": "為什麼會有白天和晚上？"},
     {"level": 3, "type": "choose", "options": [{"text": "殼"}, {"text": "後腳"}, {"text": "角"}, {"text": "翅膀"}], "answer": 1, "prompt": "蝌蚪變青蛙，最先長出什麼？"},
-    {"level": 3, "type": "choose", "options": [{"text": "都不會"}, {"text": "熱水"}, {"text": "一樣多"}, {"text": "冷水"}], "answer": 1, "prompt": "熱水和冷水，哪一個會冒出白白的水氣？"}
+    {"level": 3, "type": "choose", "options": [{"text": "都不會"}, {"text": "熱水"}, {"text": "一樣多"}, {"text": "冷水"}], "answer": 1, "prompt": "熱水和冷水，哪一個會冒出白白的水氣？"},
+    {"level": 1, "type": "choose", "options": [{"text": "根"}, {"text": "葉"}, {"text": "花"}, {"text": "果實"}], "answer": 0, "prompt": "植物的哪一個部分負責吸收土裡的水分？"},
+    {"level": 1, "type": "choose", "options": [{"text": "根"}, {"text": "葉子"}, {"text": "種子"}, {"text": "樹皮"}], "answer": 1, "prompt": "植物的哪個部分最常負責行光合作用？"},
+    {"level": 1, "type": "choose", "options": [{"text": "雞"}, {"text": "魚"}, {"text": "貓"}, {"text": "青蛙"}], "answer": 2, "prompt": "哪一種動物是哺乳類？"},
+    {"level": 1, "type": "choose", "options": [{"text": "魚"}, {"text": "蛇"}, {"text": "青蛙"}, {"text": "鳥"}], "answer": 3, "prompt": "哪一種動物有羽毛？"},
+    {"level": 2, "type": "choose", "options": [{"text": "鰓"}, {"text": "肺"}, {"text": "皮膚上的毛"}, {"text": "耳朵"}], "answer": 0, "prompt": "魚用什麼呼吸？"},
+    {"level": 2, "type": "choose", "options": [{"text": "青蛙"}, {"text": "蛇"}, {"text": "魚"}, {"text": "貓"}], "answer": 1, "prompt": "哪一種動物是爬蟲類？"},
+    {"level": 2, "type": "choose", "options": [{"text": "魚"}, {"text": "蛇"}, {"text": "青蛙"}, {"text": "蝴蝶"}], "answer": 2, "prompt": "蝌蚪長大會變成什麼？"},
+    {"level": 2, "type": "choose", "options": [{"text": "會"}, {"text": "只在晚上會"}, {"text": "只有滿月會"}, {"text": "不會，是反射太陽光"}], "answer": 3, "prompt": "月亮本身會發光嗎？"},
+    {"level": 1, "type": "choose", "options": [{"text": "太陽"}, {"text": "月亮"}, {"text": "火星"}, {"text": "星星"}], "answer": 0, "prompt": "地球繞著什麼轉？"},
+    {"level": 2, "type": "choose", "options": [{"text": "2 個"}, {"text": "4 個"}, {"text": "3 個"}, {"text": "5 個"}], "answer": 1, "prompt": "一年有幾個季節？"},
+    {"level": 2, "type": "choose", "options": [{"text": "夏天"}, {"text": "春天"}, {"text": "冬天"}, {"text": "秋天"}], "answer": 2, "prompt": "哪一個季節通常最冷？"},
+    {"level": 2, "type": "choose", "options": [{"text": "冰"}, {"text": "石頭"}, {"text": "沙子"}, {"text": "水蒸氣"}], "answer": 3, "prompt": "水燒開以後會變成什麼？"},
+    {"level": 2, "type": "choose", "options": [{"text": "溫度很低"}, {"text": "溫度很高"}, {"text": "太乾"}, {"text": "風很大"}], "answer": 0, "prompt": "水結冰是因為什麼？"},
+    {"level": 2, "type": "choose", "options": [{"text": "塑膠尺"}, {"text": "鐵釘"}, {"text": "橡皮擦"}, {"text": "紙"}], "answer": 1, "prompt": "哪一種東西會被磁鐵吸起來？"},
+    {"level": 2, "type": "choose", "options": [{"text": "深夜"}, {"text": "下雪時"}, {"text": "下雨後有陽光時"}, {"text": "颱風來時"}], "answer": 2, "prompt": "彩虹常常在什麼時候出現？"},
+    {"level": 3, "type": "choose", "options": [{"text": "獅子"}, {"text": "老虎"}, {"text": "鯊魚"}, {"text": "兔子"}], "answer": 3, "prompt": "哪一種動物的食物只有植物？"},
+    {"level": 2, "type": "choose", "options": [{"text": "水和適合的溫度"}, {"text": "只要黑暗"}, {"text": "只要音樂"}, {"text": "只要鹽巴"}], "answer": 0, "prompt": "種子發芽需要什麼？"}
   ]
 }
