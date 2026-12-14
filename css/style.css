@@ -631,3 +631,13 @@ body.duel-mode { overflow: hidden; }
 .voice-row .field { margin: 0; }
 .voice-select { max-width: min(100%, 440px); }
 .voice-try { gap: 6px; }
+
+/* ---------- 錯題複習：題目旁邊的小標籤 ---------- */
+.prompt { position: relative; }
+.review-tag {
+  position: absolute; top: -12px; left: 16px;
+  padding: 2px 12px; border-radius: 999px;
+  background: #ffe9b0; border: 2px solid var(--line);
+  font-size: 15px; font-weight: 800; color: var(--ink);
+}
+.review-tag[hidden] { display: none; }

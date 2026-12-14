@@ -14,6 +14,13 @@
     {"level": 1, "type": "choose", "options": [{"text": "不用洗"}, {"text": "至少 20 秒"}, {"text": "1 秒"}, {"text": "只要沾水"}], "answer": 1, "prompt": "洗手要洗多久才乾淨？", "say": "洗手要洗多久，才會洗乾淨？"},
     {"level": 1, "type": "match", "prompt": "東西和它的用途連起來", "say": "把東西，和它的用途連起來",
       "pairs": [[{"img": "toothbrush"}, {"text": "刷牙", "say": "刷牙", "sayLang": "zh"}], [{"img": "soap"}, {"text": "洗手", "say": "洗手", "sayLang": "zh"}], [{"img": "umbrella"}, {"text": "擋雨", "say": "擋雨", "sayLang": "zh"}]] },
+    {"level": 1, "type": "choose", "options": [{"text": "坐在階梯上"}, {"text": "倒著走"}, {"text": "站穩、扶好扶手"}, {"text": "在上面跑跳"}], "answer": 2, "prompt": "搭電扶梯時要怎麼做？"},
+    {"level": 1, "type": "choose", "options": [{"text": "直接跳下水"}, {"text": "暖身運動"}, {"text": "喝汽水"}, {"text": "吃很飽"}], "answer": 1, "prompt": "游泳前要先做什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "可以"}, {"text": "不可以，地板很滑"}, {"text": "大人不在就可以"}, {"text": "跑一下就好"}], "answer": 1, "prompt": "可以在游泳池邊奔跑嗎？"},
+    {"level": 1, "type": "choose", "options": [{"text": "汽水"}, {"text": "可樂"}, {"text": "珍珠奶茶"}, {"text": "白開水"}], "answer": 3, "prompt": "每天補充水分，最好喝什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "自己留著"}, {"text": "送給別人"}, {"text": "還給他並說謝謝"}, {"text": "丟掉"}], "answer": 2, "prompt": "借別人的東西，用完要怎樣？"},
+    {"level": 1, "type": "choose", "options": [{"text": "10 月"}, {"text": "12 月"}, {"text": "11 月"}, {"text": "1 月"}], "answer": 1, "prompt": "一年的最後一個月是幾月？", "say": "一年的最後一個月，是幾月？"},
+    {"level": 1, "type": "choose", "options": [{"text": "背心"}, {"text": "泳衣"}, {"text": "外套"}, {"text": "短褲"}], "answer": 2, "prompt": "冬天很冷，出門要穿什麼？"},
 
     {"level": 2, "type": "choose", "options": [{"num": 6}, {"num": 5}, {"num": 10}, {"num": 7}], "answer": 3, "prompt": "一個星期有幾天？"},
     {"level": 2, "type": "choose", "options": [{"num": 12}, {"num": 24}, {"num": 7}, {"num": 10}], "answer": 0, "prompt": "一年有幾個月？"},
@@ -31,6 +38,16 @@
     {"level": 2, "type": "choose", "options": [{"text": "月餅"}, {"text": "粽子"}, {"text": "湯圓"}, {"text": "紅蛋"}], "answer": 0, "prompt": "中秋節常吃什麼？", "say": "中秋節常常吃什麼？"},
     {"level": 2, "type": "match", "prompt": "節日和食物連起來", "say": "把節日，和那天常吃的食物連起來",
       "pairs": [[{"text": "端午節", "say": "端午節", "sayLang": "zh"}, {"text": "粽子", "say": "粽子", "sayLang": "zh"}], [{"text": "中秋節", "say": "中秋節", "sayLang": "zh"}, {"text": "月餅", "say": "月餅", "sayLang": "zh"}], [{"text": "元宵節", "say": "元宵節", "sayLang": "zh"}, {"text": "湯圓", "say": "湯圓", "sayLang": "zh"}]] },
+    {"level": 2, "type": "choose", "options": [{"text": "邊吃邊大聲說話"}, {"text": "一口吞下去"}, {"text": "細嚼慢嚥"}, {"text": "邊吃邊跑"}], "answer": 2, "prompt": "吃飯時怎麼做比較好？"},
+    {"level": 2, "type": "choose", "options": [{"text": "20 小時"}, {"text": "3 小時"}, {"text": "5 小時"}, {"text": "9 到 12 小時"}], "answer": 3, "prompt": "小學生一天大約要睡多久？"},
+    {"level": 2, "type": "choose", "options": [{"text": "一整天"}, {"text": "不用休息"}, {"text": "5 小時"}, {"text": "30 分鐘"}], "answer": 3, "prompt": "看電視、平板，大約多久要讓眼睛休息？", "say": "看電視或平板，大約多久要讓眼睛休息一下？"},
+    {"level": 2, "type": "choose", "options": [{"text": "直接開門進去"}, {"text": "翻別人的東西"}, {"text": "大聲喊叫"}, {"text": "按門鈴、打招呼"}], "answer": 3, "prompt": "去別人家，要先怎麼做？"},
+    {"level": 2, "type": "choose", "options": [{"text": "站在車門口不動"}, {"text": "推擠搶先"}, {"text": "插隊"}, {"text": "排隊依序上車"}], "answer": 3, "prompt": "排隊搭公車，要怎麼做？"},
+    {"level": 2, "type": "choose", "options": [{"text": "8 月"}, {"text": "5 月"}, {"text": "12 月"}, {"text": "3 月"}], "answer": 1, "prompt": "母親節在幾月？"},
+    {"level": 2, "type": "choose", "options": [{"text": "吃很多糖果"}, {"text": "不吃藥"}, {"text": "多休息、聽醫生的話"}, {"text": "出去玩到很晚"}], "answer": 2, "prompt": "生病了要怎麼做？"},
+    {"level": 2, "type": "choose", "options": [{"text": "踩踩看"}, {"text": "用手撿起來"}, {"text": "丟給別人"}, {"text": "不要碰，請大人處理"}], "answer": 3, "prompt": "地上有破掉的玻璃，要怎麼做？"},
+    {"level": 2, "type": "match", "prompt": "東西和它的用途連起來", "say": "把東西，和它的用途連起來",
+      "pairs": [[{"text": "掃把", "say": "掃把", "sayLang": "zh"}, {"text": "掃地", "say": "掃地", "sayLang": "zh"}], [{"text": "雨衣", "say": "雨衣", "sayLang": "zh"}, {"text": "擋雨", "say": "擋雨", "sayLang": "zh"}], [{"text": "時鐘", "say": "時鐘", "sayLang": "zh"}, {"text": "看時間", "say": "看時間", "sayLang": "zh"}]] },
 
     {"level": 3, "type": "choose", "options": [{"text": "馬桶"}, {"text": "廚餘"}, {"text": "一般垃圾"}, {"text": "資源回收"}], "answer": 3, "prompt": "寶特瓶要丟到哪裡？", "say": "喝完的寶特瓶，要丟到哪裡？"},
     {"level": 3, "type": "choose", "options": [{"text": "資源回收"}, {"text": "廚餘"}, {"text": "一般垃圾"}, {"text": "水溝"}], "answer": 1, "prompt": "吃剩的飯菜要丟到哪裡？", "say": "吃剩的飯菜，要丟到哪裡？"},
@@ -44,6 +61,10 @@
     {"level": 3, "type": "match", "prompt": "職業和工作連起來", "say": "把職業，和他做的工作連起來",
       "pairs": [[{"text": "醫生", "say": "醫生", "sayLang": "zh"}, {"text": "看病", "say": "看病", "sayLang": "zh"}], [{"text": "消防員", "say": "消防員", "sayLang": "zh"}, {"text": "救火", "say": "救火", "sayLang": "zh"}], [{"text": "老師", "say": "老師", "sayLang": "zh"}, {"text": "教書", "say": "教書", "sayLang": "zh"}], [{"text": "郵差", "say": "郵差", "sayLang": "zh"}, {"text": "送信", "say": "送信", "sayLang": "zh"}]] },
     {"level": 3, "type": "match", "prompt": "職業和工作連起來", "say": "把職業，和他做的工作連起來",
-      "pairs": [[{"text": "警察", "say": "警察", "sayLang": "zh"}, {"text": "維護安全", "say": "維護安全", "sayLang": "zh"}], [{"text": "農夫", "say": "農夫", "sayLang": "zh"}, {"text": "種田", "say": "種田", "sayLang": "zh"}], [{"text": "廚師", "say": "廚師", "sayLang": "zh"}, {"text": "煮菜", "say": "煮菜", "sayLang": "zh"}], [{"text": "司機", "say": "司機", "sayLang": "zh"}, {"text": "開車", "say": "開車", "sayLang": "zh"}]] }
+      "pairs": [[{"text": "警察", "say": "警察", "sayLang": "zh"}, {"text": "維護安全", "say": "維護安全", "sayLang": "zh"}], [{"text": "農夫", "say": "農夫", "sayLang": "zh"}, {"text": "種田", "say": "種田", "sayLang": "zh"}], [{"text": "廚師", "say": "廚師", "sayLang": "zh"}, {"text": "煮菜", "say": "煮菜", "sayLang": "zh"}], [{"text": "司機", "say": "司機", "sayLang": "zh"}, {"text": "開車", "say": "開車", "sayLang": "zh"}]] },
+    {"level": 3, "type": "choose", "options": [{"text": "30 歲才能看電視"}, {"text": "用眼 30 分鐘，休息 10 分鐘"}, {"text": "每天睡 30 小時"}, {"text": "一天看 10 次電視"}], "answer": 1, "prompt": "「3010」護眼口訣是什麼意思？", "say": "三零一零護眼口訣，是什麼意思？"},
+    {"level": 3, "type": "choose", "options": [{"text": "5 月 8 日"}, {"text": "10 月 10 日"}, {"text": "8 月 8 日"}, {"text": "4 月 4 日"}], "answer": 2, "prompt": "台灣的父親節是哪一天？", "say": "台灣的父親節，是哪一天？"},
+    {"level": 3, "type": "choose", "options": [{"text": "6 元"}, {"text": "51 元"}, {"text": "7 元"}, {"text": "5 元"}], "answer": 0, "prompt": "一個 5 元硬幣加一個 1 元硬幣，是幾元？", "say": "一個五元硬幣，加一個一元硬幣，一共是幾元？"},
+    {"level": 3, "type": "choose", "options": [{"text": "5 元"}, {"text": "35 元"}, {"text": "10 元"}, {"text": "15 元"}], "answer": 0, "prompt": "買 15 元的東西，付 20 元，要找回幾元？", "say": "買十五元的東西，付了二十元，要找回幾元？"}
   ]
 }

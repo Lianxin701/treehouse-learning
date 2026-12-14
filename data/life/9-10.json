@@ -12,6 +12,16 @@
     {"level": 1, "type": "choose", "options": [{"text": "用力擤"}, {"text": "躺平"}, {"text": "頭往後仰"}, {"text": "頭稍微往前，捏住鼻翼"}], "answer": 3, "prompt": "流鼻血時要怎麼做？", "say": "流鼻血的時候，要怎麼做？"},
     {"level": 1, "type": "match", "prompt": "專線號碼連起來", "say": "把電話號碼，和它的用途連起來",
       "pairs": [[{"text": "119", "say": "119", "sayLang": "zh"}, {"text": "火災、救護", "say": "火災、救護", "sayLang": "zh"}], [{"text": "110", "say": "110", "sayLang": "zh"}, {"text": "報警", "say": "報警", "sayLang": "zh"}], [{"text": "165", "say": "165", "sayLang": "zh"}, {"text": "反詐騙", "say": "反詐騙", "sayLang": "zh"}]] },
+    {"level": 1, "type": "choose", "options": [{"text": "新臺幣"}, {"text": "美元"}, {"text": "歐元"}, {"text": "日圓"}], "answer": 0, "prompt": "台灣用的錢叫什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "5 張"}, {"text": "10 張"}, {"text": "100 張"}, {"text": "20 張"}], "answer": 1, "prompt": "一張 1000 元鈔票可以換幾張 100 元鈔票？", "say": "一張一千元鈔票，可以換幾張一百元鈔票？"},
+    {"level": 1, "type": "choose", "options": [{"text": "高山"}, {"text": "海洋"}, {"text": "草原"}, {"text": "沙漠"}], "answer": 1, "prompt": "台灣四周被什麼包圍？"},
+    {"level": 1, "type": "choose", "options": [{"text": "台中"}, {"text": "花蓮"}, {"text": "宜蘭"}, {"text": "澎湖"}], "answer": 3, "prompt": "哪一個是台灣的離島？"},
+    {"level": 1, "type": "choose", "options": [{"text": "借給陌生人"}, {"text": "全部買零食"}, {"text": "存一部分起來"}, {"text": "丟掉"}], "answer": 2, "prompt": "收到紅包壓歲錢，比較好的做法是？"},
+    {"level": 1, "type": "choose", "options": [{"text": "收音機"}, {"text": "一直按鈴"}, {"text": "什麼都不用"}, {"text": "車燈"}], "answer": 3, "prompt": "晚上騎腳踏車要開什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "在月台奔跑"}, {"text": "先上後下"}, {"text": "先下後上"}, {"text": "在車廂吃東西"}], "answer": 2, "prompt": "搭捷運時，哪一個是對的？"},
+    {"level": 1, "type": "choose", "options": [{"text": "待在家裡，不去海邊或河邊"}, {"text": "去爬山"}, {"text": "出去騎腳踏車"}, {"text": "去海邊看浪"}], "answer": 0, "prompt": "颱風來的時候，哪一個是對的？"},
+    {"level": 1, "type": "choose", "options": [{"text": "不開門，打電話給家人"}, {"text": "告訴他家裡沒有大人"}, {"text": "開門看看"}, {"text": "讓他進來"}], "answer": 0, "prompt": "自己在家，有不認識的人按門鈴，怎麼做？"},
+    {"level": 1, "type": "choose", "options": [{"text": "在書上畫畫"}, {"text": "把書帶回家不還"}, {"text": "大聲聊天"}, {"text": "保持安靜"}], "answer": 3, "prompt": "在圖書館要怎樣？"},
 
     {"level": 2, "type": "choose", "options": [{"text": "蔬菜類"}, {"text": "油脂類"}, {"text": "水果類"}, {"text": "乳品類"}], "answer": 3, "prompt": "牛奶屬於六大類食物中的哪一類？"},
     {"level": 2, "type": "choose", "options": [{"text": "水果類"}, {"text": "豆魚蛋肉類"}, {"text": "乳品類"}, {"text": "全穀雜糧類"}], "answer": 1, "prompt": "豆腐屬於哪一類食物？"},
@@ -27,6 +37,14 @@
     {"level": 2, "type": "choose", "options": [{"text": "10 月 10 日"}, {"text": "1 月 1 日"}, {"text": "12 月 25 日"}, {"text": "4 月 4 日"}], "answer": 3, "prompt": "台灣的國定假日「兒童節」是幾月幾日？", "say": "台灣的兒童節，是幾月幾日？"},
     {"level": 2, "type": "match", "prompt": "食物和它的分類連起來", "say": "把食物，和它屬於的類別連起來",
       "pairs": [[{"text": "牛奶", "say": "牛奶", "sayLang": "zh"}, {"text": "乳品類", "say": "乳品類", "sayLang": "zh"}], [{"text": "雞蛋", "say": "雞蛋", "sayLang": "zh"}, {"text": "豆魚蛋肉類", "say": "豆魚蛋肉類", "sayLang": "zh"}], [{"text": "地瓜", "say": "地瓜", "sayLang": "zh"}, {"text": "全穀雜糧類", "say": "全穀雜糧類", "sayLang": "zh"}], [{"text": "高麗菜", "say": "高麗菜", "sayLang": "zh"}, {"text": "蔬菜類", "say": "蔬菜類", "sayLang": "zh"}]] },
+    {"level": 2, "type": "choose", "options": [{"text": "24 元"}, {"text": "14 元"}, {"text": "4 元"}, {"text": "36 元"}], "answer": 1, "prompt": "買 3 枝 12 元的筆，付 50 元，找回幾元？", "say": "買三枝十二元的筆，付了五十元，要找回幾元？"},
+    {"level": 2, "type": "choose", "options": [{"text": "7 點 20 分"}, {"text": "7 點 10 分"}, {"text": "7 點 50 分"}, {"text": "8 點 10 分"}], "answer": 2, "prompt": "早上 7 點 30 分出門，走了 20 分鐘，幾點到學校？", "say": "早上七點三十分出門，走了二十分鐘，幾點到學校？"},
+    {"level": 2, "type": "choose", "options": [{"text": "高屏溪"}, {"text": "淡水河"}, {"text": "大甲溪"}, {"text": "濁水溪"}], "answer": 3, "prompt": "台灣最長的河流是哪一條？"},
+    {"level": 2, "type": "choose", "options": [{"text": "把垃圾丟回他身上"}, {"text": "有禮貌地提醒他"}, {"text": "罵他"}, {"text": "跟著一起丟"}], "answer": 1, "prompt": "看到有人亂丟垃圾，可以怎麼做？"},
+    {"level": 2, "type": "choose", "options": [{"text": "價錢"}, {"text": "這天以後才能吃"}, {"text": "做出來的日期"}, {"text": "在這天以前吃完比較安全"}], "answer": 3, "prompt": "食物包裝上的「有效日期」是什麼意思？"},
+    {"level": 2, "type": "choose", "options": [{"text": "只能吃糖果"}, {"text": "只能喝飲料"}, {"text": "不可以"}, {"text": "可以"}], "answer": 2, "prompt": "在捷運車廂裡可以吃東西、喝飲料嗎？"},
+    {"level": 2, "type": "choose", "options": [{"text": "紙箱"}, {"text": "吃剩的便當"}, {"text": "用過的尿布"}, {"text": "用過的衛生紙"}], "answer": 0, "prompt": "哪一個可以回收？"},
+    {"level": 2, "type": "choose", "options": [{"text": "把水泡戳破"}, {"text": "用冷水沖"}, {"text": "塗醬油"}, {"text": "擦牙膏"}], "answer": 1, "prompt": "被燙傷時，第一步要做什麼？"},
 
     {"level": 3, "type": "choose", "options": [{"text": "告訴他住址"}, {"text": "自己偷偷去"}, {"text": "先給他照片"}, {"text": "不要去，並告訴家長"}], "answer": 3, "prompt": "網路上認識的人約你見面，怎麼做？", "say": "網路上認識的人約你出來見面，應該怎麼做？"},
     {"level": 3, "type": "choose", "options": [{"text": "網友"}, {"text": "只告訴爸媽，不告訴別人"}, {"text": "貼在網路上"}, {"text": "同學"}], "answer": 1, "prompt": "帳號密碼可以告訴誰？", "say": "帳號密碼，可以告訴誰？"},
@@ -39,6 +57,9 @@
     {"level": 3, "type": "choose", "options": [{"text": "丟進馬桶"}, {"text": "丟到火裡"}, {"text": "埋在土裡"}, {"text": "回收，不要亂丟"}], "answer": 3, "prompt": "電池用完要怎麼處理？"},
     {"level": 3, "type": "choose", "options": [{"text": "把水留在花盆底盤"}, {"text": "晚上開窗不關紗窗"}, {"text": "多放水桶"}, {"text": "清除積水容器"}], "answer": 3, "prompt": "哪一個是預防登革熱的好方法？"},
     {"level": 3, "type": "match", "prompt": "垃圾和丟的地方連起來", "say": "把垃圾，和要丟的地方連起來",
-      "pairs": [[{"text": "寶特瓶", "say": "寶特瓶", "sayLang": "zh"}, {"text": "資源回收", "say": "資源回收", "sayLang": "zh"}], [{"text": "果皮", "say": "果皮", "sayLang": "zh"}, {"text": "廚餘", "say": "廚餘", "sayLang": "zh"}], [{"text": "用過的衛生紙", "say": "用過的衛生紙", "sayLang": "zh"}, {"text": "一般垃圾", "say": "一般垃圾", "sayLang": "zh"}]] }
+      "pairs": [[{"text": "寶特瓶", "say": "寶特瓶", "sayLang": "zh"}, {"text": "資源回收", "say": "資源回收", "sayLang": "zh"}], [{"text": "果皮", "say": "果皮", "sayLang": "zh"}, {"text": "廚餘", "say": "廚餘", "sayLang": "zh"}], [{"text": "用過的衛生紙", "say": "用過的衛生紙", "sayLang": "zh"}, {"text": "一般垃圾", "say": "一般垃圾", "sayLang": "zh"}]] },
+    {"level": 3, "type": "choose", "options": [{"text": "8 小時"}, {"text": "12 小時"}, {"text": "4 小時"}, {"text": "3 小時"}], "answer": 2, "prompt": "上午 10 點到下午 2 點，一共幾小時？", "say": "上午十點到下午兩點，一共是幾小時？"},
+    {"level": 3, "type": "choose", "options": [{"text": "感冒"}, {"text": "燙傷"}, {"text": "蚊子咬"}, {"text": "流鼻血"}], "answer": 1, "prompt": "「沖、脫、泡、蓋、送」是處理什麼的口訣？", "say": "沖、脫、泡、蓋、送，是處理什麼的口訣？"},
+    {"level": 3, "type": "choose", "options": [{"text": "店家的電話"}, {"text": "明天的天氣"}, {"text": "熱量和營養成分"}, {"text": "作者是誰"}], "answer": 2, "prompt": "食物包裝上的「營養標示」可以看到什麼？"}
   ]
 }

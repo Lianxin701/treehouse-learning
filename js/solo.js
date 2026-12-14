@@ -5,7 +5,8 @@
 import { h, esc, img, pick, shuffle, starBurst, praiseText, wait } from './ui.js';
 import { speak, stopSpeaking } from './speech.js';
 import * as sound from './sound.js';
-import { getLevel, setLevel, recordAnswer, recordPlay, getSeen, markSeen, pickFresh, questionKey } from './settings.js';
+import { getLevel, setLevel, recordAnswer, recordPlay, getSeen, markSeen, pickFresh, questionKey, dueReview, recordResult, tickQuestion, skillOf } from './settings.js';
+import { hasGen, generate } from './gen.js';
 import countGame from './games/count.js';
 import chooseGame from './games/choose.js';
 import matchGame from './games/match.js';
@@ -56,6 +57,7 @@ export async function startSolo(opts) {
         <div class="progress" aria-label="進度">${'<i></i>'.repeat(ROUND)}</div>
       </div>
       <div class="prompt card">
+        <span class="review-tag" hidden>再練一次</span>
         <div class="prompt-text${age.id === '3-5' ? ' small' : ''}"></div>
         <button class="btn listen-btn" type="button"><img src="${img('ui-listen')}" alt=""><span>再聽一次</span></button>
       </div>
@@ -63,6 +65,7 @@ export async function startSolo(opts) {
     </section>`);
   const stage = s.querySelector('.stage');
   const promptText = s.querySelector('.prompt-text');
+  const reviewTag = s.querySelector('.review-tag');
   const char = s.querySelector('.guide-char');
   const dots = [...s.querySelectorAll('.progress i')];
 
@@ -80,19 +83,57 @@ export async function startSolo(opts) {
     char.classList.add(cls);
   }
 
-  // 題庫：記住最近出過哪些題目（存在這台裝置），下次優先出沒玩過的
+  // 題庫：記住出過哪些題目（存在這台裝置），答對過的不再出；答錯的隔幾題再出來複習
   const bankKey = custom ? null : `${topic.id}/${age.id}`;
   const seen = bankKey ? getSeen(bankKey) : new Map();
+  const canGen = !custom && hasGen(topic.id, age.id);
+  const reviewed = new Set(); // 這一輪已經複習過的（一輪裡同一題只複習一次）
+
+  /** 程式出一題這一組還沒出過的題目 */
+  function freshGenerated(lv, skill = null) {
+    for (let i = 0; i < 25; i++) {
+      const g = generate(topic.id, age.id, lv, skill);
+      if (g && !seen.has(questionKey(g))) return g;
+    }
+    return generate(topic.id, age.id, lv, skill);
+  }
+
+  /** 有要複習的題目就回傳 { q, reviewOf }；第 1 次複習出原題，之後出同題型的新題目 */
+  function reviewQuestion() {
+    if (!bankKey) return null;
+    const due = dueReview(bankKey).filter((m) => !reviewed.has(m.k));
+    if (!due.length) return null;
+    // 每 3 題最多 1 題複習；如果要複習的很多，就多一點
+    const slot = index % 3 === 2 || (due.length >= 4 && index % 2 === 1);
+    if (!slot) return null;
+    const m = due[0];
+    reviewed.add(m.k);
+    if (m.ok === 0) return { q: m.q, reviewOf: m.k };
+    if (m.skill.startsWith('gen:') && canGen) {
+      const g = freshGenerated(m.q.level || level, m.skill.slice(4));
+      if (g) return { q: g, reviewOf: m.k };
+    }
+    const same = questions.filter((x) => skillOf(x) === m.skill && !seen.has(questionKey(x)));
+    return { q: same.length ? pickFresh(same, seen) : m.q, reviewOf: m.k };
+  }
 
   function nextQuestion() {
-    if (order) return order[index];
+    if (order) return { q: order[index] };
+    const r = reviewQuestion();
+    if (r) return r;
     const atLevel = questions.filter((x) => (x.level || 1) === level);
     let pool = atLevel.filter((x) => !used.has(x));
     if (!pool.length) {
       atLevel.forEach((x) => used.delete(x));
       pool = atLevel;
     }
-    return pickFresh(pool, seen);
+    const unseen = pool.filter((x) => !seen.has(questionKey(x)));
+    // 能用程式出題的主題：題庫和程式出題輪流；題庫都玩過了就全部用程式出題
+    if (canGen && (!unseen.length || Math.random() < 0.5)) {
+      const g = freshGenerated(level);
+      if (g) return { q: g };
+    }
+    return { q: pickFresh(unseen.length ? unseen : pool, seen) };
   }
 
   function adjust(firstTry) {
@@ -108,14 +149,18 @@ export async function startSolo(opts) {
 
   function show() {
     dots.forEach((d, i) => { d.className = i < index ? 'done' : i === index ? 'now' : ''; });
-    q = nextQuestion();
+    const next = nextQuestion();
+    q = next.q;
+    const reviewOf = next.reviewOf || null;
     used.add(q);
     if (bankKey) {
       const k = questionKey(q);
       markSeen(bankKey, k);
       seen.set(k, seen.size + 1e6); // 這一輪裡也算「剛出過」
+      tickQuestion(bankKey);
     }
     promptText.textContent = q.prompt;
+    reviewTag.hidden = !reviewOf;
     let attempts = 0;
     let finished = false;
 
@@ -127,7 +172,8 @@ export async function startSolo(opts) {
         finished = true;
         const firstTry = attempts === 0;
         recordAnswer(topic.id, firstTry);
-        adjust(firstTry);
+        if (bankKey) recordResult(bankKey, q, firstTry, reviewOf);
+        if (!reviewOf) adjust(firstTry); // 複習題不影響難度
         sound.correct();
         starBurst();
         const p = pick(PRAISE);
