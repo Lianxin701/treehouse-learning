@@ -45,6 +45,18 @@
     {"level": 3, "type": "match", "prompt": "把有關係的連起來", "say": "把有關係的連起來。下雨要撐傘，小雞從蛋裡出來，牛奶是牛給的",
       "pairs": [[{"img": "rain"}, {"img": "umbrella"}], [{"img": "egg"}, {"img": "chick"}], [{"img": "cow"}, {"img": "milk"}]] },
     {"level": 3, "type": "choose", "options": [{"img": "toothbrush"}, {"img": "milk"}, {"img": "book"}], "answer": 1, "prompt": "哪一個要放進冰箱？", "say": "哪一個要放進冰箱裡？"},
-    {"level": 3, "type": "choose", "options": [{"num": 5}, {"num": 10}, {"num": 7}], "answer": 2, "prompt": "一個星期有幾天？"}
+    {"level": 3, "type": "choose", "options": [{"num": 5}, {"num": 10}, {"num": 7}], "answer": 2, "prompt": "一個星期有幾天？"},
+    {"level": 1, "type": "choose", "options": [{"img": "milk"}, {"img": "soap"}, {"img": "fire"}], "answer": 0, "prompt": "哪一個可以喝？"},
+    {"level": 1, "type": "choose", "options": [{"img": "book"}, {"img": "apple"}, {"img": "soap"}], "answer": 1, "prompt": "肚子餓了可以吃什麼？"},
+    {"level": 1, "type": "choose", "options": [{"img": "fire"}, {"img": "soap"}, {"img": "icecream"}], "answer": 2, "prompt": "天氣很熱，想吃涼涼的什麼？"},
+    {"level": 1, "type": "choose", "options": [{"img": "soap"}, {"img": "candy"}, {"img": "book"}], "answer": 0, "prompt": "洗澡的時候用什麼把身體洗乾淨？"},
+    {"level": 1, "type": "choose", "options": [{"img": "candy"}, {"img": "carrot"}, {"img": "fire"}], "answer": 1, "prompt": "哪一個吃了對身體比較好？"},
+    {"level": 1, "type": "choose", "options": [{"img": "apple"}, {"img": "banana"}, {"img": "soap"}], "answer": 2, "prompt": "哪一個不可以放進嘴巴裡？"},
+    {"level": 1, "type": "choose", "options": [{"img": "egg"}, {"img": "soap"}, {"img": "umbrella"}], "answer": 0, "prompt": "早餐可以吃什麼？"},
+    {"level": 2, "type": "choose", "options": [{"img": "book"}, {"img": "toothbrush"}, {"img": "umbrella"}], "answer": 1, "prompt": "吃完糖果以後要做什麼？"},
+    {"level": 1, "type": "choose", "options": [{"img": "banana"}, {"img": "candy"}, {"img": "umbrella"}], "answer": 2, "prompt": "下大雨的時候，要用什麼擋雨？"},
+    {"level": 1, "type": "choose", "options": [{"img": "grape"}, {"img": "carrot"}, {"img": "egg"}], "answer": 0, "prompt": "哪一個是水果？"},
+    {"level": 2, "type": "choose", "options": [{"img": "apple"}, {"img": "carrot"}, {"img": "orange"}], "answer": 1, "prompt": "哪一個是蔬菜？"},
+    {"level": 2, "type": "choose", "options": [{"img": "candy"}, {"img": "soap"}, {"img": "milk"}], "answer": 2, "prompt": "喝什麼可以幫助骨頭長得強壯？"}
   ]
 }

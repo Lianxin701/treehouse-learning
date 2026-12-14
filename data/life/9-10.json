@@ -60,6 +60,23 @@
       "pairs": [[{"text": "寶特瓶", "say": "寶特瓶", "sayLang": "zh"}, {"text": "資源回收", "say": "資源回收", "sayLang": "zh"}], [{"text": "果皮", "say": "果皮", "sayLang": "zh"}, {"text": "廚餘", "say": "廚餘", "sayLang": "zh"}], [{"text": "用過的衛生紙", "say": "用過的衛生紙", "sayLang": "zh"}, {"text": "一般垃圾", "say": "一般垃圾", "sayLang": "zh"}]] },
     {"level": 3, "type": "choose", "options": [{"text": "8 小時"}, {"text": "12 小時"}, {"text": "4 小時"}, {"text": "3 小時"}], "answer": 2, "prompt": "上午 10 點到下午 2 點，一共幾小時？", "say": "上午十點到下午兩點，一共是幾小時？"},
     {"level": 3, "type": "choose", "options": [{"text": "感冒"}, {"text": "燙傷"}, {"text": "蚊子咬"}, {"text": "流鼻血"}], "answer": 1, "prompt": "「沖、脫、泡、蓋、送」是處理什麼的口訣？", "say": "沖、脫、泡、蓋、送，是處理什麼的口訣？"},
-    {"level": 3, "type": "choose", "options": [{"text": "店家的電話"}, {"text": "明天的天氣"}, {"text": "熱量和營養成分"}, {"text": "作者是誰"}], "answer": 2, "prompt": "食物包裝上的「營養標示」可以看到什麼？"}
+    {"level": 3, "type": "choose", "options": [{"text": "店家的電話"}, {"text": "明天的天氣"}, {"text": "熱量和營養成分"}, {"text": "作者是誰"}], "answer": 2, "prompt": "食物包裝上的「營養標示」可以看到什麼？"},
+    {"level": 1, "type": "choose", "options": [{"text": "不可以，會有觸電危險"}, {"text": "可以"}, {"text": "只要小心就可以"}, {"text": "沒關係"}], "answer": 0, "prompt": "使用電器時，手濕濕的可以去碰插頭嗎？"},
+    {"level": 2, "type": "choose", "options": [{"text": "跑去電梯"}, {"text": "躲在桌子下面保護頭部"}, {"text": "衝到窗戶旁邊"}, {"text": "站在原地看"}], "answer": 1, "prompt": "地震發生的時候，在教室裡要先做什麼？"},
+    {"level": 2, "type": "choose", "options": [{"text": "樓梯"}, {"text": "安全門"}, {"text": "電梯"}, {"text": "空地"}], "answer": 2, "prompt": "發生地震時，不可以搭什麼逃生？"},
+    {"level": 2, "type": "choose", "options": [{"text": "去海邊看浪"}, {"text": "爬到屋頂"}, {"text": "騎腳踏車出門"}, {"text": "待在室內，不去溪邊海邊"}], "answer": 3, "prompt": "颱風天最好怎麼做？"},
+    {"level": 2, "type": "choose", "options": [{"text": "不給，告訴爸媽或老師"}, {"text": "馬上給他"}, {"text": "只給電話"}, {"text": "回答所有問題"}], "answer": 0, "prompt": "在網路上遇到陌生人要你的住址和電話，該怎麼辦？"},
+    {"level": 2, "type": "choose", "options": [{"text": "貼在螢幕上"}, {"text": "不告訴別人"}, {"text": "告訴所有同學"}, {"text": "寫在公開網站"}], "answer": 1, "prompt": "「密碼」應該怎麼保管？"},
+    {"level": 2, "type": "choose", "options": [{"text": "廚餘"}, {"text": "一般垃圾"}, {"text": "資源回收"}, {"text": "有害垃圾"}], "answer": 2, "prompt": "垃圾分類中，寶特瓶屬於哪一類？"},
+    {"level": 2, "type": "choose", "options": [{"text": "資源回收"}, {"text": "電池回收"}, {"text": "紙類"}, {"text": "廚餘"}], "answer": 3, "prompt": "吃剩的菜渣、果皮通常放進哪一類？"},
+    {"level": 3, "type": "choose", "options": [{"text": "送到回收點"}, {"text": "丟進水溝"}, {"text": "燒掉"}, {"text": "埋在花盆"}], "answer": 0, "prompt": "用過的乾電池應該怎麼處理？"},
+    {"level": 2, "type": "choose", "options": [{"text": "大吃一頓"}, {"text": "暖身運動"}, {"text": "喝汽水"}, {"text": "直接跳下去"}], "answer": 1, "prompt": "去游泳以前一定要做什麼？"},
+    {"level": 3, "type": "choose", "options": [{"text": "16 元"}, {"text": "24 元"}, {"text": "14 元"}, {"text": "86 元"}], "answer": 2, "prompt": "買 36 元的東西，付 50 元，要找回幾元？"},
+    {"level": 3, "type": "choose", "options": [{"text": "15 元"}, {"text": "24 元"}, {"text": "9 元"}, {"text": "36 元"}], "answer": 3, "prompt": "一枝筆 12 元，買 3 枝要多少元？"},
+    {"level": 2, "type": "choose", "options": [{"text": "告訴老師或大人"}, {"text": "跟著笑"}, {"text": "假裝沒看到並加入"}, {"text": "拍照傳給別人"}], "answer": 0, "prompt": "看到有人被欺負，好的做法是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "大聲罵人"}, {"text": "好好說明，也聽對方說"}, {"text": "動手打人"}, {"text": "不再理他"}], "answer": 1, "prompt": "和朋友意見不同的時候，好方法是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "多買新東西"}, {"text": "亂丟垃圾"}, {"text": "愛護地球、減少浪費"}, {"text": "把水開著"}], "answer": 2, "prompt": "「環保」的意思最接近下面哪一個？"},
+    {"level": 2, "type": "choose", "options": [{"text": "浪費"}, {"text": "生氣"}, {"text": "玩遊戲"}, {"text": "節約能源"}], "answer": 3, "prompt": "隨手關燈、關水龍頭，是在做什麼？"},
+    {"level": 3, "type": "choose", "options": [{"text": "還給店員"}, {"text": "偷偷留下"}, {"text": "不要說"}, {"text": "丟掉"}], "answer": 0, "prompt": "買東西時，發現店員多找了你錢，應該怎麼做？"}
   ]
 }

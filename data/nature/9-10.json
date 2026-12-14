@@ -74,6 +74,22 @@
     {"level": 3, "type": "choose", "options": [{"text": "氧氣"}, {"text": "二氧化碳"}, {"text": "水蒸氣"}, {"text": "氮氣"}], "answer": 3, "prompt": "空氣中最多的氣體是什麼？"},
     {"level": 3, "type": "choose", "options": [{"text": "肥皂水"}, {"text": "檸檬汁"}, {"text": "小蘇打水"}, {"text": "清水"}], "answer": 1, "prompt": "哪一個是酸性的？"},
     {"level": 3, "type": "choose", "options": [{"text": "火山爆發"}, {"text": "地震"}, {"text": "沉積"}, {"text": "風化"}], "answer": 3, "prompt": "岩石被風吹、雨打，慢慢變成碎石和沙子，叫做什麼？"},
-    {"level": 3, "type": "choose", "options": [{"text": "蛇"}, {"text": "人"}, {"text": "狗"}, {"text": "麻雀"}], "answer": 0, "prompt": "哪一種動物的體溫會跟著環境改變？"}
+    {"level": 3, "type": "choose", "options": [{"text": "蛇"}, {"text": "人"}, {"text": "狗"}, {"text": "麻雀"}], "answer": 0, "prompt": "哪一種動物的體溫會跟著環境改變？"},
+    {"level": 2, "type": "choose", "options": [{"text": "海水"}, {"text": "河水"}, {"text": "湖水"}, {"text": "冰山"}], "answer": 0, "prompt": "地球上的水，最多的是哪一種？"},
+    {"level": 2, "type": "choose", "options": [{"text": "地球"}, {"text": "水星"}, {"text": "木星"}, {"text": "火星"}], "answer": 1, "prompt": "太陽系中，離太陽最近的行星是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "地球"}, {"text": "金星"}, {"text": "木星"}, {"text": "火星"}], "answer": 2, "prompt": "太陽系中最大的行星是？"},
+    {"level": 2, "type": "choose", "options": [{"text": "太陽"}, {"text": "火星"}, {"text": "金星"}, {"text": "地球"}], "answer": 3, "prompt": "月球繞著哪一個星球轉？"},
+    {"level": 3, "type": "choose", "options": [{"text": "夏天"}, {"text": "冬天"}, {"text": "都一樣"}, {"text": "秋天"}], "answer": 0, "prompt": "白天比較長、黑夜比較短，通常是哪一個季節？"},
+    {"level": 2, "type": "choose", "options": [{"text": "靠光"}, {"text": "靠空氣震動"}, {"text": "靠磁鐵"}, {"text": "靠沙子"}], "answer": 1, "prompt": "聲音是怎麼傳到我們耳朵的？"},
+    {"level": 2, "type": "choose", "options": [{"text": "橡膠"}, {"text": "塑膠"}, {"text": "金屬"}, {"text": "木頭"}], "answer": 2, "prompt": "哪一種材質比較容易導電？"},
+    {"level": 2, "type": "choose", "options": [{"text": "消費者"}, {"text": "分解者"}, {"text": "掠食者"}, {"text": "生產者"}], "answer": 3, "prompt": "食物鏈裡，草屬於哪一種角色？"},
+    {"level": 3, "type": "choose", "options": [{"text": "消費者"}, {"text": "生產者"}, {"text": "分解者"}, {"text": "不在食物鏈"}], "answer": 0, "prompt": "青蛙吃昆蟲，蛇吃青蛙，蛇屬於食物鏈中的哪一種？"},
+    {"level": 2, "type": "choose", "options": [{"text": "貓"}, {"text": "鴨嘴獸"}, {"text": "狗"}, {"text": "馬"}], "answer": 1, "prompt": "下面哪一種是會下蛋的哺乳類？"},
+    {"level": 2, "type": "choose", "options": [{"text": "消化食物"}, {"text": "思考"}, {"text": "把血液送到全身"}, {"text": "呼吸空氣"}], "answer": 2, "prompt": "人類的心臟主要負責什麼？"},
+    {"level": 2, "type": "choose", "options": [{"text": "胃"}, {"text": "心臟"}, {"text": "腎"}, {"text": "肺"}], "answer": 3, "prompt": "人類用什麼器官呼吸？"},
+    {"level": 2, "type": "choose", "options": [{"text": "胃和腸"}, {"text": "肺"}, {"text": "心臟"}, {"text": "眼睛"}], "answer": 0, "prompt": "食物在哪一個器官裡被消化吸收？"},
+    {"level": 2, "type": "choose", "options": [{"text": "水"}, {"text": "岩石"}, {"text": "空氣"}, {"text": "泥漿"}], "answer": 1, "prompt": "火山噴發出來的熔岩，冷卻以後會變成？"},
+    {"level": 3, "type": "choose", "options": [{"text": "石油"}, {"text": "煤炭"}, {"text": "太陽能"}, {"text": "天然氣"}], "answer": 2, "prompt": "哪一個是可再生的能源？"},
+    {"level": 2, "type": "choose", "options": [{"text": "水的力量"}, {"text": "太陽光"}, {"text": "地熱"}, {"text": "風的力量"}], "answer": 3, "prompt": "風力發電利用的是什麼？"}
   ]
 }

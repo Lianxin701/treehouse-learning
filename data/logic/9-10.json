@@ -64,6 +64,19 @@
     {"level": 3, "type": "choose", "options": [{"text": "5 月 2 日"}, {"text": "4 月 30 日"}, {"text": "5 月 3 日"}, {"text": "4 月 29 日"}], "answer": 3, "prompt": "小華的生日比小美早 2 天，小美生日是 5 月 1 日，小華呢？"},
     {"level": 3, "type": "choose", "options": [{"text": "2 個"}, {"text": "3 個"}, {"text": "4 個"}, {"text": "8 個"}], "answer": 2, "prompt": "一張正方形紙對折再對折，打開後有幾個一樣大的格子？"},
     {"level": 3, "type": "choose", "options": [{"text": "6 個"}, {"text": "3 個"}, {"text": "27 個"}, {"text": "9 個"}], "answer": 0, "prompt": "用 3 個數字 1、2、3 排成三位數（不重複），可以排幾個？"},
-    {"level": 3, "type": "choose", "options": [{"text": "8 條"}, {"text": "12 條"}, {"text": "10 條"}, {"text": "6 條"}], "answer": 1, "prompt": "一個正方體有幾條邊？"}
+    {"level": 3, "type": "choose", "options": [{"text": "8 條"}, {"text": "12 條"}, {"text": "10 條"}, {"text": "6 條"}], "answer": 1, "prompt": "一個正方體有幾條邊？"},
+    {"level": 1, "type": "choose", "options": [{"text": "32"}, {"text": "24"}, {"text": "20"}, {"text": "18"}], "answer": 0, "prompt": "2、4、8、16、？ 下一個數是多少？"},
+    {"level": 2, "type": "choose", "options": [{"text": "20"}, {"text": "25"}, {"text": "24"}, {"text": "36"}], "answer": 1, "prompt": "1、4、9、16、？ 下一個數是多少？"},
+    {"level": 2, "type": "choose", "options": [{"text": "50"}, {"text": "65"}, {"text": "60"}, {"text": "75"}], "answer": 2, "prompt": "100、90、80、70、？ 下一個數是多少？"},
+    {"level": 2, "type": "choose", "options": [{"text": "7"}, {"text": "6"}, {"text": "10"}, {"text": "8"}], "answer": 3, "prompt": "1、1、2、3、5、？ 下一個數是多少？"},
+    {"level": 2, "type": "choose", "options": [{"text": "48"}, {"text": "30"}, {"text": "36"}, {"text": "27"}], "answer": 0, "prompt": "3、6、12、24、？ 下一個數是多少？"},
+    {"level": 3, "type": "choose", "options": [{"text": "乙"}, {"text": "丙"}, {"text": "甲"}, {"text": "一樣"}], "answer": 1, "prompt": "甲比乙大，乙比丙大，三個人中誰最小？"},
+    {"level": 3, "type": "choose", "options": [{"text": "3 種"}, {"text": "9 種"}, {"text": "6 種"}, {"text": "12 種"}], "answer": 2, "prompt": "三個人排成一列，有幾種不同的排法？"},
+    {"level": 3, "type": "choose", "options": [{"text": "3 個"}, {"text": "9 個"}, {"text": "4 個"}, {"text": "6 個"}], "answer": 3, "prompt": "用 1、2、3 排成兩位數（數字不重複），有幾種？"},
+    {"level": 3, "type": "choose", "options": [{"text": "4 條"}, {"text": "3 條"}, {"text": "5 條"}, {"text": "6 條"}], "answer": 0, "prompt": "一個正方形有幾條邊？"},
+    {"level": 2, "type": "choose", "options": [{"text": "沒有羽毛"}, {"text": "有羽毛"}, {"text": "會游泳"}, {"text": "不會飛"}], "answer": 1, "prompt": "「所有的鳥都有羽毛，麻雀是鳥」，所以麻雀怎麼樣？"},
+    {"level": 3, "type": "choose", "options": [{"text": "7 歲"}, {"text": "8 歲"}, {"text": "10 歲"}, {"text": "15 歲"}], "answer": 2, "prompt": "小華的年齡是小明的 2 倍，小明 5 歲，小華幾歲？"},
+    {"level": 3, "type": "choose", "options": [{"text": "銳角"}, {"text": "鈍角"}, {"text": "平角"}, {"text": "直角"}], "answer": 3, "prompt": "一座鐘 3 點整，時針和分針形成什麼角？"},
+    {"level": 3, "type": "choose", "options": [{"text": "4 段"}, {"text": "2 段"}, {"text": "3 段"}, {"text": "8 段"}], "answer": 0, "prompt": "把一條繩子對折再對折，變成幾段一樣長？"}
   ]
 }

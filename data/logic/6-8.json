@@ -82,6 +82,18 @@
     {"level": 3, "type": "choose", "options": [{"text": "星期一"}, {"text": "星期三"}, {"text": "星期日"}, {"text": "星期四"}], "answer": 1, "prompt": "今天星期二，明天星期幾？"},
     {"level": 3, "type": "choose", "options": [{"text": "星期一"}, {"text": "星期四"}, {"text": "星期六"}, {"text": "星期三"}], "answer": 1, "prompt": "今天星期五，昨天星期幾？"},
     {"level": 3, "type": "choose", "options": [{"text": "藍球"}, {"text": "黃球"}, {"text": "紅球"}], "answer": 0, "prompt": "盒子裡有紅球和藍球，拿出的不是紅球，那是什麼球？"},
-    {"level": 3, "type": "choose", "options": [{"text": "烏龜"}, {"text": "小狗"}, {"text": "小兔"}], "answer": 0, "prompt": "小兔跑得比烏龜快，小狗跑得比小兔快，誰最慢？"}
+    {"level": 3, "type": "choose", "options": [{"text": "烏龜"}, {"text": "小狗"}, {"text": "小兔"}], "answer": 0, "prompt": "小兔跑得比烏龜快，小狗跑得比小兔快，誰最慢？"},
+    {"level": 1, "type": "choose", "options": [{"text": "10"}, {"text": "9"}, {"text": "12"}, {"text": "11"}], "answer": 0, "prompt": "2、4、6、8、？ 下一個數是多少？"},
+    {"level": 1, "type": "choose", "options": [{"text": "30"}, {"text": "25"}, {"text": "22"}, {"text": "24"}], "answer": 1, "prompt": "5、10、15、20、？ 下一個數是多少？"},
+    {"level": 2, "type": "choose", "options": [{"text": "8"}, {"text": "10"}, {"text": "9"}, {"text": "11"}], "answer": 2, "prompt": "1、3、5、7、？ 下一個數是多少？"},
+    {"level": 2, "type": "choose", "options": [{"text": "5"}, {"text": "7"}, {"text": "4"}, {"text": "6"}], "answer": 3, "prompt": "10、9、8、7、？ 下一個數是多少？"},
+    {"level": 2, "type": "choose", "options": [{"text": "15"}, {"text": "14"}, {"text": "16"}, {"text": "18"}], "answer": 0, "prompt": "3、6、9、12、？ 下一個數是多少？"},
+    {"level": 2, "type": "choose", "options": [{"text": "蘋果"}, {"text": "書包"}, {"text": "香蕉"}, {"text": "葡萄"}], "answer": 1, "prompt": "哪一個和其他三個不一樣？蘋果、香蕉、葡萄、書包"},
+    {"level": 2, "type": "choose", "options": [{"text": "貓"}, {"text": "狗"}, {"text": "桌子"}, {"text": "魚"}], "answer": 2, "prompt": "哪一個和其他三個不一樣？貓、狗、魚、桌子"},
+    {"level": 2, "type": "choose", "options": [{"text": "6 人"}, {"text": "5 人"}, {"text": "4 人"}, {"text": "7 人"}], "answer": 0, "prompt": "小玲排隊，前面有 3 人，後面有 2 人，這一排共有幾人？"},
+    {"level": 3, "type": "choose", "options": [{"text": "17"}, {"text": "7"}, {"text": "6"}, {"text": "8"}], "answer": 1, "prompt": "一個數加 5 等於 12，這個數是多少？"},
+    {"level": 3, "type": "choose", "options": [{"text": "8 隻"}, {"text": "7 隻"}, {"text": "6 隻"}, {"text": "5 隻"}], "answer": 2, "prompt": "有 3 隻鳥在樹上，飛走 1 隻，又飛來 4 隻，現在有幾隻？"},
+    {"level": 3, "type": "choose", "options": [{"text": "星期四"}, {"text": "星期六"}, {"text": "星期日"}, {"text": "星期五"}], "answer": 3, "prompt": "星期三的兩天後是星期幾？"},
+    {"level": 3, "type": "choose", "options": [{"text": "星期日"}, {"text": "星期二"}, {"text": "星期六"}, {"text": "星期一"}], "answer": 0, "prompt": "今天是星期一，昨天是星期幾？"}
   ]
 }
