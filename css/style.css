@@ -642,3 +642,12 @@ body.duel-mode { overflow: hidden; }
   font-size: 15px; font-weight: 800; color: var(--ink);
 }
 .review-tag[hidden] { display: none; }
+
+/* 拼字遊戲 */
+.spell-hint { display: flex; justify-content: center; font-size: clamp(36px, 7vmin, 64px); font-weight: 800; }
+.spell-hint img { width: clamp(80px, 16vmin, 140px); height: clamp(80px, 16vmin, 140px); }
+.spell-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 1.6vmin, 14px); }
+.spell-slot { min-width: clamp(52px, 10vmin, 84px); min-height: clamp(60px, 11.5vmin, 96px); }
+.spell-slot .tile { min-width: 0; min-height: 0; width: 100%; height: 100%; padding: 2px; font-size: clamp(28px, 5.5vmin, 52px); }
+.spell-tile { min-width: clamp(56px, 11vmin, 92px); min-height: clamp(56px, 11vmin, 92px); cursor: pointer; text-transform: none; }
+.spell-tile.out { opacity: .25; filter: none; }

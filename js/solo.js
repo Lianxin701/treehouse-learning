@@ -10,8 +10,9 @@ import { hasGen, generate } from './gen.js';
 import countGame from './games/count.js';
 import chooseGame from './games/choose.js';
 import matchGame from './games/match.js';
+import spellGame from './games/spell.js';
 
-const GAMES = { count: countGame, choose: chooseGame, match: matchGame };
+const GAMES = { count: countGame, choose: chooseGame, match: matchGame, spell: spellGame };
 const ROUND_MAX = 10;
 const PRAISE = ['好棒！', '答對了！', '你真厲害！', '太棒了！', '好聰明！', '做得好！'];
 

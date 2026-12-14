@@ -57,6 +57,7 @@ export function toQuiz(q, age) {
  * bank（可省略）：例如 "math/6-8"，會優先挑這台裝置最近沒出過的題目，並記下這次出了哪些。
  */
 export function pickRound(questions, age, total = 10, bank = null) {
+  questions = questions.filter((q) => q.type !== 'spell'); // 拼字題要依序點選，不適合同時搶答
   const seen = bank ? getSeen(bank) : new Map();
   const [topicId] = bank ? bank.split('/') : [];
   const canGen = bank && hasGen(topicId, age);
