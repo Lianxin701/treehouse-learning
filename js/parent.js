@@ -239,9 +239,9 @@ export function showParentAdmin({ mount, config, onBack, onPlay, onEdit }) {
     ];
     const rows = topics.map((t) => {
       const st = stats[t.id];
-      const lv = Object.keys(AGES)
-        .filter((a) => levels[`${t.id}/${a}`])
-        .map((a) => `${AGES[a]} ${levels[`${t.id}/${a}`]}`).join('、');
+      const lv = Object.keys(levels)
+        .filter((k) => k.startsWith(`${t.id}/`))
+        .map((k) => { const [a, y] = k.slice(t.id.length + 1).split('@'); return `${AGES[a] || a}${y ? ` ${y}歲` : ''} 第${levels[k]}級`; }).join('、');
       if (!st) return `<tr><th scope="row"><img src="${img(t.char)}" alt="">${esc(t.name)}</th><td colspan="5" class="none">還沒玩過</td></tr>`;
       const review = Object.keys(AGES).map((a) => miss[`${t.id}/${a}`] || 0).reduce((x, y) => x + y, 0);
       const pct = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;

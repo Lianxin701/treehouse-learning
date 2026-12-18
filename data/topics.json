@@ -5,10 +5,10 @@
     { "id": "parent", "name": "親子時間",  "sub": "爸爸媽媽出題",     "img": "mode-parent", "color": "#fbdbe0", "ready": true }
   ],
   "ages": [
-    { "id": "3-5",  "name": "小小班", "range": "3–5 歲",  "img": "sprout",  "color": "#e8f4dc" },
-    { "id": "6-8",  "name": "低年級", "range": "6–8 歲",  "img": "sapling", "color": "#fff1cf" },
-    { "id": "9-10", "name": "中年級", "range": "9–10 歲", "img": "tree",    "color": "#fbe0d4" },
-    { "id": "11-13", "name": "高年級", "range": "11–13 歲", "img": "big-tree", "color": "#e3e6f7" }
+    { "id": "3-5",  "years": [3, 4, 5], "name": "小小班", "range": "3–5 歲",  "img": "sprout",  "color": "#e8f4dc" },
+    { "id": "6-8",  "years": [6, 7, 8], "name": "低年級", "range": "6–8 歲",  "img": "sapling", "color": "#fff1cf" },
+    { "id": "9-10", "years": [9, 10],"name": "中年級", "range": "9–10 歲", "img": "tree",    "color": "#fbe0d4" },
+    { "id": "11-13", "years": [11, 12, 13], "name": "高年級", "range": "11–13 歲", "img": "big-tree", "color": "#e3e6f7" }
   ],
   "topics": [
     { "id": "math",    "name": "數學",     "sub": "數一數、加加減減", "char": "bear",     "charName": "小熊",   "color": "#ffe0b8", "ready": true,
