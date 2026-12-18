@@ -10,7 +10,7 @@
 //   "answer":   1,                ← 正確答案是 options 的第幾個（從 0 開始）
 //   "prompt": "...", "say": "..." }
 
-import { h, esc, img, itemHTML, visualHTML, shuffle, shake } from '../ui.js';
+import { h, esc, img, itemHTML, speakBadge, bindSpeak, visualHTML, shuffle, shake } from '../ui.js';
 import { makeDraggable } from '../drag.js';
 import * as sound from '../sound.js';
 
@@ -41,7 +41,8 @@ export default function chooseGame(stage, q, ctx) {
   const tiles = [];
 
   for (const item of shuffle(q.options)) {
-    const t = h(`<div class="tile" tabindex="0" role="button">${itemHTML(item, { dots })}</div>`);
+    const t = h(`<div class="tile" tabindex="0" role="button">${itemHTML(item, { dots })}${speakBadge(item)}</div>`);
+    bindSpeak(t);
     const isRight = item === correctItem;
     const tryIt = () => {
       if (locked) return;

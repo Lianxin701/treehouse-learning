@@ -10,7 +10,7 @@
 //  - 合作（mode: 'coop'）：每個人答自己的題目，大家都答對了才換下一題；
 //    沒有名次，第一次就答對會幫大家拿一顆星星，答錯兩次會提示正確答案
 
-import { h, esc, img, itemHTML, visualHTML, rowHTML, starBurst, wait } from './ui.js';
+import { h, esc, img, itemHTML, speakBadge, bindSpeak, visualHTML, rowHTML, starBurst, wait } from './ui.js';
 import { speak, stopSpeaking } from './speech.js';
 import * as sound from './sound.js';
 import { isMuted, setMuted } from './settings.js';
@@ -151,7 +151,7 @@ export async function startDuel({ topic, players, seat, mode = 'race', mount, on
       ? `<div class="zone-eq">${esc(q.equation).replace('?', '<b class="qbox">?</b>')}</div>` : '';
     const opts = q.options.map((o, k) => `
       <button class="opt${o.lang === 'en' ? ' en' : ''}${o.letter ? ' letter' : ''}" type="button" data-k="${k}">
-        ${itemHTML(o, { dots: showDots })}
+        ${itemHTML(o, { dots: showDots })}${speakBadge(o)}
         ${showKeys ? `<kbd>${KEYS[p.i][k].toUpperCase()}</kbd>` : ''}
       </button>`).join('');
     return `
@@ -174,6 +174,7 @@ export async function startDuel({ topic, players, seat, mode = 'race', mount, on
       p.zone.querySelector('.zone-done').hidden = true;
       const body = p.zone.querySelector('.zone-body');
       body.innerHTML = questionHTML(p);
+      bindSpeak(body);
       body.querySelectorAll('.opt').forEach((b) => {
         // pointerdown：手指一碰就算，多根手指同時按也能各自反應
         b.addEventListener('pointerdown', (e) => { e.preventDefault(); answer(p, +b.dataset.k); });

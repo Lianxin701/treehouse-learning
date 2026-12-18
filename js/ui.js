@@ -1,5 +1,7 @@
 // 畫面小工具：建立元素、畫出題目裡的「項目」、答對的星星動畫。
 
+import { sayEn } from './speech.js';
+
 export const img = (name) => `assets/img/${name}.svg`;
 
 export function esc(s) {
@@ -99,4 +101,19 @@ export function shake(el) {
   el.classList.remove('shake');
   void el.offsetWidth;
   el.classList.add('shake');
+}
+
+/** 英文選項角落的 🔊：只念出來、不算作答，可以重複聽 */
+export function speakBadge(item) {
+  if (item.lang !== 'en') return '';
+  return `<span class="say-btn" role="button" tabindex="0" aria-label="聽念法" data-say="${esc(item.say || item.text)}">🔊</span>`;
+}
+
+/** 讓選項裡的 🔊 可以點（不會觸發作答或拖曳） */
+export function bindSpeak(root) {
+  root.querySelectorAll('.say-btn').forEach((b) => {
+    const go = (e) => { e.preventDefault(); e.stopPropagation(); sayEn(b.dataset.say); };
+    b.addEventListener('pointerdown', go);
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+  });
 }
