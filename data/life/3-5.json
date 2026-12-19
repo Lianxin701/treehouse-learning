@@ -42,7 +42,7 @@
     {"level": 3, "type": "choose", "options": [{"img": "soap"}, {"img": "banana"}, {"img": "apple"}], "answer": 0, "prompt": "哪一個不能放進嘴巴？", "say": "哪一個不能吃，不可以放進嘴巴？"},
     {"level": 3, "type": "choose", "options": [{"img": "apple"}, {"img": "candy"}, {"img": "carrot"}], "answer": 1, "prompt": "吃太多會蛀牙的是哪一個？", "say": "哪一個吃太多，牙齒會蛀掉？"},
     {"level": 3, "type": "choose", "options": [{"img": "sun"}, {"img": "icecream"}, {"img": "snowflake"}], "answer": 2, "prompt": "冷冷的冬天，天上可能飄下什麼？", "say": "很冷的冬天，在高山上，天上可能會飄下什麼？"},
-    {"level": 3, "type": "match", "prompt": "把有關係的連起來", "say": "把有關係的連起來。下雨要撐傘，小雞從蛋裡出來，牛奶是牛給的",
+    {"level": 3, "type": "match", "prompt": "把有關係的連起來", "say": "把有關係的東西連起來",
       "pairs": [[{"img": "rain"}, {"img": "umbrella"}], [{"img": "egg"}, {"img": "chick"}], [{"img": "cow"}, {"img": "milk"}]] },
     {"level": 3, "type": "choose", "options": [{"img": "toothbrush"}, {"img": "milk"}, {"img": "book"}], "answer": 1, "prompt": "哪一個要放進冰箱？", "say": "哪一個要放進冰箱裡？"},
     {"level": 3, "type": "choose", "options": [{"num": 5}, {"num": 10}, {"num": 7}], "answer": 2, "prompt": "一個星期有幾天？"}
