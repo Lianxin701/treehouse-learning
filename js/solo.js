@@ -6,6 +6,7 @@ import { h, esc, img, pick, shuffle, starBurst, praiseText, wait } from './ui.js
 import { speak, stopSpeaking } from './speech.js';
 import * as sound from './sound.js';
 import { getLevel, setLevel, recordAnswer, recordPlay, getSeen, markSeen, pickFresh, questionKey, dueReview, recordResult, tickQuestion, skillOf } from './settings.js';
+import { wantsHints, hintHTML } from './hints.js';
 import { hasGen, generate } from './gen.js';
 import countGame from './games/count.js';
 import chooseGame from './games/choose.js';
@@ -185,7 +186,8 @@ export async function startSolo(opts) {
       tickQuestion(bankKey);
     }
     promptText.style.whiteSpace = '';
-    promptText.textContent = q.prompt;
+    if (!custom && wantsHints(topic.id, age.id)) promptText.innerHTML = hintHTML(q.prompt, q);
+    else promptText.textContent = q.prompt;
     if (q.gloss?.length) {
       promptText.appendChild(h(`<span class="gloss">${q.gloss.map((g) => `<b>${esc(g.w)}</b> ${esc(g.zh)}`).join('　')}</span>`));
     }
