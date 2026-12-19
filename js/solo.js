@@ -207,8 +207,14 @@ export async function startSolo(opts) {
         const p = pick(PRAISE);
         praiseText(p);
         animateChar('cheer');
-        speak(p);
-        await wait(1700);
+        if (q.why) { // 答完說明原因（有 why 欄位的題目）
+          promptText.textContent = `為什麼？${q.why}`;
+          speak(`${p}${q.why}`);
+          await wait(Math.min(7000, 2800 + q.why.length * 140));
+        } else {
+          speak(p);
+          await wait(1700);
+        }
         if (!alive) return;
         game?.destroy?.();
         index += 1;
