@@ -36,3 +36,26 @@ export async function collectZh(readJson, listBanks) {
   }
   return [...out];
 }
+
+/**
+ * 注音符號單獨念出來時的念法（照台灣老師教的念法：ㄅ念ㄅㄛ、ㄉ念ㄉㄜ、ㄓ直接念ㄓ……，都念第一聲）。
+ * 題目的 say 裡可以直接寫注音符號，例如 "ㄅ" 或 "哪一個注音念「ㄅ」？"：
+ *   錄音（tools/make-voices.mjs）會用 ph 指定 Azure 的念法；
+ *   沒有音檔、改用裝置語音時，換成 char 這個同音字來念。
+ */
+export const ZHUYIN = {
+  ㄅ: { ph: 'ㄅㄛ', char: '玻' }, ㄆ: { ph: 'ㄆㄛ', char: '坡' }, ㄇ: { ph: 'ㄇㄛ', char: '摸' }, ㄈ: { ph: 'ㄈㄛ', char: '佛' },
+  ㄉ: { ph: 'ㄉㄜ', char: '得' }, ㄊ: { ph: 'ㄊㄜ', char: '特' }, ㄋ: { ph: 'ㄋㄜ', char: '訥' }, ㄌ: { ph: 'ㄌㄜ', char: '勒' },
+  ㄍ: { ph: 'ㄍㄜ', char: '哥' }, ㄎ: { ph: 'ㄎㄜ', char: '科' }, ㄏ: { ph: 'ㄏㄜ', char: '喝' },
+  ㄐ: { ph: 'ㄐㄧ', char: '基' }, ㄑ: { ph: 'ㄑㄧ', char: '欺' }, ㄒ: { ph: 'ㄒㄧ', char: '希' },
+  ㄓ: { ph: 'ㄓ', char: '知' }, ㄔ: { ph: 'ㄔ', char: '吃' }, ㄕ: { ph: 'ㄕ', char: '詩' }, ㄖ: { ph: 'ㄖ', char: '日' },
+  ㄗ: { ph: 'ㄗ', char: '資' }, ㄘ: { ph: 'ㄘ', char: '雌' }, ㄙ: { ph: 'ㄙ', char: '思' },
+  ㄚ: { ph: 'ㄚ', char: '啊' }, ㄛ: { ph: 'ㄛ', char: '喔' }, ㄜ: { ph: 'ㄜ', char: '鵝' }, ㄝ: { ph: 'ㄝ', char: '耶' },
+  ㄞ: { ph: 'ㄞ', char: '哀' }, ㄟ: { ph: 'ㄟ', char: '欸' }, ㄠ: { ph: 'ㄠ', char: '凹' }, ㄡ: { ph: 'ㄡ', char: '歐' },
+  ㄢ: { ph: 'ㄢ', char: '安' }, ㄣ: { ph: 'ㄣ', char: '恩' }, ㄤ: { ph: 'ㄤ', char: '骯' }, ㄥ: { ph: 'ㄥ', char: '亨' },
+  ㄦ: { ph: 'ㄦ', char: '兒' }, ㄧ: { ph: 'ㄧ', char: '衣' }, ㄨ: { ph: 'ㄨ', char: '屋' }, ㄩ: { ph: 'ㄩ', char: '迂' },
+};
+const ZHUYIN_RE = new RegExp(`[${Object.keys(ZHUYIN).join('')}]`, 'g');
+
+/** 裝置語音不會念注音符號，先換成同音字 */
+export const zhuyinToChars = (text) => String(text).replace(ZHUYIN_RE, (s) => ZHUYIN[s].char);
