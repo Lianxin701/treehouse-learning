@@ -2,14 +2,13 @@
 // 暫時：ㄣㄥ 念平音（第一聲，不降不升）的試音（不合併）
 import fs from 'node:fs';
 const KEY = process.env.AZURE_SPEECH_KEY, REGION = process.env.AZURE_SPEECH_REGION;
-const out = 'assets/audio/probe11'; fs.mkdirSync(out, { recursive: true });
+const out = 'assets/audio/probe12'; fs.mkdirSync(out, { recursive: true });
 const V = 'zh-TW-HsiaoChen:DragonLatestNeural';
 const W = (inner, rate = '-30%') => `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-TW"><voice name="${V}"><prosody rate="${rate}">${inner}</prosody></voice></speak>`;
 const ph = (p, c) => `<phoneme alphabet="sapi" ph="${p}">${c}</phoneme>`;
 const ipa = (p, c) => `<phoneme alphabet="ipa" ph="${p}">${c}</phoneme>`;
 const VAR = {
-  n: { 1: () => W(ph('ㄣˉ', '蒽')), 2: () => W(ph('ㄣˉ', '嗯')), 3: () => W(ph('ㄣ', '恩'), '-20%'), 4: () => W(ph('ㄣˉ', '恩'), '-45%') },
-  g: { 1: () => W(ph('ㄥˉ', '嗯')), 2: () => W(ph('ㄥˉ', '鞥'), '-20%'), 3: () => W(ipa('ŋ', '嗯')), 4: () => W(ph('ㄥˉ', '哼'), '-45%') },
+  g: { 1: () => W(ph('ㄨㄥˉ', '翁')), 2: () => W(ph('ㄜㄥˉ', '翁')), 3: () => W('翁'), 4: () => W(ph('ㄨㄥˉ', '翁'), '-45%') },
 };
 for (const [s, vs] of Object.entries(VAR)) for (const [k, f] of Object.entries(vs)) {
   const name = `${out}/${s}-${k}.wav`; let r;
