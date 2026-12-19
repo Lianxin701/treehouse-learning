@@ -7,7 +7,7 @@
 
 import { isMuted, getVoicePref } from './settings.js';
 import { ac } from './sound.js';
-import { voiceKey, phraseHash } from './phrases.js';
+import { voiceKey, phraseHash, zhuyinToChars, ZHUYIN } from './phrases.js';
 
 /* ---------- 事先錄好的音檔 ---------- */
 let manifest = {};          // { "zh|好棒！": "3f2a9c1b0d4e.mp3", ... }
@@ -138,7 +138,7 @@ function packDeviceVoice(zhVoice, list) {
 function synthSay(lang, text) {
   if (!synth) return Promise.resolve();
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(lang === 'zh' ? zhuyinToChars(text) : text);
     const v = pickVoice(lang);
     if (v) u.voice = v;
     u.lang = v ? v.lang : (lang === 'en' ? 'en-US' : 'zh-TW');
@@ -174,6 +174,15 @@ async function playParts(parts, g) {
   for (const [lang, raw] of parts) {
     const text = String(raw ?? '').trim();
     if (!text || g !== gen || isMuted()) return;
+    // 真人錄的單一注音符號（assets/audio/zhuyin/ㄅ.mp3）優先；沒有這個檔就走原本的流程
+    if (lang === 'zh' && ZHUYIN[text]) {
+      try {
+        const buf = await loadBuffer(`zhuyin/${text}.mp3`);
+        if (g !== gen || isMuted()) return;
+        await playBuffer(buf);
+        continue;
+      } catch { /* 沒有真人錄音 */ }
+    }
     const key = `${lang}|${text}`;
     const file = lang === 'zh' ? zhFile(text) : manifest[key];
     if (file) {

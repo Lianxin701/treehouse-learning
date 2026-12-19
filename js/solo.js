@@ -22,6 +22,14 @@ const PRAISE = ['好棒！', '答對了！', '你真厲害！', '太棒了！', 
  */
 export async function startSolo(opts) {
   const { topic, age, mount, onHome, onTopics, onTopicsLabel } = opts;
+  // 歲數：決定起始難度（組內第 n 個歲數 → 第 n 級），表現好可以一路往上，
+  // 超過這一組的第 3 級就接下一組（nextAge）的第 1、2 級題目（記成第 4、5 級）。
+  const years = opts.years || [];
+  const yi = Math.max(0, years.indexOf(opts.year));
+  const startLevel = years.length ? Math.min(yi + 1, 3) : 1;
+  const floorLevel = Math.max(1, startLevel - 1);
+  const levelKey = opts.year ? `${age.id}@${opts.year}` : age.id; // 進度分歲數記
+  const nextAge = opts.nextAge || null;
   const custom = Array.isArray(opts.questions);
   let bank;
   if (custom) {
@@ -34,15 +42,23 @@ export async function startSolo(opts) {
       return;
     }
   }
-  const questions = bank.questions.filter((q) => GAMES[q.type]);
+  let allQ = bank.questions;
+  if (!custom && nextAge) {
+    try {
+      const nb = await fetch(`data/${topic.id}/${nextAge}.json`, { cache: 'no-cache' }).then((r) => r.json());
+      allQ = allQ.concat(nb.questions.filter((q) => (q.level || 1) <= 2).map((q) => ({ ...q, level: (q.level || 1) + 3, up: true })));
+    } catch { /* 下一組載入失敗就只用這一組 */ }
+  }
+  const questions = allQ.filter((q) => GAMES[q.type]);
   if (!questions.length) {
     mount(h('<section class="screen loading">這一組還沒有題目喔。</section>'));
     return;
   }
-  const ROUND = custom ? Math.min(questions.length, ROUND_MAX) : ROUND_MAX;
+  const ROUND = custom ? Math.min(questions.length, ROUND_MAX) : (opts.round || ROUND_MAX);
   const order = custom ? shuffle(questions) : null; // 自訂題目：每題都出到，順序打亂
   const levels = [...new Set(questions.map((q) => q.level || 1))].sort((a, b) => a - b);
-  let level = custom ? levels[0] : Math.min(Math.max(getLevel(topic.id, age.id), levels[0]), levels[levels.length - 1]);
+  const minLv = custom ? levels[0] : Math.max(floorLevel, levels[0]);
+  let level = custom ? levels[0] : Math.min(Math.max(getLevel(topic.id, levelKey, startLevel), minLv), levels[levels.length - 1]);
   let upStreak = 0;
   let downStreak = 0;
   const used = new Set();
@@ -88,15 +104,24 @@ export async function startSolo(opts) {
   const bankKey = custom ? null : `${topic.id}/${age.id}`;
   const seen = bankKey ? getSeen(bankKey) : new Map();
   const canGen = !custom && hasGen(topic.id, age.id);
+  // 第 4、5 級的題目來自下一組，程式出題也用下一組的
+  const genFor = (lv) => (lv > 3 ? { a: nextAge, l: lv - 3 } : { a: age.id, l: lv });
   const reviewed = new Set(); // 這一輪已經複習過的（一輪裡同一題只複習一次）
+
+  function genGen(lv, skill) {
+    const { a, l } = genFor(lv);
+    if (!a || !hasGen(topic.id, a)) return null;
+    const g = generate(topic.id, a, l, skill);
+    return g && lv > 3 ? { ...g, level: g.level + 3, up: true } : g;
+  }
 
   /** 程式出一題這一組還沒出過的題目 */
   function freshGenerated(lv, skill = null) {
     for (let i = 0; i < 25; i++) {
-      const g = generate(topic.id, age.id, lv, skill);
+      const g = genGen(lv, skill);
       if (g && !seen.has(questionKey(g))) return g;
     }
-    return generate(topic.id, age.id, lv, skill);
+    return genGen(lv, skill);
   }
 
   /** 有要複習的題目就回傳 { q, reviewOf }；第 1 次複習出原題，之後出同題型的新題目 */
@@ -130,7 +155,7 @@ export async function startSolo(opts) {
     }
     const unseen = pool.filter((x) => !seen.has(questionKey(x)));
     // 能用程式出題的主題：題庫和程式出題輪流；題庫都玩過了就全部用程式出題
-    if (canGen && (!unseen.length || Math.random() < 0.5)) {
+    if ((level > 3 ? hasGen(topic.id, nextAge) : canGen) && (!unseen.length || Math.random() < 0.5)) {
       const g = freshGenerated(level);
       if (g) return { q: g };
     }
@@ -143,9 +168,9 @@ export async function startSolo(opts) {
       if (++upStreak >= 3) { upStreak = 0; level = levels[Math.min(levels.indexOf(level) + 1, levels.length - 1)]; }
     } else {
       upStreak = 0;
-      if (++downStreak >= 2) { downStreak = 0; level = levels[Math.max(levels.indexOf(level) - 1, 0)]; }
+      if (++downStreak >= 2) { downStreak = 0; level = levels[Math.max(levels.indexOf(level) - 1, levels.indexOf(minLv))]; }
     }
-    if (!custom) setLevel(topic.id, age.id, level);
+    if (!custom) setLevel(topic.id, levelKey, level);
   }
 
   function show() {
@@ -160,8 +185,12 @@ export async function startSolo(opts) {
       seen.set(k, seen.size + 1e6); // 這一輪裡也算「剛出過」
       tickQuestion(bankKey);
     }
+    promptText.style.whiteSpace = '';
     if (!custom && wantsHints(topic.id, age.id)) promptText.innerHTML = hintHTML(q.prompt, q);
     else promptText.textContent = q.prompt;
+    if (q.gloss?.length) {
+      promptText.appendChild(h(`<span class="gloss">${q.gloss.map((g) => `<b>${esc(g.w)}</b> ${esc(g.zh)}`).join('　')}</span>`));
+    }
     reviewTag.hidden = !reviewOf;
     let attempts = 0;
     let finished = false;
@@ -181,8 +210,15 @@ export async function startSolo(opts) {
         const p = pick(PRAISE);
         praiseText(p);
         animateChar('cheer');
-        speak(p);
-        await wait(1700);
+        if (q.why) { // 答完說明原因（有 why 欄位的題目）
+          promptText.style.whiteSpace = 'pre-line';
+          promptText.textContent = q.why;
+          speak(q.whySay ?? `${p}${q.why}`);
+          await wait(Math.min(9000, 3000 + q.why.length * 160));
+        } else {
+          speak(p);
+          await wait(1700);
+        }
         if (!alive) return;
         game?.destroy?.();
         index += 1;

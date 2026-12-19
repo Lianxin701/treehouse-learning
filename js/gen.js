@@ -434,14 +434,16 @@ function imgPattern(kind) {
     type: 'choose', row: [...seq.map((img) => ({ img })), { blank: true }],
     options: list.map((img) => ({ img })), answer: list.indexOf(ans),
     prompt: '接下來是哪一個？', say: '看一看規律，接下來應該是哪一個？',
+    why: `圖案是一組一組重複出現的，照著順序排下去，接下來就是這一個。`,
   };
 }
-function numSeq(terms, near) {
+function numSeq(terms, near, why) {
   const ans = terms.pop();
   return {
     type: 'choose', row: [...terms.map((num) => ({ num })), { blank: true }],
     ...numOptions(ans, 4, near.filter((x) => x !== ans), { min: -999 }),
     prompt: '找規律，問號是多少？', say: '找一找規律，問號應該是多少？',
+    why: why ? why(ans) : undefined,
   };
 }
 function arith(maxStart, steps, down = false) {
@@ -450,7 +452,7 @@ function arith(maxStart, steps, down = false) {
   const start = down ? ri(d * n, d * n + maxStart) : ri(1, maxStart);
   const t = Array.from({ length: n }, (_, i) => start + (down ? -d : d) * i);
   const last = t[t.length - 1];
-  return numSeq(t, [last + 1, last - 1, last + (down ? d : -d), last + 2 * (down ? -1 : 1)]);
+  return numSeq(t, [last + 1, last - 1, last + (down ? d : -d), last + 2 * (down ? -1 : 1)], (a) => `每一個數都${down ? '減' : '加'} ${d}，所以 ${last + (down ? d : -d)} ${down ? '減' : '加'} ${d} 就是 ${a}。`);
 }
 function geom() {
   const r = pickOne([2, 3]);
@@ -458,7 +460,7 @@ function geom() {
   const n = 5;
   const t = Array.from({ length: n }, (_, i) => start * r ** i);
   const last = t[t.length - 1];
-  return numSeq(t, [last + t[n - 2], last - 1, last + 1, t[n - 2] * (r + 1)]);
+  return numSeq(t, [last + t[n - 2], last - 1, last + 1, t[n - 2] * (r + 1)], (a) => `每一個數都是前一個的 ${r} 倍，所以 ${t[n - 2]} 乘 ${r} 就是 ${a}。`);
 }
 function growDiff() {
   const start = ri(1, 10);
@@ -467,7 +469,7 @@ function growDiff() {
   for (let i = 0; i < 5; i++) t.push(t[i] + d0 + i);
   const last = t[t.length - 1];
   const prev = t[t.length - 2];
-  return numSeq(t, [prev + (prev - t[t.length - 3]), last + 1, last - 1, last + 2]);
+  return numSeq(t, [prev + (prev - t[t.length - 3]), last + 1, last - 1, last + 2], (a) => `每次加的數越來越多，這次要加 ${a - prev}，所以 ${prev} 加 ${a - prev} 就是 ${a}。`);
 }
 function altSteps() {
   const a = ri(1, 5);
@@ -476,19 +478,19 @@ function altSteps() {
   for (let i = 0; i < 6; i++) t.push(t[i] + (i % 2 ? b : a));
   const last = t[t.length - 1];
   const prev = t[t.length - 2];
-  return numSeq(t, [prev + (last - prev === a ? b : a), last + 1, last - 1, last + 2]);
+  return numSeq(t, [prev + (last - prev === a ? b : a), last + 1, last - 1, last + 2], (x) => `一次加 ${a}、一次加 ${b}，輪流著加。這次輪到加 ${x - prev}，所以是 ${x}。`);
 }
 function fibLike() {
   const t = [ri(1, 4), ri(1, 5)];
   for (let i = 2; i < 7; i++) t.push(t[i - 1] + t[i - 2]);
   const last = t[t.length - 1];
-  return numSeq(t, [last + 1, last - 1, 2 * t[t.length - 2], last + 2]);
+  return numSeq(t, [last + 1, last - 1, 2 * t[t.length - 2], last + 2], (a) => `每一個數，都是前面兩個數加起來。${t[t.length - 2]} 加 ${t[t.length - 1]} 就是 ${a}。`);
 }
 function squares() {
   const s = ri(1, 4);
   const t = Array.from({ length: 5 }, (_, i) => (s + i) ** 2);
   const last = t[t.length - 1];
-  return numSeq(t, [last + 1, last - 1, t[3] + 2 * (s + 3), last + 2]);
+  return numSeq(t, [last + 1, last - 1, t[3] + 2 * (s + 3), last + 2], (a) => `這些都是平方數，${s + 4} 乘 ${s + 4} 就是 ${a}。`);
 }
 
 /* ====================== 英文 ====================== */
