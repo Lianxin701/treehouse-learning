@@ -184,6 +184,7 @@ export async function startSolo(opts) {
       seen.set(k, seen.size + 1e6); // 這一輪裡也算「剛出過」
       tickQuestion(bankKey);
     }
+    promptText.style.whiteSpace = '';
     promptText.textContent = q.prompt;
     if (q.gloss?.length) {
       promptText.appendChild(h(`<span class="gloss">${q.gloss.map((g) => `<b>${esc(g.w)}</b> ${esc(g.zh)}`).join('　')}</span>`));
@@ -208,9 +209,10 @@ export async function startSolo(opts) {
         praiseText(p);
         animateChar('cheer');
         if (q.why) { // 答完說明原因（有 why 欄位的題目）
-          promptText.textContent = `為什麼？${q.why}`;
-          speak(`${p}${q.why}`);
-          await wait(Math.min(7000, 2800 + q.why.length * 140));
+          promptText.style.whiteSpace = 'pre-line';
+          promptText.textContent = q.why;
+          speak(q.whySay ?? `${p}${q.why}`);
+          await wait(Math.min(9000, 3000 + q.why.length * 160));
         } else {
           speak(p);
           await wait(1700);

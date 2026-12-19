@@ -31,12 +31,50 @@ def gloss_for(tier, sentence):
     return out
 
 OUT = {}
+def explain(sent, ans, full):
+    """依句型寫一段真正的中文說明（為什麼選這個答案）。"""
+    w = toks(sent); first = w[0]; fl = first.lower()
+    if ans in ('am','is','are') and w.index('___') == 1 if '___' in w else False: pass
+    if ans in ('am', 'is', 'are') and sent.startswith(first + ' ___'):
+        if ans == 'am': return f'主詞是 I（我），要搭配 am。'
+        if ans == 'is': return f'主詞是 {first}，只有一個人或一個東西，要用 is。'
+        return f'主詞是 {first}，是「你」或不只一個人，要用 are。'
+    if first in ('This','That','These','Those'):
+        return f'{first} 指的是{"一個東西，所以用 is" if ans=="is" else "很多個東西，所以用 are"}。'
+    if ans in ('a','an'):
+        noun = w[-1]
+        return f'{noun} 的第一個音是{"母音（a、e、i、o、u）" if ans=="an" else "子音"}，前面要用 {ans}。'
+    if sent.startswith('I have three'):
+        return f'有 three（三個），數量不只一個，名詞要變複數；fish 的單數和複數長得一樣。'
+    if ans in ('like','likes','have','has'):
+        sub = first
+        if ans in ('likes','has'): return f'主詞 {sub} 是第三人稱單數（他、她、一個人），動詞要加 s：{ans}。'
+        return f'主詞 {sub} 是 I、you、we、they（或複數），動詞用原形：{ans}。'
+    if ' can ___' in sent: return f'can 的後面，動詞要用原形，不加 s，也不加 ing。'
+    if ' now.' in sent and ans.endswith('ing'): return f'前面有 am／is／are，表示「正在做」，動詞要用「動詞加 ing」：{ans}。'
+    if sent.startswith('Yesterday'): return f'Yesterday（昨天）是過去的事，動詞要用過去式：{ans}。'
+    if ans in ('Do','Does') and sent.startswith('___'): return f'問句開頭，主詞是 he、she 或一個人時用 Does；I、you、we、they 或很多人用 Do。這句用 {ans}。'
+    if sent.startswith('There ___'): return f'There {ans} 後面是{"一個東西或不可數的東西，用 is" if ans=="is" else "很多個東西，用 are"}。'
+    if ' than ' in sent: return f'句子裡有 than（比），前面的形容詞要用「比較級」：{ans}。'
+    if ' already ' in sent: return f'have／has 加 already，是「完成式」，後面的動詞要用過去分詞：{ans}。'
+    if ' will ___' in sent: return f'will（將會）後面的動詞用原形：{ans}。'
+    if ' was ___' in sent: return f'「被…」的句子是被動式：was 後面要用過去分詞：{ans}。'
+    if ans in ('who','which'): return f'關係代名詞：說明「人」用 who，說明「東西或動物」用 which。這裡用 {ans}。'
+    if ' in ___' in sent or ' ___ English' in sent or ans.endswith('ing'): return f'enjoy 或介系詞（如 in）的後面，動詞要加 ing：{ans}。'
+    if sent.startswith('If '):
+        return 'If 後面是「可能發生的事」，結果用 will；如果是「不太可能、想像的事」，結果用 would。這句用 ' + ans + '。'
+    if ans in ('for','since'): return f'{ans} 的用法：for 接「一段時間」（three years），since 接「開始的時間點」（Monday、2020）。'
+    if ans in ('in','on','at'): return f'in 用在月份、早上晚上；on 用在星期、有日期的日子；at 用在幾點或 night。這句用 {ans}。'
+    return ''
+
 def add(tier, lv, sent, ans, wrong, say='選一選，空格裡要填哪一個？', full=None):
     """sent 含 ___；ans 正確答案；wrong 錯誤選項（2~3 個）。gloss 不含答案。"""
     opts = [ans] + [w for w in wrong if w != ans][:3]
     random.shuffle(opts)
     q = {'level': lv, 'type': 'choose', 'options': [{'text': o, 'lang': 'en'} for o in opts], 'answer': opts.index(ans),
-         'prompt': sent, 'say': [['en', sent.replace('___', 'blank')], ['zh', '空格裡要填哪一個？']], 'why': full or sent.replace('___', ans)}
+         'prompt': sent, 'say': [['en', sent.replace('___', 'blank')], ['zh', '空格裡要填哪一個？']], 'why': (lambda f: f + ('\n' + explain(sent, ans, f) if explain(sent, ans, f) else ''))(full or sent.replace('___', ans))}
+    f_, e_ = q['why'].split('\n') if '\n' in q['why'] else (q['why'], '')
+    q['whySay'] = [['en', f_]] + ([['zh', e_]] if e_ else [])
     g = gloss_for(tier, sent)
     if g: q['gloss'] = g
     OUT.setdefault((tier, lv), {})[sent] = q
@@ -91,7 +129,7 @@ for s,b in [('I','am'),('He','is'),('She','is'),('We','are'),('They','are'),('Th
 for s in ['I','You','We','They','Tom','Amy','The boy','My mom']:
     for v in V3:
         o = vo(v)
-        add('mid',2,f'Yesterday {s} ___ {o}.', V3[v][1], [V3[v][0], V3[v][3], v])
+        add('mid',2,f'Yesterday {s if s in ("I",) or s[0].islower() else s[0].lower()+s[1:] if s in ("We","They","You") else s} ___ {o}.', V3[v][1], [V3[v][0], V3[v][3], v])
 for s,d in [('I','Do'),('You','Do'),('They','Do'),('he','Does'),('she','Does'),('Tom','Does'),('your mom','Does'),('the kids','Do')]:
     for v in ['eat','read','play','cook','paint','wash','clean','buy','learn']:
         d2 = d
