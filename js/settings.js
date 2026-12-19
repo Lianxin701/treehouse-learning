@@ -28,7 +28,7 @@ export function setVoicePref({ zhVoice, zhRate }) {
 }
 export function setMuted(v) { state.muted = !!v; write(state); }
 
-export const getLevel = (topic, age) => state.levels[`${topic}/${age}`] || 1;
+export const getLevel = (topic, age, dflt = 1) => state.levels[`${topic}/${age}`] || dflt;
 export function setLevel(topic, age, level) { state.levels[`${topic}/${age}`] = level; write(state); }
 
 /** 每完成一輪呼叫一次 */

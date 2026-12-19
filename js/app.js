@@ -13,7 +13,7 @@ import { setToTopic } from './sets.js';
 const app = document.getElementById('app');
 let config = null;          // data/topics.json
 let current = null;         // 目前畫面的清理函式
-const choice = { age: null };
+const choice = { age: null, topic: null };
 let editingId = null;       // 親子時間：正在編輯哪一組題目（null = 新的一組）
 
 function mount(el, cleanup) {
@@ -45,7 +45,7 @@ window.addEventListener('pointerdown', sound.unlockAudio, { once: true });
 function go(screen, push = true) {
   if (push) history.pushState({ screen }, '');
   ({
-    home: showHome, age: showAge, topic: showTopics, multi: showMulti,
+    home: showHome, age: showAge, topic: showTopics, year: showYear, sentence: showSentence, multi: showMulti,
     parent: showParent, 'parent-admin': showAdmin, 'parent-edit': showEditor,
   }[screen] || showHome)();
 }
@@ -99,7 +99,7 @@ function showHome() {
   for (const m of config.modes) {
     grid.appendChild(choiceCard({
       title: m.name, sub: m.sub, image: m.img, color: m.color, locked: !m.ready,
-      onPick: () => { speak(m.name); go({ multi: 'multi', parent: 'parent' }[m.id] || 'age'); },
+      onPick: () => { speak(m.name); go({ multi: 'multi', parent: 'parent', sentence: 'sentence' }[m.id] || 'age'); },
     }));
   }
   mount(s);
@@ -132,20 +132,66 @@ function showTopics() {
     const t = { ...base, ...(base.byAge?.[choice.age.id] || {}) };
     grid.appendChild(choiceCard({
       title: t.name, sub: t.sub, image: t.char, color: t.color, locked: !t.ready,
-      onPick: () => play(t),
+      onPick: () => { choice.topic = t; go('year'); },
     }));
   }
   mount(s);
   speak('想玩什麼呢？');
 }
 
+/* ---------- 選歲數（每個分類各自選，決定從哪個難度開始） ---------- */
+function showYear() {
+  if (!choice.age || !choice.topic) return go('age', false);
+  const t = choice.topic;
+  const s = h('<section class="screen"><div class="choice-grid"></div></section>');
+  s.prepend(header('你幾歲呢？', () => history.back()));
+  const grid = s.querySelector('.choice-grid');
+  const years = choice.age.years;
+  for (const y of years) {
+    grid.appendChild(choiceCard({
+      title: `${y} 歲`, image: choice.age.img, color: choice.age.color,
+      onPick: () => { speak(`${y}歲`); play(t, y); },
+    }));
+  }
+  mount(s);
+  speak('你幾歲呢？');
+}
+
+/* ---------- 句子學習：選程度（初階 / 中階 / 高階），一關 15 題 ---------- */
+const SENTENCE_TIERS = [
+  { id: 'basic', name: '初階', sub: '句子附中文單字', img: 'sprout', color: '#e8f4dc' },
+  { id: 'mid', name: '中階', sub: '只註解較難的字', img: 'sapling', color: '#fff1cf' },
+  { id: 'high', name: '高階', sub: '全英文', img: 'big-tree', color: '#e3e6f7' },
+];
+function showSentence() {
+  const s = h('<section class="screen"><div class="choice-grid"></div></section>');
+  s.prepend(header('句子學習：選程度', () => history.back()));
+  const grid = s.querySelector('.choice-grid');
+  const topic = { id: 'sentence', name: '句子學習', char: 'bunny', charName: '小兔', color: '#e3f1e0' };
+  for (const t of SENTENCE_TIERS) {
+    grid.appendChild(choiceCard({
+      title: t.name, sub: t.sub, image: t.img, color: t.color,
+      onPick: () => {
+        speak(t.name);
+        mount(h('<section class="screen loading">準備中……</section>'));
+        startSolo({ topic, age: { id: t.id }, round: 15, mount, onHome: goHome, onTopics: () => showSentence() });
+      },
+    }));
+  }
+  mount(s);
+  speak('選一個程度');
+}
+
 /* ---------- 開始玩 ---------- */
-function play(topic) {
+function play(topic, year) {
   const loading = h('<section class="screen loading">準備中……</section>');
   mount(loading);
   startSolo({
     topic,
     age: choice.age,
+    year,
+    years: choice.age.years,
+    nextAge: config.ages[config.ages.indexOf(choice.age) + 1]?.id || null,
     mount,
     onHome: goHome,
     onTopics: () => showTopics(),
