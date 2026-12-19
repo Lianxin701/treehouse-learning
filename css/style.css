@@ -642,3 +642,6 @@ body.duel-mode { overflow: hidden; }
   font-size: 15px; font-weight: 800; color: var(--ink);
 }
 .review-tag[hidden] { display: none; }
+
+.prompt-text .gloss { display: block; margin-top: 6px; font-size: clamp(14px, 2.2vmin, 19px); font-weight: 600; color: var(--ink-soft); }
+.prompt-text .gloss b { color: var(--ink); }

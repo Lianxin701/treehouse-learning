@@ -53,7 +53,7 @@ export async function startSolo(opts) {
     mount(h('<section class="screen loading">這一組還沒有題目喔。</section>'));
     return;
   }
-  const ROUND = custom ? Math.min(questions.length, ROUND_MAX) : ROUND_MAX;
+  const ROUND = custom ? Math.min(questions.length, ROUND_MAX) : (opts.round || ROUND_MAX);
   const order = custom ? shuffle(questions) : null; // 自訂題目：每題都出到，順序打亂
   const levels = [...new Set(questions.map((q) => q.level || 1))].sort((a, b) => a - b);
   const minLv = custom ? levels[0] : Math.max(floorLevel, levels[0]);
@@ -185,6 +185,9 @@ export async function startSolo(opts) {
       tickQuestion(bankKey);
     }
     promptText.textContent = q.prompt;
+    if (q.gloss?.length) {
+      promptText.appendChild(h(`<span class="gloss">${q.gloss.map((g) => `<b>${esc(g.w)}</b> ${esc(g.zh)}`).join('　')}</span>`));
+    }
     reviewTag.hidden = !reviewOf;
     let attempts = 0;
     let finished = false;

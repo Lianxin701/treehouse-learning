@@ -45,7 +45,7 @@ window.addEventListener('pointerdown', sound.unlockAudio, { once: true });
 function go(screen, push = true) {
   if (push) history.pushState({ screen }, '');
   ({
-    home: showHome, age: showAge, topic: showTopics, year: showYear, multi: showMulti,
+    home: showHome, age: showAge, topic: showTopics, year: showYear, sentence: showSentence, multi: showMulti,
     parent: showParent, 'parent-admin': showAdmin, 'parent-edit': showEditor,
   }[screen] || showHome)();
 }
@@ -99,7 +99,7 @@ function showHome() {
   for (const m of config.modes) {
     grid.appendChild(choiceCard({
       title: m.name, sub: m.sub, image: m.img, color: m.color, locked: !m.ready,
-      onPick: () => { speak(m.name); go({ multi: 'multi', parent: 'parent' }[m.id] || 'age'); },
+      onPick: () => { speak(m.name); go({ multi: 'multi', parent: 'parent', sentence: 'sentence' }[m.id] || 'age'); },
     }));
   }
   mount(s);
@@ -155,6 +155,31 @@ function showYear() {
   }
   mount(s);
   speak('你幾歲呢？');
+}
+
+/* ---------- 句子學習：選程度（初階 / 中階 / 高階），一關 15 題 ---------- */
+const SENTENCE_TIERS = [
+  { id: 'basic', name: '初階', sub: '句子附中文單字', img: 'sprout', color: '#e8f4dc' },
+  { id: 'mid', name: '中階', sub: '只註解較難的字', img: 'sapling', color: '#fff1cf' },
+  { id: 'high', name: '高階', sub: '全英文', img: 'big-tree', color: '#e3e6f7' },
+];
+function showSentence() {
+  const s = h('<section class="screen"><div class="choice-grid"></div></section>');
+  s.prepend(header('句子學習：選程度', () => history.back()));
+  const grid = s.querySelector('.choice-grid');
+  const topic = { id: 'sentence', name: '句子學習', char: 'bunny', charName: '小兔', color: '#e3f1e0' };
+  for (const t of SENTENCE_TIERS) {
+    grid.appendChild(choiceCard({
+      title: t.name, sub: t.sub, image: t.img, color: t.color,
+      onPick: () => {
+        speak(t.name);
+        mount(h('<section class="screen loading">準備中……</section>'));
+        startSolo({ topic, age: { id: t.id }, round: 15, mount, onHome: goHome, onTopics: () => showSentence() });
+      },
+    }));
+  }
+  mount(s);
+  speak('選一個程度');
 }
 
 /* ---------- 開始玩 ---------- */
