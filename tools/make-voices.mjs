@@ -42,22 +42,27 @@ if (process.argv.includes('--list')) {
 }
 
 const esc = (s) => s.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
-/*
- * 注音符號的念法：直接把符號交給 Azure，常常念成別的聲調（例如「得」念第二聲、「特」念第四聲），單獨一個音的結尾也會往下掉。
- * 所以每個注音符號都用 <phoneme> 指定老師教的念法（ㄅ→ㄅㄛ），念慢一點，並用 contour 讓音調保持平平的第一聲。
- *   整句只有一個注音符號（連連看點到時念的）→ 只念這個音
- *   句子裡用「」框起來的注音符號 → 前後停一下再念，聽得比較清楚
- * 這個 contour 是試錄比較過的：不加的話「ㄅㄛ」會從高往下掉 9 個半音左右，聽起來像第四聲。
- */
-const FLAT = '(0%,-5%) (30%,+5%) (60%,+20%) (100%,+60%)';
-const zhuyinSound = (sym, rate) => `<prosody rate="${rate}" contour="${FLAT}"><phoneme alphabet="sapi" ph="${ZHUYIN[sym].ph}">${ZHUYIN[sym].char}</phoneme></prosody>`;
+// 注音符號改用新晨晨（Dragon）念，是 xin 一個一個聽過、挑出來的做法：
+//   ㄉㄌㄐㄚㄝㄦ 念慢一點並把尾音壓低（不然尾音會飄起來）；其他符號念慢一點就好。
+//   ㄣ 單獨點到時，用 assets/audio/zhuyin/ㄣ.mp3（把「ㄜㄣ」前面的ㄜ剪掉）；ㄥ 還沒找到合適的念法。
+const DRAGON = 'zh-TW-HsiaoChen:DragonLatestNeural';
+const FALL = '(0%,+0%) (50%,-10%) (100%,-30%)';
+const LOW_TAIL = new Set([...'ㄉㄌㄐㄚㄝㄦ']);
+const zhuyinSound = (sym) => {
+  const z = ZHUYIN[sym];
+  const inner = `<phoneme alphabet="sapi" ph="${z.ph}">${z.char}</phoneme>`;
+  return LOW_TAIL.has(sym) ? `<prosody rate="-35%" contour="${FALL}">${inner}</prosody>` : `<prosody rate="-25%">${inner}</prosody>`;
+};
 const SYMS = Object.keys(ZHUYIN).join('');
+const SYM_IN_SENTENCE = new RegExp(`「([${SYMS}])」`, 'g');
+const hasZhuyin = (text) => !!ZHUYIN[text] || new RegExp(`「[${SYMS}]」`).test(text);
 function zhBody(text) {
-  if (ZHUYIN[text]) return zhuyinSound(text, '-15%');
-  return esc(text).replace(new RegExp(`「([${SYMS}])」`, 'g'), (_, sym) => `<break time="300ms"/>${zhuyinSound(sym, '-10%')}<break time="150ms"/>`);
+  if (ZHUYIN[text]) return zhuyinSound(text);
+  return esc(text).replace(SYM_IN_SENTENCE, (_, sym) => `<break time="300ms"/>${zhuyinSound(sym)}<break time="150ms"/>`);
 }
-const ssml = (p, text) => `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-TW"><voice name="${p.voice}">`
-  + `<prosody rate="-8%"${p.pitch ? ` pitch="${p.pitch}"` : ''}>${zhBody(text)}</prosody></voice></speak>`;
+const ssml = (p, text) => hasZhuyin(text)
+  ? `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-TW"><voice name="${DRAGON}">${zhBody(text)}</voice></speak>`
+  : `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-TW"><voice name="${p.voice}"><prosody rate="-8%"${p.pitch ? ` pitch="${p.pitch}"` : ''}>${esc(text)}</prosody></voice></speak>`;
 
 if (process.argv.includes('--ssml')) { // 看某句會送出什麼 SSML：node tools/make-voices.mjs --ssml 'ㄅ'
   const p = packs.find((x) => x.id === (only[0] || 'ke'));
